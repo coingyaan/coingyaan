@@ -132,6 +132,23 @@ var NEWS_INTEL_LINKS = {
 var NEWS_ARTICLES = [
   {
     type: "original",
+    slug: "bitcoin-price-outlook-what-happens-next",
+    title: "Bitcoin Price Outlook: What Happens Next and What Should Traders Do?",
+    seoTitle: "Bitcoin Price Outlook: What Happens Next and What Should Traders Do?",
+    category: "blockchain",
+    tags: ["bitcoin", "etf", "open-interest", "funding-rate", "liquidations", "market-outlook", "market-sentiment", "trading"],
+    date: "2026-11-15",
+    updated: "2026-11-15",
+    author: "monesh-kumar",
+    readMins: 11,
+    excerpt: "Bitcoin faces intense selling pressure as ETF outflows, macro uncertainty and futures liquidations weigh on the market. Explore BTC price scenarios, key indicators and what traders should consider next.",
+    cover: "auto",
+    coverTag: "bitcoin",
+    heroImage: "/assets/images/articles/bitcoin-price-outlook-hero.png",
+    featured: true,
+  },
+  {
+    type: "original",
     slug: "how-to-read-crypto-fear-and-greed-index",
     title: "How to Read the Crypto Fear and Greed Index",
     seoTitle: "How to Read the Crypto Fear and Greed Index | CoinGyaan",
