@@ -21,18 +21,9 @@
       { label: 'Open Interest',          href: '/open-interest/' },
       { label: 'ETF Flows',              href: '/etf-flows/' }
     ] },
-    { label: 'Markets', key: 'm', items: [
-      { label: 'Bitcoin',     href: '/markets/bitcoin/', gold: true },
-      { label: 'Ethereum',    href: '/markets/ethereum/' },
-      { label: 'Solana',      href: '/markets/solana/' },
-      { label: 'Altcoins',    href: '/markets/altcoins/' },
-      { label: 'Stablecoins', href: '/markets/stablecoins/' }
-    ] },
+    { label: 'Guides', href: '/guides/' },
     { label: 'News', key: 'n', items: [
       { label: 'Blockchain',     href: '/news/blockchain/' },
-      { label: 'AI Agents',      href: '/news/ai-agents/' },
-      { label: 'DeFi',           href: '/news/defi/' },
-      { label: 'Regulation',     href: '/news/regulation/' },
       { label: 'Press Releases', href: '/news/press-releases/' }
     ] },
     { label: 'About', key: 'a', items: [

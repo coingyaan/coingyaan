@@ -32,16 +32,11 @@
             '<a href="/funding-rate/">Funding Rate</a>' +
             '<a href="/etf-flows/">ETF Flows</a>' +
           '</div>' +
-          '<div class="f-col"><h5>Markets</h5>' +
-            '<a href="/markets/bitcoin/">Bitcoin</a>' +
-            '<a href="/markets/ethereum/">Ethereum</a>' +
-            '<a href="/markets/solana/">Solana</a>' +
-            '<a href="/markets/altcoins/">Altcoins</a>' +
+          '<div class="f-col"><h5>Guides</h5>' +
+            '<a href="/guides/">Guides</a>' +
           '</div>' +
           '<div class="f-col"><h5>News</h5>' +
             '<a href="/news/blockchain/">Blockchain</a>' +
-            '<a href="/news/ai-agents/">AI Agents</a>' +
-            '<a href="/news/defi/">DeFi</a>' +
             '<a href="/news/press-releases/">Press Releases</a>' +
           '</div>' +
           '<div class="f-col"><h5>About</h5>' +
