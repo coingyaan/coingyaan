@@ -91,7 +91,6 @@ var NEWS_AUTHORS = {
   "coingyaan-team": { name: "CoinGyaan Team", slug: "coingyaan-team", role: "Editorial Desk", bio: "The CoinGyaan editorial desk covers crypto markets, intelligence and education, turning on-chain data and market signals into clear, practical analysis.", avatar: null, x: null, website: "https://coingyaan.com" },
   "monesh-kumar": { name: "Monesh Kumar", slug: "monesh-kumar", role: "Founder, CoinGyaan", bio: "Monesh Kumar is the founder of CoinGyaan and a Web3 builder focused on crypto market intelligence, research and education.", avatar: null, x: "https://x.com/mkoneth", website: null },
   "mangal-mishra": { name: "Mangal Mishra", slug: "mangal-mishra", role: "Content Head, CoinGyaan", bio: "Mangal Mishra is the Content Head at CoinGyaan, specializing in Bitcoin intelligence, crypto education, SEO and Web3 content strategy. He creates research driven content that simplifies complex blockchain concepts and helps readers understand digital assets, market trends and emerging technologies.", avatar: null, x: null, linkedin: "https://www.linkedin.com/in/mangal-mishra/", website: null },
-  "kohlarn": { name: "Kohlarn", slug: "kohlarn", role: "Research Analyst", bio: "Kohlarn is a research analyst at CoinGyaan writing beginner-friendly explainers on crypto, stablecoins and digital assets.", avatar: null, x: "https://x.com/kohlarneth", website: null },
 };
 
 /* Live Intelligence products, keyed by tag. Each has an API endpoint so the
@@ -156,7 +155,7 @@ var NEWS_ARTICLES = [
     tags: ["fear-greed", "bitcoin", "market-sentiment", "market-outlook", "open-interest", "funding-rate"],
     date: "2026-08-15",
     updated: "2026-08-15",
-    author: "kohlarn",
+    author: "monesh-kumar",
     readMins: 14,
     excerpt: "Learn how to read the crypto Fear and Greed Index, what its zones from extreme fear to extreme greed mean and how to combine sentiment with Bitcoin price, open interest, funding and ETF flows.",
     cover: "auto",
@@ -220,7 +219,7 @@ var NEWS_ARTICLES = [
     tags: ["stablecoins", "usdt", "usdc", "digital-assets", "payments"],
     date: "2026-07-23",
     updated: "2026-07-23",
-    author: "kohlarn",
+    author: "monesh-kumar",
     readMins: 8,
     excerpt: "Learn what stablecoins are, how they work, the different types of stablecoins, their benefits, risks and why digital dollars like USDT and USDC have become essential to the global crypto economy.",
     cover: "auto",

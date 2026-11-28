@@ -21,11 +21,11 @@
       { label: 'Open Interest',          href: '/open-interest/' },
       { label: 'ETF Flows',              href: '/etf-flows/' }
     ] },
-    { label: 'Guides', href: '/guides/' },
     { label: 'News', key: 'n', items: [
       { label: 'Blockchain',     href: '/news/blockchain/' },
       { label: 'Press Releases', href: '/news/press-releases/' }
     ] },
+    { label: 'Guides', href: '/guides/' },
     { label: 'About', key: 'a', items: [
       { label: 'Our Mission',      href: '/about/mission/' },
       { label: 'Editorial Policy', href: '/about/editorial-policy/' },
