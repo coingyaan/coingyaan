@@ -479,14 +479,27 @@ if (fs.existsSync(HOME)) {
   const START = "<!-- NEWS-FEED:START -->", END = "<!-- NEWS-FEED:END -->";
   if (html.includes(START) && html.includes(END)) {
     const thumbFor = (a) => thumbUrl(a);
-    const cardData = published.map((a) => {
+    // News items (published), normalized for the homepage feed.
+    const newsItems = published.map((a) => {
       const cat = catBySlug[a.category] || NEWS_CATEGORIES[0];
-      return { slug: a.slug, title: a.title, excerpt: a.excerpt, author: authorOf(a).name, readMins: a.readMins || 4, thumb: thumbFor(a), cat: { name: cat.name, accent: cat.accent } };
+      return { url: `/news/${a.slug}/`, title: a.title, excerpt: a.excerpt, author: authorOf(a).name, readMins: a.readMins || 4, thumb: thumbFor(a), cat: { name: cat.name, accent: cat.accent }, date: a.date };
     });
-    // manifest of ALL published articles (ordered newest first) for infinite scroll
+    // Guides (published), merged so the homepage surfaces the newest editorial content
+    // from EITHER section. Guarded: if guides-data is absent, the News build still works alone.
+    let guideItems = [];
+    try {
+      const { GUIDES } = require(path.join(ROOT, "assets/js/guides-data.js"));
+      guideItems = GUIDES.filter((g) => !g.draft).map((g) => {
+        const au = NEWS_AUTHORS[g.author || "coingyaan-team"] || { name: "CoinGyaan Team" };
+        return { url: `/guides/${g.slug}/`, title: g.title, excerpt: g.excerpt, author: au.name, readMins: g.readMins || 5, thumb: g.heroImage || "/assets/images/brand/universal-share-v1.png", cat: { name: "Guides", accent: "#f59e0b" }, date: g.date };
+      });
+    } catch (e) { /* guides-data not present: news-only feed */ }
+    // Merge News + Guides, newest first.
+    const cardData = [...newsItems, ...guideItems].sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0));
+    // manifest of ALL published items (ordered newest first) for infinite scroll
     fs.writeFileSync(path.join(ROOT, "news", "feed.json"), JSON.stringify(cardData));
 
-    const cardHtml = (a) => `<a class="ecard" href="/news/${a.slug}/">
+    const cardHtml = (a) => `<a class="ecard" href="${a.url}">
         <span class="ethumb ethumb--brand"><img src="${a.thumb}" alt="${esc(a.title)}" loading="lazy" width="400" height="225" /></span>
         <span class="ebody">
           <span class="ecat" style="color:${a.cat.accent};border-color:${a.cat.accent}40;background:${a.cat.accent}14">${esc(a.cat.name)}</span>

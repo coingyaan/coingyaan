@@ -22,7 +22,7 @@
   function card(a) {
     var ac = (a.cat && a.cat.accent) || "#f59e0b";
     var name = (a.cat && a.cat.name) || "";
-    return '<a class="ecard" href="/news/' + a.slug + '/">'
+    return '<a class="ecard" href="' + (a.url || ('/news/' + a.slug + '/')) + '">'
       + '<span class="ethumb ethumb--brand"><img src="' + esc(a.thumb) + '" alt="' + esc(a.title) + '" loading="lazy" width="400" height="225" /></span>'
       + '<span class="ebody">'
       + '<span class="ecat" style="color:' + ac + ';border-color:' + ac + '40;background:' + ac + '14">' + esc(name) + '</span>'
