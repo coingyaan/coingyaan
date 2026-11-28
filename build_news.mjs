@@ -233,6 +233,7 @@ ${extraLd ? `<script type="application/ld+json">\n${JSON.stringify(extraLd, null
 const FOOT_ARTICLE = `<div id="site-footer"></div>
 <script src="/assets/js/nav.js"></script>
 <script src="/assets/js/footer.js"></script>
+<script defer src="/assets/js/ads.js"></script>
 <script defer src="/assets/js/news-article.js"></script>
 <script defer src="/assets/js/news-intel.js"></script>
 </body>
