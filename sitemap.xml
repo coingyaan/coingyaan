@@ -8,4 +8,8 @@
     <loc>https://coingyaan.com/sitemap-news.xml</loc>
     <lastmod>2026-07-23</lastmod>
   </sitemap>
+  <sitemap>
+    <loc>https://coingyaan.com/sitemap-guides.xml</loc>
+    <lastmod>2026-11-27</lastmod>
+  </sitemap>
 </sitemapindex>
