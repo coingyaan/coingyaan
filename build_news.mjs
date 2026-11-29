@@ -78,6 +78,8 @@ const CAT_ICONS = {
   defi: '<circle cx="-10" cy="0" r="16" fill="COLOR"/><circle cx="12" cy="0" r="16" fill="COLOR" opacity=".55"/>',
   gavel: '<rect x="-24" y="-24" width="30" height="12" rx="3" transform="rotate(45)" fill="COLOR"/><rect x="-4" y="16" width="34" height="8" rx="4" fill="COLOR" opacity=".7"/>',
   mic: '<rect x="-9" y="-30" width="18" height="34" rx="9" fill="COLOR"/><path d="M-16 0 A16 16 0 0 0 16 0" fill="none" stroke="COLOR" stroke-width="4" opacity=".7"/><rect x="-2" y="16" width="4" height="12" fill="COLOR" opacity=".7"/>',
+  coin: '<circle cx="0" cy="0" r="24" fill="COLOR"/><circle cx="0" cy="0" r="12" fill="COLOR" opacity=".45"/>',
+  stocks: '<rect x="-26" y="-2" width="14" height="26" rx="2" fill="COLOR" opacity=".5"/><rect x="-7" y="-14" width="14" height="38" rx="2" fill="COLOR" opacity=".75"/><rect x="12" y="-26" width="14" height="50" rx="2" fill="COLOR"/>',
 };
 function coverSvg({ accent, catIcon, logo, label, showLabel, brand }) {
   const centerpiece = logo
@@ -378,8 +380,8 @@ console.log("index    /news/");
 for (const c of NEWS_CATEGORIES) {
   const dir = path.join(ROOT, "news", c.slug); fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), listPage({
-    title: `${c.name} News & Analysis | CoinGyaan`, desc: `${c.blurb} CoinGyaan Intelligence and analysis on ${c.name}.`,
-    url: `${SITE}/news/${c.slug}/`, heading: c.name, sub: c.blurb,
+    title: c.seoTitle || `${c.name} News & Analysis | CoinGyaan`, desc: c.metaDesc || `${c.blurb} CoinGyaan Intelligence and analysis on ${c.name}.`,
+    url: `${SITE}/news/${c.slug}/`, heading: c.h1 || c.name, sub: c.intro || c.blurb,
     articles: published.filter((a) => a.category === c.slug), crumbLabel: c.name,
     robots: matureRobots(published.filter((a) => a.category === c.slug).length),
   }));

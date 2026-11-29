@@ -33,7 +33,10 @@
             '<a href="/etf-flows/">ETF Flows</a>' +
           '</div>' +
           '<div class="f-col"><h5>News</h5>' +
+            '<a href="/news/crypto/">Crypto</a>' +
+            '<a href="/news/stocks/">Stocks</a>' +
             '<a href="/news/blockchain/">Blockchain</a>' +
+            '<a href="/news/regulation/">Regulation</a>' +
             '<a href="/news/press-releases/">Press Releases</a>' +
           '</div>' +
           '<div class="f-col"><h5>Guides</h5>' +

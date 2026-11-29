@@ -22,7 +22,10 @@
       { label: 'ETF Flows',              href: '/etf-flows/' }
     ] },
     { label: 'News', key: 'n', items: [
+      { label: 'Crypto',         href: '/news/crypto/' },
+      { label: 'Stocks',         href: '/news/stocks/' },
       { label: 'Blockchain',     href: '/news/blockchain/' },
+      { label: 'Regulation',     href: '/news/regulation/' },
       { label: 'Press Releases', href: '/news/press-releases/' }
     ] },
     { label: 'Guides', href: '/guides/' },

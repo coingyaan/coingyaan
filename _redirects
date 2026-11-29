@@ -44,5 +44,11 @@
 /authors/kohlarn        /authors/monesh-kumar/   301
 /authors/kohlarn/*      /authors/monesh-kumar/   301
 
+# ── Retired News categories (demoted to tags) -> News index ──
+/news/ai-agents         /news/   301
+/news/ai-agents/*       /news/   301
+/news/defi              /news/   301
+/news/defi/*            /news/   301
+
 # Any remaining .html serves normally.
 /*.html    200!
