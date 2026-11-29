@@ -352,7 +352,21 @@ footer{background:#07101e;border-top:1px solid var(--border2);padding:48px 0 26p
 .mnav-foot{margin-top:auto;padding:16px 18px;border-top:1px solid var(--border2)}
 html.mnav-open{overflow:hidden}
 
+/* Mobile nav accordion (tap to expand sections) */
+.macc{border-bottom:1px solid var(--border2)}
+.macc-solo,.macc-head{display:flex;align-items:center;width:100%;min-height:50px;padding:14px 16px;font-size:15px;color:var(--text);background:none;border:0;text-align:left;cursor:pointer;font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+.macc-solo{font-weight:600}
+.macc-head{justify-content:space-between;font-weight:600}
+.macc-head:active,.macc-solo:active{background:#16203a}
+.macc-chev{width:18px;height:18px;flex:none;color:var(--muted);transition:transform .22s ease}
+.macc.on .macc-chev{transform:rotate(180deg);color:var(--gold)}
+.macc-panel{padding:2px 8px 10px}
+.macc-panel a{display:block;padding:11px 20px;min-height:44px;font-size:14.5px;line-height:1.5;color:var(--muted);border-radius:8px;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.macc-panel a:active{background:#16203a}
+.macc-panel a[aria-current="page"],.macc-solo[aria-current="page"]{color:var(--gold)}
+
 @media (max-width:900px){
+  .nav-burger{display:inline-flex}
   .hbar{gap:14px}
   .hright{gap:10px}
   .hright .pill-soon{display:none}

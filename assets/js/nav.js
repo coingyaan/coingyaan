@@ -28,11 +28,12 @@
       { label: 'Regulation',     href: '/news/regulation/' },
       { label: 'Press Releases', href: '/news/press-releases/' }
     ] },
-    { label: 'Guides', key: 'g', href: '/guides/', items: [
-      { label: 'Airdrops',  href: '/guides/airdrops/' },
-      { label: 'Testnets',  href: '/guides/testnets/' },
-      { label: 'AI',        href: '/guides/ai/' },
-      { label: 'Creators',  href: '/guides/creators/' }
+    { label: 'Guides', key: 'g', items: [
+      { label: 'All Guides', href: '/guides/' },
+      { label: 'Airdrops',   href: '/guides/airdrops/' },
+      { label: 'Testnets',   href: '/guides/testnets/' },
+      { label: 'AI',         href: '/guides/ai/' },
+      { label: 'Creators',   href: '/guides/creators/' }
     ] },
     { label: 'About', key: 'a', items: [
       { label: 'Our Mission',      href: '/about/mission/' },
@@ -52,24 +53,27 @@
   function desktopNav() {
     return NAV.map(function (item) {
       if (!item.items) return '<a href="' + item.href + '"' + ac(item.href) + '>' + item.label + '</a>';
-      // A section that also has a landing page (e.g. Guides) renders its trigger as a
-      // real link: clicking navigates, hovering reveals the same dropdown as the others.
-      var trigger = item.href
-        ? '<a class="dd-trigger dd-link" href="' + item.href + '" data-dd="' + item.key + '"' + ac(item.href) + ' aria-haspopup="true" aria-expanded="false">' + item.label + ' &#9662;</a>'
-        : '<span class="dd-trigger" data-dd="' + item.key + '" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">' + item.label + ' &#9662;</span>';
-      return '<div class="dd">' + trigger +
+      return '<div class="dd"><span class="dd-trigger" data-dd="' + item.key + '" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">' + item.label + ' &#9662;</span>' +
              '<div class="dd-menu" data-menu="' + item.key + '">' + item.items.map(link).join('') + '</div></div>';
     }).join('');
   }
 
   function mobileGroups() {
     return NAV.map(function (item) {
-      if (!item.items) return '<div class="mnav-group"><a class="mnav-solo" href="' + item.href + '"' + ac(item.href) + '>' + item.label + '</a></div>';
-      // Section with a landing page: heading links to it, categories listed below.
-      var heading = item.href
-        ? '<h6><a href="' + item.href + '" style="color:inherit;text-decoration:none"' + ac(item.href) + '>' + item.label + '</a></h6>'
-        : '<h6>' + item.label + '</h6>';
-      return '<div class="mnav-group">' + heading + item.items.map(link).join('') + '</div>';
+      // A section without children is a direct link.
+      if (!item.items) return '<div class="macc"><a class="macc-solo" href="' + item.href + '"' + ac(item.href) + '>' + item.label + '</a></div>';
+      // A section with children is a tap-to-expand accordion (collapsed by default,
+      // auto-expanded when it contains the current page).
+      var open = item.items.some(function (s) { return isCur(s.href); });
+      var id = 'macc-' + item.key;
+      var links = item.items.map(function (s) { return '<a href="' + s.href + '"' + ac(s.href) + '>' + s.label + '</a>'; }).join('');
+      return '<div class="macc' + (open ? ' on' : '') + '">' +
+        '<button class="macc-head" type="button" data-acc="' + item.key + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + id + '">' +
+          '<span>' + item.label + '</span>' +
+          '<svg class="macc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' +
+        '</button>' +
+        '<div class="macc-panel" id="' + id + '"' + (open ? '' : ' hidden') + '>' + links + '</div>' +
+      '</div>';
     }).join('');
   }
 
@@ -111,37 +115,6 @@
      They are position:fixed and placed under their trigger by positionMenu(). */
   var ddMenus = Array.prototype.slice.call(document.querySelectorAll('header .dd-menu'));
   ddMenus.forEach(function (m) { document.body.appendChild(m); });
-
-  /* Hover-to-open for link-style triggers (e.g. Guides), which navigate on click.
-     A short close delay lets the pointer travel from the trigger to the portaled
-     menu without the menu flickering shut. */
-  var hoverTimer;
-  function showHoverMenu(key) {
-    clearTimeout(hoverTimer);
-    var trig = document.querySelector('.dd-trigger[data-dd="' + key + '"]');
-    var menu = document.querySelector('.dd-menu[data-menu="' + key + '"]');
-    if (!trig || !menu) return;
-    if (!menu.classList.contains('on')) positionMenu(menu);
-    menu.classList.add('on'); trig.setAttribute('aria-expanded', 'true');
-  }
-  function hideHoverMenu(key) {
-    hoverTimer = setTimeout(function () {
-      var trig = document.querySelector('.dd-trigger[data-dd="' + key + '"]');
-      var menu = document.querySelector('.dd-menu[data-menu="' + key + '"]');
-      if (menu) menu.classList.remove('on');
-      if (trig) trig.setAttribute('aria-expanded', 'false');
-    }, 140);
-  }
-  Array.prototype.slice.call(document.querySelectorAll('.dd-trigger.dd-link')).forEach(function (trig) {
-    var key = trig.getAttribute('data-dd');
-    trig.addEventListener('mouseenter', function () { showHoverMenu(key); });
-    trig.addEventListener('mouseleave', function () { hideHoverMenu(key); });
-    var menu = document.querySelector('.dd-menu[data-menu="' + key + '"]');
-    if (menu) {
-      menu.addEventListener('mouseenter', function () { clearTimeout(hoverTimer); });
-      menu.addEventListener('mouseleave', function () { hideHoverMenu(key); });
-    }
-  });
 
   function positionMenu(menu) {
     var trigger = document.querySelector('.dd-trigger[data-dd="' + menu.getAttribute('data-menu') + '"]');
@@ -188,9 +161,8 @@
   }
 
   document.addEventListener('click', function (e) {
-    // Desktop dropdowns. Link-style triggers (.dd-link, e.g. Guides) are excluded
-    // here so a click navigates to their landing page instead of toggling the menu.
-    var trigger = e.target.closest('.dd-trigger:not(.dd-link)');
+    // Desktop dropdowns
+    var trigger = e.target.closest('.dd-trigger');
     document.querySelectorAll('.dd-menu').forEach(function (m) {
       if (!trigger || m.getAttribute('data-menu') !== trigger.getAttribute('data-dd')) m.classList.remove('on');
     });
@@ -207,11 +179,22 @@
     // Mobile menu open / close
     if (e.target.closest('.nav-burger')) { e.stopPropagation(); openMenu(); return; }
     if (e.target.closest('.mnav-close') || e.target.closest('.mnav-backdrop')) { closeMenu(); return; }
+    // Mobile accordion: tap a section header to expand / collapse it.
+    var accHead = e.target.closest('.macc-head');
+    if (accHead) {
+      var panel = document.getElementById(accHead.getAttribute('aria-controls'));
+      var wasOpen = accHead.getAttribute('aria-expanded') === 'true';
+      accHead.setAttribute('aria-expanded', wasOpen ? 'false' : 'true');
+      accHead.parentNode.classList.toggle('on', !wasOpen);
+      if (panel) { if (wasOpen) panel.setAttribute('hidden', ''); else panel.removeAttribute('hidden'); }
+      return;
+    }
+    // Selecting a destination closes the drawer.
     if (e.target.closest('.mnav a')) { closeMenu(); }
   });
 
   document.addEventListener('keydown', function (e) {
-    var trigger = e.target.closest && e.target.closest('.dd-trigger:not(.dd-link)');
+    var trigger = e.target.closest && e.target.closest('.dd-trigger');
     if (trigger && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); trigger.click(); }
     if (e.key === 'Escape') {
       document.querySelectorAll('.dd-menu.on').forEach(function (m) { m.classList.remove('on'); });

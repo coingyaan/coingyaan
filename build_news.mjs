@@ -491,10 +491,12 @@ if (fs.existsSync(HOME)) {
     // from EITHER section. Guarded: if guides-data is absent, the News build still works alone.
     let guideItems = [];
     try {
-      const { GUIDES } = require(path.join(ROOT, "assets/js/guides-data.js"));
+      const { GUIDES, GUIDE_CATEGORIES } = require(path.join(ROOT, "assets/js/guides-data.js"));
+      const gcat = Object.fromEntries((GUIDE_CATEGORIES || []).map((c) => [c.slug, c]));
       guideItems = GUIDES.filter((g) => !g.draft).map((g) => {
         const au = NEWS_AUTHORS[g.author || "coingyaan-team"] || { name: "CoinGyaan Team" };
-        return { url: `/guides/${g.slug}/`, title: g.title, excerpt: g.excerpt, author: au.name, readMins: g.readMins || 5, thumb: g.heroImage || "/assets/images/brand/universal-share-v1.png", cat: { name: "Guides", accent: "#f59e0b" }, date: g.date };
+        const gc = gcat[g.category] || { name: "Guides", accent: "#f59e0b" };
+        return { url: `/guides/${g.slug}/`, title: g.title, excerpt: g.excerpt, author: au.name, readMins: g.readMins || 5, thumb: g.heroImage || "/assets/images/brand/universal-share-v1.png", cat: { name: gc.name, accent: gc.accent }, date: g.date };
       });
     } catch (e) { /* guides-data not present: news-only feed */ }
     // Merge News + Guides, newest first.
