@@ -19,11 +19,15 @@ const SITE = "https://coingyaan.com";
 const MATURITY = 2; // hub is indexed + in the sitemap only at 2+ published guides
 const matureRobots = (n) => (n >= MATURITY ? "index, follow" : "noindex, follow");
 
-const { GUIDES, GUIDE_TAGS } = require(path.join(ROOT, "assets/js/guides-data.js"));
+const { GUIDES, GUIDE_TAGS, GUIDE_CATEGORIES } = require(path.join(ROOT, "assets/js/guides-data.js"));
 const { NEWS_AUTHORS } = require(path.join(ROOT, "assets/js/news-data.js")); // read-only reuse
 
 const all = GUIDES.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 const published = all.filter((g) => !g.draft);
+
+const CATS = GUIDE_CATEGORIES || [];
+const catBySlug = Object.fromEntries(CATS.map((c) => [c.slug, c]));
+function catOf(g) { return catBySlug[g.category] || CATS[0] || { slug: "", name: "Guides", accent: "#f59e0b", h1: "Guides", intro: "", seoTitle: "Guides", metaDesc: "" }; }
 
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function fmtDate(iso) { return new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }); }
@@ -113,6 +117,13 @@ const FOOT_HUB = `<div id="site-footer"></div>
 </body>
 </html>
 `;
+/* Footer for category archive listings: no ads.js (parity with News category pages). */
+const FOOT_LIST = `<div id="site-footer"></div>
+<script src="/assets/js/nav.js"></script>
+<script src="/assets/js/footer.js"></script>
+</body>
+</html>
+`;
 
 /* guide listing card */
 function guideCard(g) {
@@ -120,7 +131,7 @@ function guideCard(g) {
   return `<a class="nl-card" href="/guides/${g.slug}/">
     <span class="nl-cover">${guideHero(g)}</span>
     <span class="nl-body">
-      <span class="nl-cat" style="color:#f59e0b">Guides</span>
+      <span class="nl-cat" style="color:${catOf(g).accent}">${esc(catOf(g).name)}</span>
       <span class="nl-title">${esc(g.title)}</span>
       <span class="nl-meta">${esc(au.name)} &#183; ${fmtDate(g.date)}</span>
     </span>
@@ -130,6 +141,7 @@ function guideCard(g) {
 /* ---------- individual guide page ---------- */
 function guideHtml(guide) {
   const url = `${SITE}/guides/${guide.slug}/`;
+  const cat = catOf(guide);
   const ogImage = guide.heroImage ? SITE + guide.heroImage : SITE + "/assets/images/brand/universal-share-v1.png";
   const bodyRaw = fs.readFileSync(path.join(ROOT, "guides/_content", guide.slug + ".html"), "utf8");
   // inline any referenced intelligence SVGs (parity with the News build; harmless if none)
@@ -143,7 +155,7 @@ function guideHtml(guide) {
   const relHtml = rel.length ? `
   <section class="art-related">
     <h2>Related guides</h2>
-    <div class="art-rel-grid">${rel.map((g) => `<a class="art-rel-card" href="/guides/${g.slug}/"><span class="art-rel-cat" style="color:#f59e0b">Guides</span><span class="art-rel-title">${esc(g.title)}</span></a>`).join("")}</div>
+    <div class="art-rel-grid">${rel.map((g) => `<a class="art-rel-card" href="/guides/${g.slug}/"><span class="art-rel-cat" style="color:${catOf(g).accent}">${esc(catOf(g).name)}</span><span class="art-rel-title">${esc(g.title)}</span></a>`).join("")}</div>
   </section>` : "";
 
   const ld = { "@context": "https://schema.org", "@graph": [
@@ -156,7 +168,8 @@ function guideHtml(guide) {
     { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
       { "@type": "ListItem", position: 2, name: "Guides", item: SITE + "/guides/" },
-      { "@type": "ListItem", position: 3, name: guide.title, item: url },
+      { "@type": "ListItem", position: 3, name: cat.name, item: SITE + "/guides/" + cat.slug + "/" },
+      { "@type": "ListItem", position: 4, name: guide.title, item: url },
     ] },
   ] };
 
@@ -165,10 +178,10 @@ function guideHtml(guide) {
     .replace('<meta name="robots" content="index, follow" />', guide.draft ? '<meta name="robots" content="noindex, nofollow" />' : '<meta name="robots" content="index, follow" />')
     + `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>` + `
 <main class="wrap art">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><a href="/guides/${cat.slug}/">${esc(cat.name)}</a></nav>
   <article class="art-body">
     <header class="art-head">
-      <a class="art-cat" href="/guides/" style="color:#f59e0b">Guides</a>
+      <a class="art-cat" href="/guides/${cat.slug}/" style="color:${cat.accent}">${esc(cat.name)}</a>
       <h1>${esc(guide.title)}</h1>
       <div class="art-byline"><a class="art-author" href="/authors/${au.slug}/">${esc(au.name)}</a><span class="art-dot">&#183;</span><time datetime="${guide.date}">${fmtDate(guide.date)}</time><span class="art-dot">&#183;</span><span>${guide.readMins || 5} min read</span></div>
     </header>
@@ -182,17 +195,33 @@ ${relHtml}
 ` + FOOT_GUIDE;
 }
 
+/* ---------- category archive (Airdrops / Testnets / AI / Creators) ---------- */
+function guideCategoryHtml(cat) {
+  const url = `${SITE}/guides/${cat.slug}/`;
+  const items = published.filter((g) => (g.category || "") === cat.slug);
+  const ld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "CollectionPage", "@id": url + "#webpage", url, name: `${cat.name} Guides | CoinGyaan`, description: cat.metaDesc, isPartOf: { "@id": SITE + "/#website" }, inLanguage: "en-US", breadcrumb: { "@id": url + "#breadcrumb" } },
+    { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+      { "@type": "ListItem", position: 2, name: "Guides", item: SITE + "/guides/" },
+      { "@type": "ListItem", position: 3, name: cat.name, item: url },
+    ] },
+  ] };
+  const grid = items.length
+    ? `<div class="page-explore"><div class="nl-grid">${items.map(guideCard).join("")}</div></div>`
+    : `<div class="page-explore"><div class="nl-empty"><p>No guides yet.</p><p class="nl-empty-sub">CoinGyaan guides on this topic are coming soon. In the meantime, explore the full library.</p><a class="nl-empty-cta" href="/guides/">All guides &#8594;</a></div></div>`;
+  return head({ title: cat.seoTitle, desc: cat.metaDesc, url, extraLd: ld, robots: matureRobots(items.length) }) + `
+<main class="wrap page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>${esc(cat.name)}</span></nav>
+  <span class="page-eyebrow">Guides</span>
+  <h1>${esc(cat.h1)}</h1>
+  <p class="page-lead">${esc(cat.intro)}</p>
+  ${grid}
+</main>
+` + FOOT_LIST;
+}
+
 /* ---------- hub ---------- */
-const COVERAGE = [
-  ["Crypto education and tutorials", "Clear explainers on how Bitcoin, crypto and the broader market work, from first principles to practical use."],
-  ["Trading and technical analysis", "How to read price action, structure and common indicators, with a focus on risk rather than predictions."],
-  ["Crypto airdrop research", "How to evaluate airdrop opportunities and separate genuine programs from noise, with a research first approach."],
-  ["Testnet participation guides", "Step by step walkthroughs for taking part in testnets and early ecosystems the right way."],
-  ["Perpetual DEX research", "How onchain perpetual exchanges work, what to look at and how to compare them."],
-  ["Altcoin research and watchlists", "Frameworks for researching altcoins and building watchlists grounded in data rather than hype."],
-  ["Stock market education", "The fundamentals of equities and how traditional markets connect to crypto."],
-  ["Financial market explainers", "Plain language explainers on the wider financial system, from macro basics to market mechanics."],
-];
 function hubHtml() {
   const url = SITE + "/guides/";
   const ld = { "@context": "https://schema.org", "@graph": [
@@ -205,8 +234,8 @@ function hubHtml() {
   const latest = published.length
     ? `<div class="page-explore"><h2>Latest guides</h2><div class="nl-grid">${published.map(guideCard).join("")}</div></div>`
     : "";
-  const coverage = `<div class="page-explore"><h2>What CoinGyaan Guides covers</h2><p class="page-lead" style="margin-top:0">The library spans crypto and the wider financial markets. These are the subjects you will find here as guides are published.</p><div class="dir-grid">${
-    COVERAGE.map(([t, d]) => `<div class="dir-card"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")
+  const coverage = `<div class="page-explore"><h2>Browse Guides by category</h2><p class="page-lead" style="margin-top:0">CoinGyaan Guides are organised into four areas. Explore each as new guides are published.</p><div class="dir-grid">${
+    CATS.map((c) => `<div class="dir-card"><h3><a href="/guides/${c.slug}/" style="color:${c.accent}">${esc(c.name)}</a></h3><p>${esc(c.intro)}</p></div>`).join("")
   }</div></div>`;
   return head({ title: "Crypto and Market Guides | Research, Trading and Education | CoinGyaan", desc: "CoinGyaan Guides is a growing library of research driven guides covering crypto education, trading and technical analysis, airdrop and testnet research, perpetual DEX and altcoin research, stock market education and financial market explainers.", url, extraLd: ld, robots: matureRobots(published.length) }) + `
 <main class="wrap page">
@@ -231,10 +260,19 @@ for (const guide of all) {
 fs.writeFileSync(path.join(ROOT, "guides", "index.html"), hubHtml());
 console.log("hub          /guides/  (robots: " + matureRobots(published.length) + ", " + published.length + " published)");
 
+/* category archives: Airdrops / Testnets / AI / Creators */
+for (const cat of CATS) {
+  const dir = path.join(ROOT, "guides", cat.slug); fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), guideCategoryHtml(cat));
+  const cnt = published.filter((g) => (g.category || "") === cat.slug).length;
+  console.log("category     /guides/" + cat.slug + "/  (robots: " + matureRobots(cnt) + ", " + cnt + " guide" + (cnt === 1 ? "" : "s") + ")");
+}
+
 /* sitemap-guides.xml: hub once mature + published guides */
 const now = new Date().toISOString().slice(0, 10);
 const smUrls = [
   ...(published.length >= MATURITY ? [SITE + "/guides/"] : []),
+  ...CATS.filter((c) => published.filter((g) => (g.category || "") === c.slug).length >= MATURITY).map((c) => `${SITE}/guides/${c.slug}/`),
   ...published.map((g) => `${SITE}/guides/${g.slug}/`),
 ];
 fs.writeFileSync(path.join(ROOT, "sitemap-guides.xml"),

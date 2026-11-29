@@ -40,7 +40,10 @@
             '<a href="/news/press-releases/">Press Releases</a>' +
           '</div>' +
           '<div class="f-col"><h5>Guides</h5>' +
-            '<a href="/guides/">Guides</a>' +
+            '<a href="/guides/airdrops/">Airdrops</a>' +
+            '<a href="/guides/testnets/">Testnets</a>' +
+            '<a href="/guides/ai/">AI</a>' +
+            '<a href="/guides/creators/">Creators</a>' +
           '</div>' +
           '<div class="f-col"><h5>About</h5>' +
             '<a href="/about/mission/">Our Mission</a>' +
