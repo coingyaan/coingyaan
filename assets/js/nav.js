@@ -29,7 +29,6 @@
       { label: 'Press Releases', href: '/news/press-releases/' }
     ] },
     { label: 'Guides', key: 'g', items: [
-      { label: 'All Guides', href: '/guides/' },
       { label: 'Airdrops',   href: '/guides/airdrops/' },
       { label: 'Testnets',   href: '/guides/testnets/' },
       { label: 'AI',         href: '/guides/ai/' },
