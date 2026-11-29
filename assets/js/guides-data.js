@@ -20,6 +20,8 @@ var GUIDE_TAGS = {
   "wallets": "Wallets",
   "trading": "Trading",
   "perp-dex": "Perp DEX",
+  "creator-economy": "Creator Economy",
+  "x-monetization": "X Monetization",
 };
 
 // Primary Guides categories (archive-only pages at /guides/<slug>/). One per guide.
@@ -49,6 +51,21 @@ var GUIDE_CATEGORIES = [
 ];
 
 var GUIDES = [
+  {
+    slug: "x-growth-ocr-first-payout-13-days",
+    title: "How I Grew From 1.8K to 11K Followers in 13 Days and Earned My First $819.61 From X",
+    seoTitle: "How I Grew to 11K Followers in 13 Days and Earned $819 on X",
+    excerpt: "I grew my X account from 1.8K to 11K followers in 13 days, became eligible for Original Content Rewards and received my first $819.61 payout. Here's how.",
+    category: "creators",
+    author: "monesh-kumar",
+    date: "2026-11-29",
+    updated: "2026-11-29",
+    readMins: 8,
+    tags: ["creator-economy", "x-monetization", "research"],
+    heroImage: "/assets/images/articles/x-growth-ocr-first-payout-13-days.png",
+    draft: false,
+    featured: true,
+  },
   {
     slug: "perp-dex-airdrops-2027",
     title: "3 Perp DEXs to Watch for Potential Airdrops in 2027",
