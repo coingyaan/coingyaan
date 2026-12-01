@@ -110,6 +110,11 @@ var NEWS_TAGS = [
   { slug: "blackrock", name: "BlackRock" },
   { slug: "sec", name: "SEC" },
   { slug: "coinbase", name: "Coinbase" },
+  { slug: "us-crypto-regulation", name: "US Crypto Regulation" },
+  { slug: "irs", name: "IRS" },
+  { slug: "crypto-taxes", name: "Crypto Taxes" },
+  { slug: "form-1099-da", name: "Form 1099-DA" },
+  { slug: "digital-assets", name: "Digital Assets" },
 ];
 
 /* Author registry. Articles reference an author by key; byline shows the name.
@@ -156,6 +161,22 @@ var NEWS_INTEL_LINKS = {
 
 /* Articles, newest first. Dates are ISO (YYYY-MM-DD). */
 var NEWS_ARTICLES = [
+  {
+    type: "original",
+    slug: "us-crypto-tax-reporting-rules",
+    title: "Will the IRS Know About Your Crypto? US Crypto Tax Reporting Rules Explained",
+    seoTitle: "Will the IRS Know About Your Crypto? US Reporting Rules",
+    category: "regulation",
+    tags: ["us-crypto-regulation", "irs", "crypto-taxes", "form-1099-da", "digital-assets"],
+    date: "2026-12-01",
+    updated: "2026-12-01",
+    author: "monesh-kumar",
+    readMins: 12,
+    excerpt: "Learn how the IRS tracks crypto transactions, what Form 1099-DA reports, which exchanges share data and what US crypto investors need to know.",
+    cover: "/assets/images/articles/us-crypto-tax-reporting-rules-hero.jpg",
+    heroImage: "/assets/images/articles/us-crypto-tax-reporting-rules-hero.jpg",
+    featured: false,
+  },
   {
     type: "original",
     slug: "bitcoin-price-outlook-what-happens-next",
