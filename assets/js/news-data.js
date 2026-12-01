@@ -115,6 +115,9 @@ var NEWS_TAGS = [
   { slug: "crypto-taxes", name: "Crypto Taxes" },
   { slug: "form-1099-da", name: "Form 1099-DA" },
   { slug: "digital-assets", name: "Digital Assets" },
+  { slug: "hmrc", name: "HMRC" },
+  { slug: "carf", name: "CARF" },
+  { slug: "dac8", name: "DAC8" },
 ];
 
 /* Author registry. Articles reference an author by key; byline shows the name.
@@ -161,6 +164,22 @@ var NEWS_INTEL_LINKS = {
 
 /* Articles, newest first. Dates are ISO (YYYY-MM-DD). */
 var NEWS_ARTICLES = [
+  {
+    type: "original",
+    slug: "uk-eu-crypto-tax-reporting-rules",
+    title: "Will HMRC or European Tax Authorities Track Your Crypto? CARF and DAC8 Explained",
+    seoTitle: "Will HMRC Track Your Crypto? UK and EU Rules Explained",
+    category: "regulation",
+    tags: ["crypto-taxes", "hmrc", "carf", "dac8", "digital-assets"],
+    date: "2026-12-01",
+    updated: "2026-12-01",
+    author: "monesh-kumar",
+    readMins: 11,
+    excerpt: "Find out how CARF and DAC8 affect crypto reporting in the UK and EU, including HMRC, exchanges, Ledger wallets, DeFi and tax reporting deadlines.",
+    cover: "/assets/images/articles/uk-eu-crypto-tax-reporting-rules-hero.jpg",
+    heroImage: "/assets/images/articles/uk-eu-crypto-tax-reporting-rules-hero.jpg",
+    featured: false,
+  },
   {
     type: "original",
     slug: "us-crypto-tax-reporting-rules",
