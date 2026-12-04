@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 452" role="img" aria-label="A theoretical quantum attack on Bitcoin. Normal and secure today: a private key derives a public key, which produces a digital signature that authorizes a spend. The theoretical future threat: a large quantum computer running Shor's algorithm could reverse a public key back to its private key. No quantum computer today can do this, and Bitcoin has not been quantum-hacked.">
+<rect width="640" height="452" rx="16" fill="#0b1424"/>
+<text x="320" y="36" text-anchor="middle" font-family="Inter, Arial, sans-serif" fill="#97fce4" font-size="13.5" font-weight="700" letter-spacing="1.3">A THEORETICAL QUANTUM ATTACK ON BITCOIN</text>
+
+<!-- reverse theoretical arrow arcing above the boxes: public key -> private key -->
+<path d="M 320 150 C 320 86, 112 86, 112 148" fill="none" stroke="#f87171" stroke-width="2.4" stroke-dasharray="7 6"/>
+<polygon points="112,150 106,136 118,136" fill="#f87171"/>
+<text x="216" y="78" text-anchor="middle" font-family="Inter, Arial, sans-serif" fill="#f87171" font-size="13" font-weight="700">Shor's algorithm on a future quantum computer</text>
+<text x="216" y="96" text-anchor="middle" font-family="Inter, Arial, sans-serif" fill="#fca5a5" font-size="12">could in theory reverse this step</text>
+
+<!-- three boxes -->
+<g font-family="Inter, Arial, sans-serif">
+  <rect x="24" y="150" width="168" height="78" rx="11" fill="#0f1b2e" stroke="#334155" stroke-width="1.5"/>
+  <text x="108" y="186" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Private key</text>
+  <text x="108" y="208" text-anchor="middle" fill="#94a3b8" font-size="12.5">you keep it secret</text>
+
+  <rect x="236" y="150" width="168" height="78" rx="11" fill="#0f1b2e" stroke="#334155" stroke-width="1.5"/>
+  <text x="320" y="186" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Public key</text>
+  <text x="320" y="208" text-anchor="middle" fill="#94a3b8" font-size="12.5">can appear on-chain</text>
+
+  <rect x="448" y="150" width="168" height="78" rx="11" fill="#0f1b2e" stroke="#334155" stroke-width="1.5"/>
+  <text x="532" y="186" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Signature</text>
+  <text x="532" y="208" text-anchor="middle" fill="#94a3b8" font-size="12.5">authorizes a spend</text>
+
+  <!-- forward arrows -->
+  <line x1="196" y1="189" x2="232" y2="189" stroke="#16c784" stroke-width="2.6"/>
+  <polygon points="232,189 222,184 222,194" fill="#16c784"/>
+  <line x1="408" y1="189" x2="444" y2="189" stroke="#16c784" stroke-width="2.6"/>
+  <polygon points="444,189 434,184 434,194" fill="#16c784"/>
+</g>
+<text x="320" y="258" text-anchor="middle" font-family="Inter, Arial, sans-serif" fill="#16c784" font-size="12.5" font-weight="600">Normal direction, secure on today's computers</text>
+
+<!-- banner -->
+<rect x="24" y="290" width="592" height="134" rx="12" fill="#1a1205" stroke="#f59e0b" stroke-width="1.3" stroke-opacity="0.5"/>
+<text x="320" y="326" text-anchor="middle" font-family="Inter, Arial, sans-serif" fill="#f59e0b" font-size="15" font-weight="700">Theoretical future threat, not a current attack</text>
+<text x="320" y="356" text-anchor="middle" font-family="Inter, Arial, sans-serif" fill="#cbd5e1" font-size="13.5">No quantum computer today can recover a Bitcoin private key.</text>
+<text x="320" y="378" text-anchor="middle" font-family="Inter, Arial, sans-serif" fill="#cbd5e1" font-size="13.5">Bitcoin has not been quantum-hacked, and its signatures</text>
+<text x="320" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" fill="#cbd5e1" font-size="13.5">have not been publicly broken.</text>
+</svg>

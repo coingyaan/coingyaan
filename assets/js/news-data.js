@@ -118,6 +118,11 @@ var NEWS_TAGS = [
   { slug: "hmrc", name: "HMRC" },
   { slug: "carf", name: "CARF" },
   { slug: "dac8", name: "DAC8" },
+  { slug: "quantum-computing", name: "Quantum Computing" },
+  { slug: "post-quantum-cryptography", name: "Post-Quantum Cryptography" },
+  { slug: "ai", name: "AI" },
+  { slug: "bitcoin-security", name: "Bitcoin Security" },
+  { slug: "cryptography", name: "Cryptography" },
 ];
 
 /* Author registry. Articles reference an author by key; byline shows the name.
@@ -164,6 +169,22 @@ var NEWS_INTEL_LINKS = {
 
 /* Articles, newest first. Dates are ISO (YYYY-MM-DD). */
 var NEWS_ARTICLES = [
+  {
+    type: "original",
+    slug: "bitcoin-quantum-computing-threat",
+    title: "Bitcoin's Quantum Threat Explained: Is BTC's Cryptography Really at Risk?",
+    seoTitle: "Bitcoin's Quantum Threat: Can Quantum Computers Break BTC?",
+    category: "crypto",
+    tags: ["bitcoin", "quantum-computing", "post-quantum-cryptography", "ai", "bitcoin-security", "cryptography"],
+    date: "2026-12-04",
+    updated: "2026-12-04",
+    author: "monesh-kumar",
+    readMins: 10,
+    excerpt: "Can quantum computers break Bitcoin? Understand the AI encryption scare, post-quantum cryptography, BTC's security risks and possible upgrades.",
+    cover: "/assets/images/articles/bitcoin-quantum-computing-threat-hero.jpg",
+    heroImage: "/assets/images/articles/bitcoin-quantum-computing-threat-hero.jpg",
+    featured: false,
+  },
   {
     type: "original",
     slug: "uk-eu-crypto-tax-reporting-rules",
