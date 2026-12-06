@@ -21,6 +21,7 @@
       { label: 'Open Interest',          href: '/open-interest/' },
       { label: 'ETF Flows',              href: '/etf-flows/' }
     ] },
+    { label: 'Terminal', href: '/terminal/' },
     { label: 'News', key: 'n', items: [
       { label: 'Crypto',         href: '/news/crypto/' },
       { label: 'Stocks',         href: '/news/stocks/' },

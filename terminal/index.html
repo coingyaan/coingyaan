@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b1120" />
+<meta name="color-scheme" content="dark" />
+<title>CoinGyaan Terminal: Crypto Market Scanner and Trading Calculators</title>
+<meta name="description" content="Compare crypto perpetual markets across leading exchanges, track funding rates and open interest, then use free trading calculators with CoinGyaan Terminal." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://coingyaan.com/terminal/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CoinGyaan" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="CoinGyaan Terminal: Crypto Market Scanner and Trading Calculators" />
+<meta property="og:description" content="Compare crypto perpetual markets across leading exchanges, track funding rates and open interest, then use free trading calculators with CoinGyaan Terminal." />
+<meta property="og:url" content="https://coingyaan.com/terminal/" />
+<meta property="og:image" content="https://coingyaan.com/assets/images/brand/universal-share-v1.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="CoinGyaan Crypto Intelligence" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@coin_gyaan" />
+<meta name="twitter:title" content="CoinGyaan Terminal: Crypto Market Scanner and Trading Calculators" />
+<meta name="twitter:description" content="Compare crypto perpetual markets across leading exchanges, track funding rates and open interest, then use free trading calculators with CoinGyaan Terminal." />
+<meta name="twitter:image" content="https://coingyaan.com/assets/images/brand/universal-share-v1.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://coingyaan.com/#organization",
+      "name": "CoinGyaan",
+      "url": "https://coingyaan.com/",
+      "logo": { "@type": "ImageObject", "url": "https://coingyaan.com/assets/images/brand/coingyaan-mark.png", "width": 512, "height": 512 },
+      "foundingDate": "2017",
+      "founder": { "@type": "Person", "name": "Monesh Kumar" },
+      "sameAs": ["https://twitter.com/coin_gyaan", "https://t.me/coingyaan"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://coingyaan.com/#website",
+      "url": "https://coingyaan.com/",
+      "name": "CoinGyaan",
+      "description": "Crypto Intelligence for Smarter Decisions",
+      "publisher": { "@id": "https://coingyaan.com/#organization" },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://coingyaan.com/terminal/#webpage",
+      "url": "https://coingyaan.com/terminal/",
+      "name": "CoinGyaan Terminal: Crypto Market Scanner and Trading Calculators",
+      "description": "Compare crypto perpetual markets across leading exchanges, track funding rates and open interest, then use free trading calculators with CoinGyaan Terminal.",
+      "isPartOf": { "@id": "https://coingyaan.com/#website" },
+      "inLanguage": "en-US",
+      "breadcrumb": { "@id": "https://coingyaan.com/terminal/#breadcrumb" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://coingyaan.com/terminal/#app",
+      "name": "CoinGyaan Terminal",
+      "url": "https://coingyaan.com/terminal/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Cross exchange perpetual market scanner with funding, open interest and volume comparison, plus profit and loss, position size, liquidation, funding fee and break-even calculators.",
+      "publisher": { "@id": "https://coingyaan.com/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://coingyaan.com/terminal/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://coingyaan.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Terminal", "item": "https://coingyaan.com/terminal/" }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Terminal deliberately does not load the AdSense script, so no ads interrupt the scanner or calculators. -->
+<meta name="google-adsense-account" content="ca-pub-9704432095241296" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/coingyaan-favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/coingyaan-favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/coingyaan-apple-touch-icon-180x180.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/coingyaan.css" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DXY9ZZ543X"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DXY9ZZ543X');</script>
+</head>
+<body>
+<div id="site-nav"></div>
+<main class="wrap ol tm" id="top">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Terminal</span></nav>
+  <span class="page-eyebrow">Terminal</span>
+  <h1>CoinGyaan <em>Terminal</em></h1>
+  <p class="page-lead">Cross exchange market intelligence and trading tools.</p>
+  <div class="tm-meta">
+    <span class="tm-pill">Data refreshes about every <b>60 seconds</b>, not tick by tick</span>
+    <span class="tm-pill">Times shown in <b>UTC</b></span>
+    <span class="tm-pill">Free, no account or wallet</span>
+  </div>
+  <nav class="tm-jump" aria-label="Terminal sections"><a href="#scanner">Market scanner</a><a href="#compare">Exchange comparison</a><a href="#calculators">Calculators</a><a href="#method">How the data works</a></nav>
+
+  <!-- ============ MARKET SCANNER ============ -->
+  <section class="tm-sec" id="scanner" aria-labelledby="scan-h">
+    <h2 id="scan-h">Market scanner</h2>
+    <p class="tm-sub">Perpetual futures for one asset across decentralized and centralized venues. Venues are switched on one by one after their data is verified against the live source. Funding is shown at its native settlement interval and as an 8 hour equivalent so venues can be compared.</p>
+    <div class="ol-panel" style="margin:0">
+      <div class="ol-phd">
+        <span class="ol-phd-t"><i class="dot" data-tm="dot"></i><span data-tm="title">Scanner · BTC perpetuals</span></span>
+        <span class="bmo-live" data-tm="stamp" aria-live="polite">Loading market data</span>
+      </div>
+      <div class="tm-controls">
+        <div class="tm-ctl">
+          <span class="tm-k" id="tm-lbl-venue">Venues</span>
+          <div class="tm-seg" role="group" aria-labelledby="tm-lbl-venue" data-tm="venue-seg">
+            <button type="button" data-v="all" aria-pressed="true">All</button>
+            <button type="button" data-v="perp-dex" aria-pressed="false">Perp DEXs</button>
+            <button type="button" data-v="perp-cex" aria-pressed="false">Perp CEXs</button>
+          </div>
+        </div>
+        <div class="tm-ctl">
+          <span class="tm-k" id="tm-lbl-asset">Asset</span>
+          <div class="tm-seg gold" role="group" aria-labelledby="tm-lbl-asset" data-tm="asset-seg">
+            <button type="button" data-a="BTC" aria-pressed="true">BTC</button>
+            <button type="button" data-a="ETH" aria-pressed="false">ETH</button>
+            <button type="button" data-a="SOL" aria-pressed="false">SOL</button>
+          </div>
+        </div>
+        <div class="tm-ctl">
+          <label class="tm-k" for="tm-sort">Sort by</label>
+          <select class="tm-sel" id="tm-sort" data-tm="sort">
+            <option value="oi">Open interest</option>
+            <option value="volume">24h volume</option>
+            <option value="funding">Funding (8h equivalent)</option>
+            <option value="price">Price</option>
+            <option value="name">Exchange name</option>
+          </select>
+        </div>
+        <div class="tm-ctl">
+          <span class="tm-k" id="tm-lbl-dir">Order</span>
+          <div class="tm-seg" role="group" aria-labelledby="tm-lbl-dir" data-tm="dir-seg">
+            <button type="button" data-d="desc" aria-pressed="true">High to low</button>
+            <button type="button" data-d="asc" aria-pressed="false">Low to high</button>
+          </div>
+        </div>
+        <div class="tm-ctl tm-counts" data-tm="counts" aria-live="polite"></div>
+      </div>
+      <div class="tm-stats" aria-live="polite">
+        <div class="tm-stat"><div class="tm-stat-k">Average funding, 8h equivalent</div><div class="tm-stat-v" data-tm="s-fund">--</div><div class="tm-stat-n" data-tm="s-fund-n">&nbsp;</div></div>
+        <div class="tm-stat"><div class="tm-stat-k">Aggregate open interest</div><div class="tm-stat-v" data-tm="s-oi">--</div><div class="tm-stat-n" data-tm="s-oi-n">&nbsp;</div></div>
+        <div class="tm-stat"><div class="tm-stat-k">Aggregate 24h volume</div><div class="tm-stat-v" data-tm="s-vol">--</div><div class="tm-stat-n" data-tm="s-vol-n">&nbsp;</div></div>
+        <div class="tm-stat"><div class="tm-stat-k">Cross venue mark price spread</div><div class="tm-stat-v" data-tm="s-spread">--</div><div class="tm-stat-n" data-tm="s-spread-n">&nbsp;</div></div>
+      </div>
+      <div class="tm-tblwrap">
+        <table class="tm-tbl" data-tm="table">
+          <caption class="tm-sr">Perpetual market data by exchange for the selected asset</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-k="name" aria-sort="none"><button type="button">Exchange <span class="ind" aria-hidden="true">&#9650;&#9660;</span></button></th>
+              <th scope="col" data-k="price" aria-sort="none"><button type="button">Price <span class="ind" aria-hidden="true">&#9650;&#9660;</span></button></th>
+              <th scope="col">Funding (native)</th>
+              <th scope="col" data-k="funding" aria-sort="none"><button type="button">8h equiv. <span class="ind" aria-hidden="true">&#9650;&#9660;</span></button></th>
+              <th scope="col" data-k="oi" aria-sort="descending"><button type="button">Open interest <span class="ind" aria-hidden="true">&#9650;&#9660;</span></button></th>
+              <th scope="col" data-k="volume" aria-sort="none"><button type="button">24h volume <span class="ind" aria-hidden="true">&#9650;&#9660;</span></button></th>
+              <th scope="col">Updated</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody data-tm="tbody">
+            <tr><td colspan="8"><span class="tm-skel"></span></td></tr><tr><td colspan="8"><span class="tm-skel"></span></td></tr><tr><td colspan="8"><span class="tm-skel"></span></td></tr><tr><td colspan="8"><span class="tm-skel"></span></td></tr><tr><td colspan="8"><span class="tm-skel"></span></td></tr>
+          </tbody>
+        </table>
+        <noscript><p class="tm-msg">The market scanner needs JavaScript. The methodology below explains every figure it shows.</p></noscript>
+      </div>
+      <div class="tm-foot" data-tm="foot">Price is the venue's mark price unless labelled otherwise. Open interest and volume are USD notional, with USDT and USDC treated at par. The 8 hour equivalent scales the current rate to an 8 hour interval for comparison. It is not a forecast of future payments. Missing values are never counted as zero.</div>
+    </div>
+  </section>
+
+  <!-- ============ COMPARISON ============ -->
+  <section class="tm-sec" id="compare" aria-labelledby="cmp-h">
+    <h2 id="cmp-h">Exchange comparison</h2>
+    <p class="tm-sub">Pick two to five venues to compare funding, open interest and volume for the asset selected in the scanner. Bars are scaled within your selection.</p>
+    <div class="ol-panel" style="margin:0">
+      <div class="ol-phd"><span class="ol-phd-t" data-tm="cmp-title">Comparison · BTC perpetuals</span><span class="bmo-live" data-tm="cmp-stamp">&nbsp;</span></div>
+      <div class="tm-cmp-pick" role="group" aria-label="Venues to compare" data-tm="cmp-pick"></div>
+      <div class="tm-cmp-grid">
+        <div class="tm-cmp-col"><div class="tm-cmp-h"><span class="t">Funding, 8h equivalent</span><span class="s">centre = 0%</span></div><div data-tm="cmp-fund"></div></div>
+        <div class="tm-cmp-col"><div class="tm-cmp-h"><span class="t">Open interest</span><span class="s">USD notional</span></div><div data-tm="cmp-oi"></div></div>
+        <div class="tm-cmp-col"><div class="tm-cmp-h"><span class="t">24h volume</span><span class="s">USD notional</span></div><div data-tm="cmp-vol"></div></div>
+      </div>
+      <div class="tm-read" data-tm="cmp-read" aria-live="polite">Select venues to compare.</div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATORS ============ -->
+  <section class="tm-sec" id="calculators" aria-labelledby="calc-h">
+    <h2 id="calc-h">Trading calculators</h2>
+    <p class="tm-sub">Five calculators for linear (USD margined) perpetuals. They run entirely in your browser and nothing you type is sent or stored. The fields start with example inputs, not live prices. Each one shows its formula and assumptions. They are educational estimates, not exchange quotes.</p>
+    <div class="ol-panel" style="margin:0">
+      <div class="tm-tabs" role="tablist" aria-label="Calculators" data-tm="tabs">
+        <button type="button" role="tab" id="t-pnl" aria-controls="c-pnl" aria-selected="true">Profit and loss</button>
+        <button type="button" role="tab" id="t-size" aria-controls="c-size" aria-selected="false" tabindex="-1">Position size</button>
+        <button type="button" role="tab" id="t-liq" aria-controls="c-liq" aria-selected="false" tabindex="-1">Liquidation estimate</button>
+        <button type="button" role="tab" id="t-fund" aria-controls="c-fund" aria-selected="false" tabindex="-1">Funding fee</button>
+        <button type="button" role="tab" id="t-be" aria-controls="c-be" aria-selected="false" tabindex="-1">Break-even price</button>
+      </div>
+
+      <div class="tm-calc on" id="c-pnl" role="tabpanel" aria-labelledby="t-pnl" tabindex="0">
+        <form class="tm-calc-in" data-calc="pnl" onsubmit="return false" novalidate>
+          <div class="tm-field full"><span class="lbl" id="pnl-side-l">Direction</span>
+            <div class="tm-seg" role="group" aria-labelledby="pnl-side-l" data-side><button type="button" data-s="long" aria-pressed="true">Long</button><button type="button" data-s="short" aria-pressed="false">Short</button></div></div>
+          <div class="tm-field" data-f="entry"><label for="pnl-entry">Entry price <button type="button" class="tm-fill" data-fill="pnl-entry" hidden>Use current</button></label><div class="tm-inp"><input id="pnl-entry" type="number" inputmode="decimal" step="any" value="60000"><span class="u">USD</span></div></div>
+          <div class="tm-field" data-f="exit"><label for="pnl-exit">Exit price</label><div class="tm-inp"><input id="pnl-exit" type="number" inputmode="decimal" step="any" value="63000"><span class="u">USD</span></div></div>
+          <div class="tm-field" data-f="qty"><label for="pnl-qty">Position size</label><div class="tm-inp"><input id="pnl-qty" type="number" inputmode="decimal" step="any" value="0.5"><span class="u" data-unit>BTC</span></div></div>
+          <div class="tm-field" data-f="leverage"><label for="pnl-lev">Leverage</label><div class="tm-inp"><input id="pnl-lev" type="number" inputmode="decimal" step="any" value="5"><span class="u">x</span></div></div>
+          <div class="tm-field full" data-f="feePct"><label for="pnl-fee">Trading fee per side</label><div class="tm-inp"><input id="pnl-fee" type="number" inputmode="decimal" step="any" value="0.05"><span class="u">%</span></div></div>
+        </form>
+        <div class="tm-calc-out" aria-live="polite">
+          <div class="tm-res-k">Net profit or loss</div><div class="tm-res-v" data-o="net">--</div><div class="tm-res-n" data-o="roe"></div>
+          <div class="tm-rows">
+            <div class="tm-row"><span class="k">Gross PnL</span><span class="v" data-o="gross">--</span></div>
+            <div class="tm-row"><span class="k">Fees, open and close</span><span class="v" data-o="fees">--</span></div>
+            <div class="tm-row"><span class="k">Initial margin</span><span class="v" data-o="margin">--</span></div>
+            <div class="tm-row"><span class="k">Price move</span><span class="v" data-o="move">--</span></div>
+          </div>
+          <div class="tm-err" data-o="err" role="alert"></div>
+          <div class="tm-formula"><div class="t">Formula</div><code>Long gross  = size × (exit − entry)
+Short gross = size × (entry − exit)
+Fees        = fee% × size × (entry + exit)
+Net         = gross − fees
+Return      = net ÷ (size × entry ÷ leverage)</code></div>
+          <p class="tm-assume"><b>Assumptions:</b> linear USD margined contract, one entry and one exit, the same fee on both sides. Funding payments and slippage are excluded. Leverage changes the return on margin, not the dollar result.</p>
+        </div>
+      </div>
+
+      <div class="tm-calc" id="c-size" role="tabpanel" aria-labelledby="t-size" tabindex="0">
+        <form class="tm-calc-in" data-calc="size" onsubmit="return false" novalidate>
+          <div class="tm-field" data-f="balance"><label for="sz-bal">Account balance</label><div class="tm-inp"><input id="sz-bal" type="number" inputmode="decimal" step="any" value="10000"><span class="u">USD</span></div></div>
+          <div class="tm-field" data-f="riskPct"><label for="sz-risk">Risk per trade</label><div class="tm-inp"><input id="sz-risk" type="number" inputmode="decimal" step="any" value="1"><span class="u">%</span></div></div>
+          <div class="tm-field" data-f="entry"><label for="sz-entry">Entry price <button type="button" class="tm-fill" data-fill="sz-entry" hidden>Use current</button></label><div class="tm-inp"><input id="sz-entry" type="number" inputmode="decimal" step="any" value="60000"><span class="u">USD</span></div></div>
+          <div class="tm-field" data-f="stop"><label for="sz-stop">Stop-loss price</label><div class="tm-inp"><input id="sz-stop" type="number" inputmode="decimal" step="any" value="58500"><span class="u">USD</span></div></div>
+          <div class="tm-field full" data-f="feePct"><label for="sz-fee">Trading fee per side</label><div class="tm-inp"><input id="sz-fee" type="number" inputmode="decimal" step="any" value="0.05"><span class="u">%</span></div></div>
+        </form>
+        <div class="tm-calc-out" aria-live="polite">
+          <div class="tm-res-k">Position size</div><div class="tm-res-v" data-o="qty">--</div><div class="tm-res-n" data-o="notional"></div>
+          <div class="tm-rows">
+            <div class="tm-row"><span class="k">Amount at risk</span><span class="v" data-o="risk">--</span></div>
+            <div class="tm-row"><span class="k">Direction implied by the stop</span><span class="v" data-o="dir">--</span></div>
+            <div class="tm-row"><span class="k">Stop distance</span><span class="v" data-o="dist">--</span></div>
+            <div class="tm-row"><span class="k">Leverage if fully margined by the balance</span><span class="v" data-o="lev">--</span></div>
+          </div>
+          <div class="tm-err" data-o="err" role="alert"></div>
+          <div class="tm-formula"><div class="t">Formula</div><code>Risk amount   = balance × risk%
+Loss per unit = |entry − stop| + fee% × (entry + stop)
+Size          = risk amount ÷ loss per unit
+Notional      = size × entry</code></div>
+          <p class="tm-assume"><b>Assumptions:</b> the stop fills exactly at the stop price and fees on both sides are included in the risk. In fast markets stops can slip, so a real loss can exceed the planned amount.</p>
+        </div>
+      </div>
+
+      <div class="tm-calc" id="c-liq" role="tabpanel" aria-labelledby="t-liq" tabindex="0">
+        <form class="tm-calc-in" data-calc="liq" onsubmit="return false" novalidate>
+          <div class="tm-field full"><span class="lbl" id="lq-side-l">Direction</span>
+            <div class="tm-seg" role="group" aria-labelledby="lq-side-l" data-side><button type="button" data-s="long" aria-pressed="true">Long</button><button type="button" data-s="short" aria-pressed="false">Short</button></div></div>
+          <div class="tm-field" data-f="entry"><label for="lq-entry">Entry price <button type="button" class="tm-fill" data-fill="lq-entry" hidden>Use current</button></label><div class="tm-inp"><input id="lq-entry" type="number" inputmode="decimal" step="any" value="60000"><span class="u">USD</span></div></div>
+          <div class="tm-field" data-f="leverage"><label for="lq-lev">Leverage</label><div class="tm-inp"><input id="lq-lev" type="number" inputmode="decimal" step="any" value="10"><span class="u">x</span></div></div>
+          <div class="tm-field full" data-f="mmrPct"><label for="lq-mmr">Maintenance margin rate</label><div class="tm-inp"><input id="lq-mmr" type="number" inputmode="decimal" step="any" value="0.5"><span class="u">%</span></div></div>
+        </form>
+        <div class="tm-calc-out" aria-live="polite">
+          <div class="tm-res-k">Estimated liquidation price</div><div class="tm-res-v" data-o="price">--</div><div class="tm-res-n" data-o="dist"></div>
+          <div class="tm-rows">
+            <div class="tm-row"><span class="k">Initial margin rate</span><span class="v" data-o="imr">--</span></div>
+            <div class="tm-row"><span class="k">Maintenance margin rate used</span><span class="v" data-o="mmr">--</span></div>
+          </div>
+          <div class="tm-err" data-o="err" role="alert"></div>
+          <div class="tm-formula"><div class="t">Formula (isolated margin, simplified)</div><code>Long  liquidation ≈ entry × (1 − 1/leverage) ÷ (1 − MMR)
+Short liquidation ≈ entry × (1 + 1/leverage) ÷ (1 + MMR)</code></div>
+          <div class="tm-caution"><b>This is a simplified estimate and will not match any exchange exactly.</b> Venues liquidate on their own mark price, use maintenance margin tiers that rise with position size, deduct fees and funding from margin and treat cross margin differently. Use the liquidation price shown by your venue.</div>
+        </div>
+      </div>
+
+      <div class="tm-calc" id="c-fund" role="tabpanel" aria-labelledby="t-fund" tabindex="0">
+        <form class="tm-calc-in" data-calc="fund" onsubmit="return false" novalidate>
+          <div class="tm-field full"><span class="lbl" id="fd-side-l">Direction</span>
+            <div class="tm-seg" role="group" aria-labelledby="fd-side-l" data-side><button type="button" data-s="long" aria-pressed="true">Long</button><button type="button" data-s="short" aria-pressed="false">Short</button></div></div>
+          <div class="tm-field" data-f="notional"><label for="fd-notional">Position notional</label><div class="tm-inp"><input id="fd-notional" type="number" inputmode="decimal" step="any" value="25000"><span class="u">USD</span></div></div>
+          <div class="tm-field" data-f="ratePct"><label for="fd-rate">Funding rate per interval</label><div class="tm-inp"><input id="fd-rate" type="number" inputmode="decimal" step="any" value="0.01"><span class="u">%</span></div></div>
+          <div class="tm-field" data-f="intervalHours"><label for="fd-int">Funding interval</label><div class="tm-inp"><select id="fd-int"><option value="1">1 hour</option><option value="4">4 hours</option><option value="8" selected>8 hours</option></select></div></div>
+          <div class="tm-field" data-f="holdHours"><label for="fd-hold">Holding period</label><div class="tm-inp"><input id="fd-hold" type="number" inputmode="decimal" step="any" value="72"><span class="u">hours</span></div></div>
+        </form>
+        <div class="tm-calc-out" aria-live="polite">
+          <div class="tm-res-k" data-o="label">Total funding</div><div class="tm-res-v" data-o="amount">--</div><div class="tm-res-n" data-o="note"></div>
+          <div class="tm-rows">
+            <div class="tm-row"><span class="k">Funding settlements</span><span class="v" data-o="events">--</span></div>
+            <div class="tm-row"><span class="k">Per settlement</span><span class="v" data-o="per">--</span></div>
+            <div class="tm-row"><span class="k">Annualized rate</span><span class="v" data-o="apr">--</span></div>
+          </div>
+          <div class="tm-err" data-o="err" role="alert"></div>
+          <div class="tm-formula"><div class="t">Formula</div><code>Settlements    = holding hours ÷ interval
+Per settlement = notional × rate
+Total          = per settlement × settlements
+Positive rate: longs pay and shorts receive
+Annualized     = rate × (24 ÷ interval) × 365</code></div>
+          <p class="tm-assume"><b>Assumptions:</b> the rate stays constant and the notional does not move with price. Real funding resets every interval. Partial intervals are counted proportionally, while most venues only charge at settlement times.</p>
+        </div>
+      </div>
+
+      <div class="tm-calc" id="c-be" role="tabpanel" aria-labelledby="t-be" tabindex="0">
+        <form class="tm-calc-in" data-calc="be" onsubmit="return false" novalidate>
+          <div class="tm-field full"><span class="lbl" id="be-side-l">Direction</span>
+            <div class="tm-seg" role="group" aria-labelledby="be-side-l" data-side><button type="button" data-s="long" aria-pressed="true">Long</button><button type="button" data-s="short" aria-pressed="false">Short</button></div></div>
+          <div class="tm-field" data-f="entry"><label for="be-entry">Entry price <button type="button" class="tm-fill" data-fill="be-entry" hidden>Use current</button></label><div class="tm-inp"><input id="be-entry" type="number" inputmode="decimal" step="any" value="60000"><span class="u">USD</span></div></div>
+          <div class="tm-field" data-f="feePct"><label for="be-fee">Trading fee per side</label><div class="tm-inp"><input id="be-fee" type="number" inputmode="decimal" step="any" value="0.05"><span class="u">%</span></div></div>
+          <div class="tm-field full" data-f="fundingPct"><label for="be-fund">Funding paid while holding (optional)</label><div class="tm-inp"><input id="be-fund" type="number" inputmode="decimal" step="any" value="0.03"><span class="u">% of notional</span></div></div>
+        </form>
+        <div class="tm-calc-out" aria-live="polite">
+          <div class="tm-res-k">Break-even exit price</div><div class="tm-res-v" data-o="price">--</div><div class="tm-res-n" data-o="move"></div>
+          <div class="tm-rows">
+            <div class="tm-row"><span class="k">Round trip fees</span><span class="v" data-o="fees">--</span></div>
+            <div class="tm-row"><span class="k">Funding cost</span><span class="v" data-o="fcost">--</span></div>
+          </div>
+          <div class="tm-err" data-o="err" role="alert"></div>
+          <div class="tm-formula"><div class="t">Formula</div><code>f = fee% per side, c = funding paid as % of notional
+Long  break-even = entry × (1 + f + c) ÷ (1 − f)
+Short break-even = entry × (1 − f − c) ÷ (1 + f)</code></div>
+          <p class="tm-assume"><b>Assumptions:</b> fees are charged on notional at entry and exit and funding is entered as a cost. Use a negative value if you received funding. Slippage is not included.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ METHODOLOGY ============ -->
+  <section class="tm-sec ol-prose" id="method" aria-labelledby="method-h">
+    <h2 id="method-h">How the data works</h2>
+    <p>Terminal reads each venue's official public market data API on CoinGyaan's servers, converts every figure into one consistent format and caches the result. Your browser only talks to CoinGyaan, never to the exchanges. The snapshot refreshes about once a minute.</p>
+    <h3>Funding</h3>
+    <p>Venues settle funding on different schedules, commonly every 1, 4 or 8 hours. Terminal shows each venue's current rate at its native interval and an 8 hour equivalent that scales that rate to a common interval. The equivalent is for comparison only. Rates reset every interval, so it is not a forecast of what a position will pay.</p>
+    <h3>Open interest and volume</h3>
+    <p>Open interest is shown as USD notional for one side of the market, which is the standard convention. Where a venue reports open interest differently, for example as separate long and short trader positions, the figure is labelled and left out of the aggregate. Volume is 24 hour traded notional. USDT and USDC are treated at par with the US dollar.</p>
+    <h3>Prices</h3>
+    <p>The scanner shows each venue's mark price, the price used for margin and liquidation. If a venue only publishes an index or last traded price, the row says so and that venue is left out of the cross venue spread so different price types are never compared.</p>
+    <h3>Data status</h3>
+    <p><b>Live</b> means fetched in the latest refresh. <b>Delayed</b> means the venue's own timestamp is older than a few minutes. <b>Stale</b> means the latest fetch failed and the last good values are shown with their original time. <b>Unavailable</b> means no usable data. <b>Unsupported</b> means the venue does not list that market. <b>Pending</b> means the integration is awaiting verification against the live venue and no values are shown yet. A venue marked <b>partial data</b> is verified for some metrics or assets only. The others stay empty until they are confirmed. Totals only include live and delayed figures and always say how many venues contributed.</p>
+    <h3>Funding differences are not free money</h3>
+    <p>A funding rate gap between venues does not by itself mean a profitable trade. Fees, slippage, execution timing, collateral and transfer costs, liquidation risk on each leg and differences in how venues settle can remove or reverse the difference.</p>
+    <p class="ol-final">CoinGyaan provides market intelligence and educational tools. Nothing here is financial advice. Derivatives trading is risky and leverage can cause losses larger than your initial margin. Make your own decisions.</p>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/js/nav.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script defer src="/assets/js/terminal-calc.js"></script>
+<script defer src="/assets/js/terminal-page.js"></script>
+</body>
+</html>
