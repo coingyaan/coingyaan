@@ -52,6 +52,21 @@ var GUIDE_CATEGORIES = [
 
 var GUIDES = [
   {
+    slug: "how-to-grow-on-x",
+    title: "How to Grow on X in 2027: What Actually Drives Organic Reach",
+    seoTitle: "How to Grow on X in 2027: A Practical Growth Strategy",
+    excerpt: "Learn how to grow on X in 2027 with a practical strategy for organic reach, content discovery, engagement, audience building and creator monetization.",
+    category: "creators",
+    author: "monesh-kumar",
+    date: "2026-12-10",
+    updated: "2026-12-10",
+    readMins: 10,
+    tags: ["creator-economy", "x-monetization"],
+    heroImage: "/assets/images/articles/how-to-grow-on-x.jpg",
+    draft: false,
+    featured: false,
+  },
+  {
     slug: "x-growth-ocr-first-payout-13-days",
     title: "How I Grew From 1.8K to 11K Followers in 13 Days and Earned My First $819.61 From X",
     seoTitle: "How I Grew to 11K Followers in 13 Days and Earned $819 on X",
