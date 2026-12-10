@@ -52,6 +52,21 @@ var GUIDE_CATEGORIES = [
 
 var GUIDES = [
   {
+    slug: "x-creator-payouts-by-niche",
+    title: "Same Impressions, Different Payouts: The Economics of X Creators",
+    seoTitle: "X Creator Payouts by Niche: Why Earnings Differ",
+    excerpt: "Why can two X creators earn different payouts from similar impressions? Explore creator rewards estimates across AI, technology, crypto and other niches.",
+    category: "creators",
+    author: "monesh-kumar",
+    date: "2026-12-10",
+    updated: "2026-12-10",
+    readMins: 9,
+    tags: ["creator-economy", "x-monetization"],
+    heroImage: "/assets/images/articles/x-creator-payouts-by-niche.jpg",
+    draft: false,
+    featured: false,
+  },
+  {
     slug: "how-to-grow-on-x",
     title: "How to Grow on X in 2027: What Actually Drives Organic Reach",
     seoTitle: "How to Grow on X in 2027: A Practical Growth Strategy",
