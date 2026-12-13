@@ -171,6 +171,22 @@ var NEWS_INTEL_LINKS = {
 var NEWS_ARTICLES = [
   {
     type: "original",
+    slug: "do-bitcoin-etf-inflows-affect-price",
+    title: "Do Bitcoin ETF Inflows Actually Move Bitcoin's Price?",
+    seoTitle: "Do Bitcoin ETF Inflows Affect Bitcoin's Price? Explained",
+    category: "crypto",
+    tags: ["bitcoin", "bitcoin-etf", "etf", "institutional-investors", "derivatives"],
+    date: "2026-12-13",
+    updated: "2026-12-13",
+    author: "mangal-mishra",
+    readMins: 9,
+    excerpt: "Do Bitcoin ETF inflows push Bitcoin's price higher? Understand how ETF demand, outflows, market liquidity and institutional buying influence BTC price movements.",
+    cover: "/assets/images/articles/do-bitcoin-etf-inflows-affect-price-hero.jpg",
+    heroImage: "/assets/images/articles/do-bitcoin-etf-inflows-affect-price-hero.jpg",
+    featured: false,
+  },
+  {
+    type: "original",
     slug: "bitcoin-quantum-computing-threat",
     title: "Bitcoin's Quantum Threat Explained: Is BTC's Cryptography Really at Risk?",
     seoTitle: "Bitcoin's Quantum Threat: Can Quantum Computers Break BTC?",
