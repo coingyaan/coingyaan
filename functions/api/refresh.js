@@ -14,6 +14,7 @@ import { refreshCandles } from "../_lib/candles-cache.js";
 import { refreshMacro } from "../_lib/macro-cache.js";
 import { refreshNetwork } from "../_lib/network-cache.js";
 import { writeDailySnapshot } from "../_lib/snapshot.js";
+import { collectDerivObservation } from "../_lib/deriv-history-cache.js";
 
 export async function onRequest(context) {
   const { env, request } = context;
@@ -47,7 +48,13 @@ export async function onRequest(context) {
   let snapshot;
   try { snapshot = await writeDailySnapshot(env); }
   catch (e) { snapshot = { ok: false, error: String(e) }; }
-  const body = { ok: true, outlook: unwrap(outlook), ethOutlook: unwrap(ethOutlook), solOutlook: unwrap(solOutlook), fng: unwrap(fng), markets: unwrap(markets), funding: unwrap(funding), oi: unwrap(oi), altcoins: unwrap(altcoins), stablecoins: unwrap(stablecoins), ethMetrics: unwrap(ethMetrics), etf: unwrap(etf), movement: unwrap(movement), candles: unwrap(candles), macro: unwrap(macro), network: unwrap(network), snapshot };
+  // Hourly derivatives observation collector (Stage 1). Reads the fresh product
+  // values from KV and appends one hourly record. Hour-gated, so it no-ops on most
+  // 5-minute pings. Additive; never changes any product value.
+  let derivHistory;
+  try { derivHistory = await collectDerivObservation(env); }
+  catch (e) { derivHistory = { ok: false, error: String(e) }; }
+  const body = { ok: true, outlook: unwrap(outlook), ethOutlook: unwrap(ethOutlook), solOutlook: unwrap(solOutlook), fng: unwrap(fng), markets: unwrap(markets), funding: unwrap(funding), oi: unwrap(oi), altcoins: unwrap(altcoins), stablecoins: unwrap(stablecoins), ethMetrics: unwrap(ethMetrics), etf: unwrap(etf), movement: unwrap(movement), candles: unwrap(candles), macro: unwrap(macro), network: unwrap(network), snapshot, derivHistory };
   // Always 200 so the diagnostic body is visible; cron treats any 2xx as success.
   return json(body, 200);
 }
