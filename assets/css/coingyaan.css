@@ -827,3 +827,23 @@ main.page h1{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.
 .cg-ad[data-cg-pending]{border:1px dashed var(--border);border-radius:10px;padding:14px}
 .cg-ad[data-cg-pending] .adsbygoogle{min-height:90px;background:var(--card2);border-radius:6px}
 @media (max-width:640px){.cg-ad{margin:24px auto;min-height:110px}.cg-ad--inline{margin:26px auto}}
+
+/* ===== Additive: homepage freshness badge states + Outlook context sections ===== */
+/* A LIVE badge turns amber when its source is delayed, muted-red when unavailable. */
+.live.is-stale,.ipc-live.is-stale{color:var(--gold)}
+.live.is-down,.ipc-live.is-down{color:var(--red)}
+.live.is-stale .dot{background:var(--gold)}
+.live.is-down .dot{background:var(--red)}
+/* Macro + Network context panels on the Bitcoin Outlook page (reuse ol-sec/ol-table). */
+.ol-ctx-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.ol-ctx-hd h2{margin:0}
+.mc-src{color:var(--dim);font-size:11px;font-family:var(--mono)}
+.mc-fresh{display:inline-block;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.08em;padding:2px 6px;border-radius:4px;text-transform:uppercase}
+.mc-fresh.current{color:var(--green);background:rgba(34,197,94,.1)}
+.mc-fresh.delayed{color:var(--gold);background:rgba(245,158,11,.1)}
+.mc-fresh.unavailable{color:var(--dim);background:rgba(148,163,184,.12)}
+.mc-up{color:var(--green)} .mc-down{color:var(--red)} .mc-flat{color:var(--dim)}
+.ol-micro{color:var(--dim);font-size:12px;margin-top:12px;line-height:1.55}
+.ol-defs{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+.ol-defs dt{font-weight:600;color:var(--text);font-size:13px;margin-top:8px}
+.ol-defs dd{margin:2px 0 0;color:var(--dim);font-size:13px;line-height:1.5}

@@ -21,6 +21,34 @@
     el.className = n >= 0 ? "up" : "down";
   }
 
+  // Freshness: a badge reads LIVE only when its source is genuinely current.
+  // "stale" from the API maps to DELAYED; no payload maps to UNAVAILABLE.
+  function liveLabel(p) {
+    if (!p || !p.data) return { text: "UNAVAILABLE", tone: "down" };
+    if (p.status === "stale") return { text: "DELAYED", tone: "amber" };
+    return { text: "LIVE", tone: "up" };
+  }
+  function setLive(sel, p) {
+    var el = q(sel); if (!el) return;
+    var L = liveLabel(p);
+    el.textContent = L.text;
+    el.classList.toggle("is-stale", L.tone === "amber");
+    el.classList.toggle("is-down", L.tone === "down");
+  }
+  function toneRank(t) { return t === "down" ? 3 : t === "amber" ? 2 : 1; }
+  // The Market Pulse badge reflects the WORST freshness across its four sources,
+  // so one stale source downgrades the whole card from LIVE to DELAYED.
+  var pulseWorst = "up";
+  function notePulse(p) {
+    var L = liveLabel(p);
+    if (toneRank(L.tone) > toneRank(pulseWorst)) pulseWorst = L.tone;
+    var el = q("pulse-stamp"); if (!el) return;
+    var text = pulseWorst === "down" ? "UNAVAILABLE" : pulseWorst === "amber" ? "DELAYED" : "LIVE";
+    el.innerHTML = '<i class="dot"></i>' + text;
+    el.classList.toggle("is-stale", pulseWorst === "amber");
+    el.classList.toggle("is-down", pulseWorst === "down");
+  }
+
   function markets(p) {
     if (!p || !p.data) return;
     var d = p.data;
@@ -32,6 +60,7 @@
   }
 
   function fng(p) {
+    notePulse(p); setLive("ipc-live-fng", p);
     if (!p || !p.data) return;
     var d = p.data, color = toneColor[d.tone] || "#f59e0b";
     txt("tk-fng", d.value);
@@ -41,22 +70,28 @@
   }
 
   function outlook(p) {
+    notePulse(p); setLive("ipc-live-outlook", p);
     if (!p || !p.data) return;
     var d = p.data;
-    // Market Pulse: Bitcoin Momentum (word + arrow from the momentum driver)
+    // Market Pulse: Bitcoin Momentum. The arrow and colour follow the momentum WORD
+    // (which describes the change in momentum), so they can never contradict it.
     var mo = q("pulse-momentum");
     if (mo) {
-      var lean = 0;
-      (d.reasons || []).forEach(function (r) { if (r.key === "momentum") lean = r.lean; });
-      var arrow = lean > 0 ? "\u2191 " : lean < 0 ? "\u2193 " : "";
-      mo.textContent = arrow + (d.momentum || "Steady");
-      mo.style.color = lean > 0 ? "#16c784" : lean < 0 ? "#ea3943" : "#f59e0b";
+      var word = d.momentum || "Steady";
+      var up = /improv|strengthen|rising/i.test(word);
+      var down = /soften|weaken|fad|falling/i.test(word);
+      mo.textContent = (up ? "\u2191 " : down ? "\u2193 " : "") + word;
+      mo.style.color = up ? "#16c784" : down ? "#ea3943" : "#f59e0b";
     }
     var foot = q("snap-foot");
-    if (foot) foot.textContent = "Updated " + (p.ageSeconds == null || p.ageSeconds < 60 ? "just now" : Math.round(p.ageSeconds / 60) + "m ago");
+    if (foot) {
+      var ageTxt = (p.ageSeconds == null || p.ageSeconds < 60) ? "just now" : Math.round(p.ageSeconds / 60) + "m ago";
+      foot.textContent = "Updated " + ageTxt + (p.status === "stale" ? " \u00b7 delayed" : "");
+    }
   }
 
   function funding(p) {
+    notePulse(p); setLive("ipc-live-funding", p);
     if (!p || !p.data) return;
     var d = p.data;
     var word = d.bias === "Long" ? "Positive" : d.bias === "Short" ? "Negative" : "Flat";
@@ -68,6 +103,7 @@
   }
 
   function oi(p) {
+    notePulse(p); setLive("ipc-live-oi", p);
     if (!p || !p.data) return;
     var d = p.data;
     var word = d.activityTone === "up" ? "Increasing" : d.activityTone === "down" ? "Decreasing" : "Steady";
@@ -82,6 +118,7 @@
       .then(function (r) { return r.json(); }).then(fn).catch(function () {});
   }
   function load() {
+    pulseWorst = "up"; // recompute freshness fresh each cycle
     pull("/api/markets", markets);
     pull("/api/fear-greed", fng);
     pull("/api/bitcoin-outlook", outlook);

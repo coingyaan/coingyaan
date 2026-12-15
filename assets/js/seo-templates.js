@@ -36,9 +36,9 @@ export const ROUTES = {
   '/open-interest/': { title: 'Bitcoin Open Interest Today | Crypto Derivatives Intelligence | CoinGyaan',
     description: 'Bitcoin open interest today with 24 hour change and derivatives market activity to gauge capital entering the market.',
     pageType: 'WebPage', breadcrumb: [{ name: 'Intelligence', path: '/intelligence/' }, { name: 'Open Interest', path: '/open-interest/' }] },
-  '/etf-flows/': { title: 'Bitcoin ETF Flows Today | Institutional Crypto Investment | CoinGyaan',
-    description: 'Bitcoin ETF flows today tracking institutional capital entering and leaving spot Bitcoin ETFs.',
-    pageType: 'WebPage', breadcrumb: [{ name: 'Intelligence', path: '/intelligence/' }, { name: 'ETF Flows', path: '/etf-flows/' }] },
+  '/etf-flows/': { title: 'Bitcoin ETF Flows Today | Daily Inflows and Outflows | CoinGyaan',
+    description: 'Track Bitcoin ETF flows today: daily net inflows and outflows, cumulative flows and fund by fund activity across US spot Bitcoin ETFs.',
+    pageType: 'WebPage', breadcrumb: [{ name: 'Intelligence', path: '/intelligence/' }, { name: 'ETF Flows', path: '/etf-flows/' }], faq: true },
 
   '/markets/': { title: 'Crypto Market Dashboards | Bitcoin, Ethereum, Solana & Altcoins | CoinGyaan',
     description: 'Market intelligence dashboards for Bitcoin, Ethereum, Solana, altcoins and stablecoins with outlook, metrics, analysis and news.',

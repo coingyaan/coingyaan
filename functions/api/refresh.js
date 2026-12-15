@@ -11,6 +11,9 @@ import { refreshEthMetrics } from "../_lib/eth-metrics-cache.js";
 import { refreshETF } from "../_lib/etf-cache.js";
 import { refreshMovement } from "../_lib/movement-cache.js";
 import { refreshCandles } from "../_lib/candles-cache.js";
+import { refreshMacro } from "../_lib/macro-cache.js";
+import { refreshNetwork } from "../_lib/network-cache.js";
+import { writeDailySnapshot } from "../_lib/snapshot.js";
 
 export async function onRequest(context) {
   const { env, request } = context;
@@ -21,7 +24,7 @@ export async function onRequest(context) {
     return json({ ok: false, error: "unauthorized" }, 401);
   }
   // Refresh each engine independently so one failing does not block the others.
-  const [outlook, ethOutlook, solOutlook, fng, markets, funding, oi, altcoins, stablecoins, ethMetrics, etf, movement, candles] = await Promise.allSettled([
+  const [outlook, ethOutlook, solOutlook, fng, markets, funding, oi, altcoins, stablecoins, ethMetrics, etf, movement, candles, macro, network] = await Promise.allSettled([
     refreshOutlook(env),
     refreshOutlook(env, "eth"),
     refreshOutlook(env, "sol"),
@@ -35,9 +38,16 @@ export async function onRequest(context) {
     refreshETF(env),
     refreshMovement(env),
     refreshCandles(env),
+    refreshMacro(env),
+    refreshNetwork(env),
   ]);
   const unwrap = (r) => (r.status === "fulfilled" ? r.value : { ok: false, error: String(r.reason) });
-  const body = { ok: true, outlook: unwrap(outlook), ethOutlook: unwrap(ethOutlook), solOutlook: unwrap(solOutlook), fng: unwrap(fng), markets: unwrap(markets), funding: unwrap(funding), oi: unwrap(oi), altcoins: unwrap(altcoins), stablecoins: unwrap(stablecoins), ethMetrics: unwrap(ethMetrics), etf: unwrap(etf), movement: unwrap(movement), candles: unwrap(candles) };
+  // Daily snapshot runs after the engines refresh so it reads fresh values. It is
+  // date-guarded, so it writes at most once per UTC day and no-ops on every other ping.
+  let snapshot;
+  try { snapshot = await writeDailySnapshot(env); }
+  catch (e) { snapshot = { ok: false, error: String(e) }; }
+  const body = { ok: true, outlook: unwrap(outlook), ethOutlook: unwrap(ethOutlook), solOutlook: unwrap(solOutlook), fng: unwrap(fng), markets: unwrap(markets), funding: unwrap(funding), oi: unwrap(oi), altcoins: unwrap(altcoins), stablecoins: unwrap(stablecoins), ethMetrics: unwrap(ethMetrics), etf: unwrap(etf), movement: unwrap(movement), candles: unwrap(candles), macro: unwrap(macro), network: unwrap(network), snapshot };
   // Always 200 so the diagnostic body is visible; cron treats any 2xx as success.
   return json(body, 200);
 }
