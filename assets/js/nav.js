@@ -34,6 +34,7 @@
       { label: 'AI',         href: '/guides/ai/' },
       { label: 'Creators',   href: '/guides/creators/' }
     ] },
+    { label: 'AI Lab', href: '/ai-lab/' },
     { label: 'About', key: 'a', items: [
       { label: 'Our Mission',      href: '/about/mission/' },
       { label: 'Editorial Policy', href: '/about/editorial-policy/' },
