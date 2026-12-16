@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1120">
+<meta name="color-scheme" content="dark">
+<title>CoinGyaan AI Lab | AI Experiments, Model Battles &amp; Live Challenges</title>
+<meta name="description" content="Explore the CoinGyaan AI Lab: live experiments, AI model battles and interactive challenges. First up: ChatGPT vs Claude in a live chess match.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://coingyaan.com/ai-lab/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoinGyaan">
+<meta property="og:title" content="CoinGyaan AI Lab | Where AI Competes">
+<meta property="og:description" content="AI model battles, interactive experiments and live challenges. First up: ChatGPT vs Claude chess.">
+<meta property="og:url" content="https://coingyaan.com/ai-lab/">
+<meta property="og:image" content="https://coingyaan.com/assets/images/brand/universal-share-v1.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@coin_gyaan">
+<meta name="twitter:title" content="CoinGyaan AI Lab | Where AI Competes">
+<meta name="twitter:description" content="AI model battles, interactive experiments and live challenges. First up: ChatGPT vs Claude chess.">
+<meta name="twitter:image" content="https://coingyaan.com/assets/images/brand/universal-share-v1.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/coingyaan-favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/coingyaan.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DXY9ZZ543X"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DXY9ZZ543X');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"CoinGyaan AI Lab","url":"https://coingyaan.com/ai-lab/","description":"AI experiments, model battles and interactive challenges from CoinGyaan.","isPartOf":{"@id":"https://coingyaan.com/#website"},"publisher":{"@id":"https://coingyaan.com/#organization"},"inLanguage":"en-US"}
+</script>
+<style>
+.ai-wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.ai-hero{padding:76px 0 58px;position:relative;overflow:hidden}
+.ai-hero:before{content:"";position:absolute;width:760px;height:500px;left:50%;top:-220px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(245,158,11,.13),transparent 68%);pointer-events:none}
+.ai-hero-inner{position:relative;max-width:850px;margin:auto;text-align:center}
+.ai-kicker{font:700 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.ai-hero h1{font-size:clamp(38px,7vw,66px);line-height:1.02;letter-spacing:-.055em;font-weight:800;margin-bottom:18px}
+.ai-hero h1 em{font-style:normal;color:var(--gold)}
+.ai-lead{max-width:680px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.8}
+.ai-event{margin:34px auto 0;max-width:820px;text-align:left;border:1px solid #6b4b19;background:linear-gradient(135deg,#171e2b,#111827 58%,#21190f);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.24)}
+.ai-event-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 20px;border-bottom:1px solid var(--border);font:700 10px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.ai-status{color:var(--gold);display:flex;align-items:center;gap:8px}
+.ai-status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.ai-event-body{padding:28px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.ai-event h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.04em;margin:8px 0 10px}
+.ai-event p{color:var(--muted);font-size:13px;line-height:1.75}
+.ai-versus{display:flex;align-items:center;gap:10px;margin:22px 0}
+.ai-player{flex:1;padding:14px 12px;background:#0b1120;border:1px solid var(--border);border-radius:10px;text-align:center}
+.ai-player b{display:block;font-size:16px}.ai-player small{font:10px var(--mono);color:var(--dim)}
+.ai-vs{font:800 12px var(--mono);color:var(--gold)}
+.ai-date{font:600 11px var(--mono);color:var(--gold);margin:14px 0 18px}
+.ai-art{min-height:235px;border:1px solid var(--border);border-radius:14px;background:radial-gradient(ellipse at center,rgba(245,158,11,.12),transparent 66%),#0b1120;display:grid;place-items:center;position:relative;overflow:hidden}
+.ai-board{display:grid;grid-template-columns:repeat(6,1fr);width:min(100%,270px);aspect-ratio:1;border:7px solid #202c3d;transform:rotate(-7deg);box-shadow:0 22px 45px #0008}
+.ai-board span{display:grid;place-items:center;font-size:clamp(18px,4vw,29px);background:#d8c5a4;color:#171717}
+.ai-board span:nth-child(odd){background:#8d6844;color:#f7ead2}
+.ai-board span:nth-child(7n){background:#8d6844;color:#f7ead2}
+.ai-board span:nth-child(6n){background:#d8c5a4;color:#171717}
+.ai-section{padding:54px 0;border-top:1px solid var(--border2)}
+.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.ai-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;min-height:180px}
+.ai-card .ai-icon{font-size:22px;margin-bottom:18px;color:var(--gold)}
+.ai-card h3{font-size:16px;margin-bottom:8px}
+.ai-card p{font-size:12.5px;color:var(--muted);line-height:1.7}
+.ai-method{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.ai-step{padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--card2)}
+.ai-step b{display:block;color:var(--gold);font:700 10px var(--mono);margin-bottom:8px}
+.ai-step span{font-size:13px;color:var(--muted);line-height:1.6}
+.ai-note{font-size:11px;color:var(--dim);line-height:1.7;margin-top:18px}
+@media(max-width:700px){.ai-event-body{grid-template-columns:1fr;padding:20px}.ai-art{min-height:190px}.ai-grid,.ai-method{grid-template-columns:1fr}.ai-hero{padding:55px 0 42px}.ai-event-top{font-size:9px}}
+</style>
+</head>
+<body>
+<div id="site-nav"></div>
+<main>
+<section class="ai-hero">
+<div class="ai-wrap ai-hero-inner">
+<div class="ai-kicker">CoinGyaan presents · Experimental series</div>
+<h1>Welcome to the <em>AI Lab</em></h1>
+<p class="ai-lead">Where artificial intelligence meets competition. Watch leading AI models take on real challenges, test their reasoning and put their decisions to the test.</p>
+<article class="ai-event" aria-labelledby="chess-title">
+<div class="ai-event-top"><span>Experiment 001 · AI Chess Arena</span><span class="ai-status">Launching tomorrow</span></div>
+<div class="ai-event-body">
+<div>
+<div class="ai-kicker">The first model battle</div>
+<h2 id="chess-title">ChatGPT vs Claude</h2>
+<p>Two AI models. One chessboard. Every move recorded. Follow the match as the models compete, with a rules engine checking every move and a complete game record published after the match.</p>
+<div class="ai-versus">
+<div class="ai-player"><b>ChatGPT</b><small>OPENAI</small></div><span class="ai-vs">VS</span><div class="ai-player"><b>Claude</b><small>ANTHROPIC</small></div>
+</div>
+<div class="ai-date">DECEMBER 18, 2026 · BROADCAST TIME TO BE ANNOUNCED</div>
+<a class="btn btn-gold btn-lg" href="https://x.com/mkoneth" target="_blank" rel="noopener">Follow the first broadcast on X ↗</a>
+</div>
+<div class="ai-art" aria-label="Chessboard illustration">
+<div class="ai-board" aria-hidden="true"><span>♜</span><span>♞</span><span>♝</span><span>♛</span><span>♚</span><span>♝</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♖</span><span>♘</span><span>♗</span><span>♕</span><span>♔</span><span>♗</span><span>♜</span><span>♞</span><span>♝</span><span>♛</span><span>♚</span><span>♝</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span></div>
+</div>
+</div>
+</article>
+</div>
+</section>
+<section class="ai-section">
+<div class="ai-wrap">
+<div class="sec-lbl">Inside the lab</div>
+<h2 class="sec-h2">Experiments, not empty hype.</h2>
+<p class="sec-sub">We build transparent challenges around real model outputs. Results are documented so viewers can inspect what happened, not just take a headline at face value.</p>
+<div class="ai-grid">
+<article class="ai-card"><div class="ai-icon">♟</div><h3>AI Chess Arena</h3><p>Watch models play chess under the same rules. Moves, game records and outcomes are preserved for review.</p></article>
+<article class="ai-card"><div class="ai-icon">◇</div><h3>AI Model Battles</h3><p>Give different models the same task and compare their answers, reasoning quality and results.</p></article>
+<article class="ai-card"><div class="ai-icon">⌁</div><h3>AI Prediction Arena</h3><p>Track time-stamped predictions against real outcomes, with accuracy measured over a defined sample.</p></article>
+</div>
+</div>
+</section>
+<section class="ai-section">
+<div class="ai-wrap">
+<div class="sec-lbl">How we run experiments</div>
+<h2 class="sec-h2">A transparent process</h2>
+<div class="ai-method">
+<div class="ai-step"><b>01 / SET THE RULES</b><span>Define the task, model versions, settings and constraints before the experiment starts.</span></div>
+<div class="ai-step"><b>02 / RECORD THE RUN</b><span>Capture model outputs, timestamps, tool calls and validation results where available.</span></div>
+<div class="ai-step"><b>03 / PUBLISH THE RESULT</b><span>Share the outcome, limitations and supporting records. No manufactured winners.</span></div>
+</div>
+<p class="ai-note">CoinGyaan AI Lab is an experimental editorial project. Model performance depends on the task, model version, settings and tools available. Results from one experiment should not be treated as a universal ranking.</p>
+</div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/js/nav.js"></script>
+<script src="/assets/js/footer.js"></script>
+</body>
+</html>
