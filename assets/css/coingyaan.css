@@ -452,6 +452,7 @@ main.page h1{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.
 .ol-table td{padding:12px 0;border-bottom:1px solid var(--border2);color:var(--text)}
 .ol-table td.ol-read{font-family:var(--mono);color:var(--muted)}
 .ol-table th:last-child,.ol-table td:last-child{text-align:right}
+.ol-tablewrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
 
 .ol-reasons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ol-reason{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-left-width:3px;border-radius:10px;padding:13px 15px;font-size:13.5px;line-height:1.55}
