@@ -704,6 +704,13 @@ main.page h1{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.
 .etf-range button.on{color:var(--ink,#0b1120);background:var(--gold);border-color:var(--gold)}
 .etf-chart{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px}
 .etf-chart svg{width:100%;height:auto;display:block}
+/* ETF Flows page only: keep grid and flex children shrinkable so long values and
+   labels wrap instead of forcing the page wider than the viewport, and guard
+   against any residual horizontal overflow so the standard .wrap side padding is
+   preserved on mobile. Desktop layout is unchanged (nothing overflows there). */
+.etf-page{overflow-x:hidden}
+.etf-page .etf-signal-row>*,.etf-page .etf-break-r>*,.etf-page .etf-m,.etf-page .etf-hero{min-width:0}
+.etf-page .etf-break-r>*,.etf-page .etf-hero-v{overflow-wrap:anywhere}
 .etf-na{color:var(--dim);font-family:var(--mono);font-size:12px;padding:28px 8px;text-align:center}
 .etf-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
 .etf-table{width:100%;border-collapse:collapse;font-size:13.5px}
