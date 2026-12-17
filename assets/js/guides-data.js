@@ -28,16 +28,6 @@ var GUIDE_TAGS = {
 // Header stays a single Guides link; categories surface in the footer, the hub and
 // the archives. Flat guide URLs are preserved: category never enters the permalink.
 var GUIDE_CATEGORIES = [
-  { slug: "airdrops", name: "Airdrops", accent: "#f59e0b",
-    h1: "Airdrop Guides and Research",
-    seoTitle: "Airdrop Guides and Research | Eligibility, Farming and Claims | CoinGyaan",
-    metaDesc: "CoinGyaan airdrop guides covering opportunities, eligibility, farming strategies, reward claims and the protocols and platforms that matter for airdrop participation.",
-    intro: "Guides to airdrop opportunities and how to approach them with a research first mindset, covering eligibility, farming strategies, reward claims and the DeFi protocols and trading platforms that matter when they are directly relevant to airdrop participation." },
-  { slug: "testnets", name: "Testnets", accent: "#22d3ee",
-    h1: "Testnet Guides and Participation",
-    seoTitle: "Testnet Guides and Participation | Campaigns and Ecosystem Tasks | CoinGyaan",
-    metaDesc: "CoinGyaan testnet guides covering participation, ecosystem tasks, testnet campaigns, network exploration and troubleshooting.",
-    intro: "Step by step guides to testnet participation, from ecosystem tasks and testnet campaigns to network exploration and troubleshooting, so you can take part the right way." },
   { slug: "ai", name: "AI", accent: "#a855f7",
     h1: "AI Guides and Practical Workflows",
     seoTitle: "AI Guides and Practical Workflows | Tools, Agents and Automation | CoinGyaan",
@@ -48,6 +38,11 @@ var GUIDE_CATEGORIES = [
     seoTitle: "Creator Guides and Monetization | X, YouTube and Audience Growth | CoinGyaan",
     metaDesc: "CoinGyaan creator guides covering X and YouTube monetization, creator rewards, content creation, audience growth, engagement and creator tools.",
     intro: "Guides for creators, covering X and YouTube monetization, creator rewards, content creation, audience growth, engagement and the tools that help you build and earn." },
+  { slug: "airdrops", name: "Airdrops", accent: "#f59e0b",
+    h1: "Airdrop Guides and Research",
+    seoTitle: "Airdrop Guides and Research | Eligibility, Farming and Claims | CoinGyaan",
+    metaDesc: "CoinGyaan airdrop guides covering opportunities, eligibility, farming strategies, reward claims and the protocols and platforms that matter for airdrop participation.",
+    intro: "Guides to airdrop opportunities and how to approach them with a research first mindset, covering eligibility, farming strategies, reward claims and the DeFi protocols and trading platforms that matter when they are directly relevant to airdrop participation." },
 ];
 
 var GUIDES = [

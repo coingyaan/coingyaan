@@ -195,7 +195,7 @@ ${relHtml}
 ` + FOOT_GUIDE;
 }
 
-/* ---------- category archive (Airdrops / Testnets / AI / Creators) ---------- */
+/* ---------- category archive (AI / Creators / Airdrops) ---------- */
 function guideCategoryHtml(cat) {
   const url = `${SITE}/guides/${cat.slug}/`;
   const items = published.filter((g) => (g.category || "") === cat.slug);
@@ -234,7 +234,7 @@ function hubHtml() {
   const latest = published.length
     ? `<div class="page-explore"><h2>Latest guides</h2><div class="nl-grid">${published.map(guideCard).join("")}</div></div>`
     : "";
-  const coverage = `<div class="page-explore"><h2>Browse Guides by category</h2><p class="page-lead" style="margin-top:0">CoinGyaan Guides are organised into four areas. Explore each as new guides are published.</p><div class="dir-grid">${
+  const coverage = `<div class="page-explore"><h2>Browse Guides by category</h2><p class="page-lead" style="margin-top:0">CoinGyaan Guides are organised into three areas. Explore each as new guides are published.</p><div class="dir-grid">${
     CATS.map((c) => `<div class="dir-card"><h3><a href="/guides/${c.slug}/" style="color:${c.accent}">${esc(c.name)}</a></h3><p>${esc(c.intro)}</p></div>`).join("")
   }</div></div>`;
   return head({ title: "Crypto and Market Guides | Research, Trading and Education | CoinGyaan", desc: "CoinGyaan Guides is a growing library of research driven guides covering crypto education, trading and technical analysis, airdrop and testnet research, perpetual DEX and altcoin research, stock market education and financial market explainers.", url, extraLd: ld, robots: matureRobots(published.length) }) + `
@@ -260,7 +260,7 @@ for (const guide of all) {
 fs.writeFileSync(path.join(ROOT, "guides", "index.html"), hubHtml());
 console.log("hub          /guides/  (robots: " + matureRobots(published.length) + ", " + published.length + " published)");
 
-/* category archives: Airdrops / Testnets / AI / Creators */
+/* category archives: AI / Creators / Airdrops */
 for (const cat of CATS) {
   const dir = path.join(ROOT, "guides", cat.slug); fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), guideCategoryHtml(cat));

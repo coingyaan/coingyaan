@@ -29,12 +29,10 @@
       { label: 'Press Releases', href: '/news/press-releases/' }
     ] },
     { label: 'Guides', key: 'g', items: [
-      { label: 'Airdrops',   href: '/guides/airdrops/' },
-      { label: 'Testnets',   href: '/guides/testnets/' },
       { label: 'AI',         href: '/guides/ai/' },
-      { label: 'Creators',   href: '/guides/creators/' }
+      { label: 'Creators',   href: '/guides/creators/' },
+      { label: 'Airdrops',   href: '/guides/airdrops/' }
     ] },
-    { label: 'AI Lab', href: '/ai-lab/' },
     { label: 'About', key: 'a', items: [
       { label: 'Our Mission',      href: '/about/mission/' },
       { label: 'Editorial Policy', href: '/about/editorial-policy/' },
