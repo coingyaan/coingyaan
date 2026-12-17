@@ -4,7 +4,7 @@
 // fabricated: the ETF universe and every value come from the live API.
 
 export const SOSO = {
-  base: "https://openapi.sosovalue.com/api/v1",
+  base: "https://openapi.sosovalue.com/openapi/v1",
   keyEnv: "SOSOVALUE_API_KEY", // server-side Cloudflare secret, never sent to the browser
   symbol: "BTC",
   countryCode: "US",
