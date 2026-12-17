@@ -707,11 +707,12 @@ main.page h1{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.
 .etf-range button.on{color:var(--ink,#0b1120);background:var(--gold);border-color:var(--gold)}
 .etf-chart{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px}
 .etf-chart svg{width:100%;height:auto;display:block}
-/* ETF Flows page only: main.page zeroes the horizontal padding, so restore a
-   readable side gutter on mobile where the FAQ and other text sat flush to the
-   screen edge. The min-width and overflow-wrap rules keep long monospace values
-   shrinkable so they wrap rather than widen the layout. Desktop is unchanged. */
-@media(max-width:760px){main.etf-page{padding-left:16px;padding-right:16px}}
+/* ETF Flows page only: main.page zeroes the horizontal padding that .wrap would
+   give, so content sat flush to the screen edge at every width up to 1080px.
+   Restore the same gutters .wrap uses (20px, 16px on phones) scoped to this page.
+   The min-width and overflow-wrap rules keep long monospace values shrinkable. */
+main.etf-page{padding-left:20px;padding-right:20px}
+@media(max-width:640px){main.etf-page{padding-left:16px;padding-right:16px}}
 .etf-page .etf-signal-row>*,.etf-page .etf-break-r>*,.etf-page .etf-m,.etf-page .etf-hero{min-width:0}
 .etf-page .etf-break-r>*,.etf-page .etf-hero-v{overflow-wrap:anywhere}
 .etf-na{color:var(--dim);font-family:var(--mono);font-size:12px;padding:28px 8px;text-align:center}
