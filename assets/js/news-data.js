@@ -113,6 +113,8 @@ var NEWS_TAGS = [
   { slug: "gas", name: "Gas" },
   { slug: "tvl", name: "TVL" },
   { slug: "blackrock", name: "BlackRock" },
+  { slug: "fidelity", name: "Fidelity" },
+  { slug: "us-markets", name: "US Markets" },
   { slug: "sec", name: "SEC" },
   { slug: "coinbase", name: "Coinbase" },
   { slug: "us-crypto-regulation", name: "US Crypto Regulation" },
@@ -174,6 +176,22 @@ var NEWS_INTEL_LINKS = {
 
 /* Articles, newest first. Dates are ISO (YYYY-MM-DD). */
 var NEWS_ARTICLES = [
+  {
+    type: "original",
+    slug: "bitcoin-etf-outflows-institutional-demand",
+    title: "Bitcoin ETF Outflows Return After a Brief Recovery: What Institutional Investors Are Signalling",
+    seoTitle: "Bitcoin ETF Flows: Institutional Demand Weakens Again",
+    category: "crypto",
+    tags: ["bitcoin-etf", "etf", "institutional-investors", "bitcoin", "blackrock", "fidelity", "us-markets", "funding-rate", "open-interest"],
+    date: "2026-12-18",
+    updated: "2026-12-18",
+    author: "mangal-mishra",
+    readMins: 6,
+    excerpt: "US spot Bitcoin ETFs have returned to net outflows after a brief recovery. We examine the latest ETF data and what it says about institutional Bitcoin demand.",
+    cover: "/assets/images/articles/bitcoin-etf-outflows-institutional-demand-hero.jpg",
+    heroImage: "/assets/images/articles/bitcoin-etf-outflows-institutional-demand-hero.jpg",
+    featured: false,
+  },
   {
     type: "original",
     slug: "bitcoin-outlook-fed-ecb-boe-policy",
