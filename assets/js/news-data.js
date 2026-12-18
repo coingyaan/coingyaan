@@ -178,6 +178,22 @@ var NEWS_INTEL_LINKS = {
 var NEWS_ARTICLES = [
   {
     type: "original",
+    slug: "bitcoin-open-interest-derivatives-positioning",
+    title: "Bitcoin Open Interest Holds Near a Record Even as Price Falls: What Derivatives Data Reveals About Market Positioning",
+    seoTitle: "Bitcoin Open Interest: What the Latest BTC Derivatives Data Reveals",
+    category: "crypto",
+    tags: ["bitcoin", "open-interest", "derivatives", "funding-rate", "futures", "leverage", "perpetual-futures", "market-outlook"],
+    date: "2026-12-18",
+    updated: "2026-12-18",
+    author: "mangal-mishra",
+    readMins: 7,
+    excerpt: "Bitcoin open interest is holding near a record even as the price falls. Learn what BTC open interest and funding rates reveal about market positioning.",
+    cover: "/assets/images/articles/bitcoin-open-interest-derivatives-positioning-hero.jpg",
+    heroImage: "/assets/images/articles/bitcoin-open-interest-derivatives-positioning-hero.jpg",
+    featured: false,
+  },
+  {
+    type: "original",
     slug: "bitcoin-etf-outflows-institutional-demand",
     title: "Bitcoin ETF Outflows Return After a Brief Recovery: What Institutional Investors Are Signalling",
     seoTitle: "Bitcoin ETF Flows: Institutional Demand Weakens Again",
