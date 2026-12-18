@@ -105,6 +105,11 @@ var NEWS_TAGS = [
   { slug: "payments", name: "Payments" },
   { slug: "altcoins", name: "Altcoins" },
   { slug: "market-outlook", name: "Market Outlook" },
+  { slug: "federal-reserve", name: "Federal Reserve" },
+  { slug: "ecb", name: "ECB" },
+  { slug: "bank-of-england", name: "Bank of England" },
+  { slug: "macroeconomics", name: "Macroeconomics" },
+  { slug: "us-dollar", name: "US Dollar" },
   { slug: "gas", name: "Gas" },
   { slug: "tvl", name: "TVL" },
   { slug: "blackrock", name: "BlackRock" },
@@ -169,6 +174,22 @@ var NEWS_INTEL_LINKS = {
 
 /* Articles, newest first. Dates are ISO (YYYY-MM-DD). */
 var NEWS_ARTICLES = [
+  {
+    type: "original",
+    slug: "bitcoin-outlook-fed-ecb-boe-policy",
+    title: "Bitcoin Faces a Global Macro Test as the Fed, ECB and Bank of England Diverge",
+    seoTitle: "Bitcoin Market Outlook: Fed, ECB and BoE Policy Divergence",
+    category: "crypto",
+    tags: ["bitcoin", "market-outlook", "etf", "funding-rate", "open-interest", "federal-reserve", "ecb", "bank-of-england", "macroeconomics", "us-dollar"],
+    date: "2026-12-18",
+    updated: "2026-12-18",
+    author: "monesh-kumar",
+    readMins: 6,
+    excerpt: "Bitcoin faces renewed macroeconomic pressure as the Fed tightens, the ECB raises rates and the Bank of England holds. What it means for BTC.",
+    cover: "/assets/images/articles/bitcoin-outlook-fed-ecb-boe-policy-hero.jpg",
+    heroImage: "/assets/images/articles/bitcoin-outlook-fed-ecb-boe-policy-hero.jpg",
+    featured: false,
+  },
   {
     type: "original",
     slug: "do-bitcoin-etf-inflows-affect-price",
