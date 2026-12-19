@@ -46,11 +46,8 @@
             '<a href="/guides/airdrops/">Airdrops</a>' +
           '</div>' +
           '<div class="f-col"><h5>Tools</h5>' +
-            '<a href="/tools/position-size-calculator/">Position Size Calculator</a>' +
-            '<a href="/tools/liquidation-calculator/">Liquidation Calculator</a>' +
-            '<a href="/tools/funding-fee-calculator/">Funding Fee Calculator</a>' +
-            '<a href="/tools/average-entry-calculator/">Average Entry Calculator</a>' +
-            '<a href="/tools/profit-loss-calculator/">Profit &amp; Loss Calculator</a>' +
+            '<a href="/tools/calculators/">Calculators</a>' +
+            '<span class="f-soon">More Tools<b>Soon</b></span>' +
           '</div>' +
           '<div class="f-col"><h5>About</h5>' +
             '<a href="/about/mission/">Our Mission</a>' +

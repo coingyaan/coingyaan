@@ -33,13 +33,13 @@
       { label: 'Creators',   href: '/guides/creators/' },
       { label: 'Airdrops',   href: '/guides/airdrops/' }
     ] },
-    { label: 'Tools', key: 't', items: [
-      { label: 'All Tools',                href: '/tools/' },
-      { label: 'Position Size Calculator', href: '/tools/position-size-calculator/' },
-      { label: 'Liquidation Calculator',   href: '/tools/liquidation-calculator/' },
-      { label: 'Funding Fee Calculator',   href: '/tools/funding-fee-calculator/' },
-      { label: 'Average Entry Calculator', href: '/tools/average-entry-calculator/' },
-      { label: 'Profit &amp; Loss Calculator', href: '/tools/profit-loss-calculator/' }
+    { label: 'Tools', key: 't', href: '/tools/', items: [
+      { label: 'Calculators',       href: '/tools/calculators/' },
+      { label: 'Position Size',     href: '/tools/position-size-calculator/', sub: true },
+      { label: 'Liquidation',       href: '/tools/liquidation-calculator/', sub: true },
+      { label: 'Funding Fee',       href: '/tools/funding-fee-calculator/', sub: true },
+      { label: 'Average Entry',     href: '/tools/average-entry-calculator/', sub: true },
+      { label: 'Profit &amp; Loss', href: '/tools/profit-loss-calculator/', sub: true }
     ] }
   ];
 
@@ -47,13 +47,21 @@
   if (here.length > 1) here = here.replace(/\/?$/, '/');
   function isCur(href) { return href !== '/' ? here.indexOf(href) === 0 : here === '/'; }
   function ac(href) { return isCur(href) ? ' aria-current="page"' : ''; }
-  function link(sub) { return '<a href="' + sub.href + '"' + (sub.gold ? ' class="gold"' : '') + ac(sub.href) + '>' + sub.label + '</a>'; }
+  function link(sub) { var c = []; if (sub.gold) c.push('gold'); if (sub.sub) c.push('dd-sub'); return '<a href="' + sub.href + '"' + (c.length ? ' class="' + c.join(' ') + '"' : '') + ac(sub.href) + '>' + sub.label + '</a>'; }
 
   function desktopNav() {
     return NAV.map(function (item) {
       if (!item.items) return '<a href="' + item.href + '"' + ac(item.href) + '>' + item.label + '</a>';
-      return '<div class="dd"><span class="dd-trigger" data-dd="' + item.key + '" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">' + item.label + ' &#9662;</span>' +
-             '<div class="dd-menu" data-menu="' + item.key + '">' + item.items.map(link).join('') + '</div></div>';
+      var menu = '<div class="dd-menu" data-menu="' + item.key + '">' + item.items.map(link).join('') + '</div>';
+      // A section that is also a page (has href) renders a link plus a separate caret
+      // that opens the menu. A section without href is a single toggle, as before.
+      if (item.href) {
+        return '<div class="dd dd-split">' +
+               '<a class="dd-link" href="' + item.href + '"' + ac(item.href) + '>' + item.label + '</a>' +
+               '<span class="dd-trigger dd-caret" data-dd="' + item.key + '" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-label="Open ' + item.label + ' menu">&#9662;</span>' +
+               menu + '</div>';
+      }
+      return '<div class="dd"><span class="dd-trigger" data-dd="' + item.key + '" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">' + item.label + ' &#9662;</span>' + menu + '</div>';
     }).join('');
   }
 
@@ -65,11 +73,20 @@
       // auto-expanded when it contains the current page).
       var open = item.items.some(function (s) { return isCur(s.href); });
       var id = 'macc-' + item.key;
-      var links = item.items.map(function (s) { return '<a href="' + s.href + '"' + ac(s.href) + '>' + s.label + '</a>'; }).join('');
+      var chev = '<svg class="macc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+      var links = item.items.map(function (s) { return '<a href="' + s.href + '"' + (s.sub ? ' class="macc-sub"' : '') + ac(s.href) + '>' + s.label + '</a>'; }).join('');
+      // A section that is also a page (has href): the label is a link and a separate
+      // chevron button expands the panel. Otherwise the whole header is the toggle.
+      if (item.href) {
+        return '<div class="macc macc-haslink' + (open ? ' on' : '') + '">' +
+          '<a class="macc-link" href="' + item.href + '"' + ac(item.href) + '>' + item.label + '</a>' +
+          '<button class="macc-head" type="button" data-acc="' + item.key + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + id + '" aria-label="Toggle ' + item.label + '">' + chev + '</button>' +
+          '<div class="macc-panel" id="' + id + '"' + (open ? '' : ' hidden') + '>' + links + '</div>' +
+        '</div>';
+      }
       return '<div class="macc' + (open ? ' on' : '') + '">' +
         '<button class="macc-head" type="button" data-acc="' + item.key + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + id + '">' +
-          '<span>' + item.label + '</span>' +
-          '<svg class="macc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' +
+          '<span>' + item.label + '</span>' + chev +
         '</button>' +
         '<div class="macc-panel" id="' + id + '"' + (open ? '' : ' hidden') + '>' + links + '</div>' +
       '</div>';
