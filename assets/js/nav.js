@@ -33,13 +33,7 @@
       { label: 'Creators',   href: '/guides/creators/' },
       { label: 'Airdrops',   href: '/guides/airdrops/' }
     ] },
-    { label: 'About', key: 'a', items: [
-      { label: 'Our Mission',      href: '/about/mission/' },
-      { label: 'Editorial Policy', href: '/about/editorial-policy/' },
-      { label: 'Methodology',      href: '/about/methodology/' },
-      { label: 'Data Sources',     href: '/about/data-sources/' },
-      { label: 'Contact',          href: '/about/contact/' }
-    ] }
+    { label: 'Tools', href: '/tools/' }
   ];
 
   var here = location.pathname.replace(/index\.html$/, '');

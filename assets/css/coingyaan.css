@@ -269,11 +269,13 @@ header{background:#0c1524;border-bottom:1px solid var(--border2);position:sticky
 
 /* ── footer ── */
 footer{background:#07101e;border-top:1px solid var(--border2);padding:48px 0 26px;margin-top:10px}
-.f-grid{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:32px;margin-bottom:34px}
+.f-grid{display:grid;grid-template-columns:1.6fr repeat(5,1fr);gap:32px;margin-bottom:34px}
 .f-about p{font-size:12.5px;color:var(--dim);line-height:1.75;margin:12px 0 16px;max-width:290px}
 .f-col h5{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:13px}
 .f-col a{display:block;font-size:12.5px;color:var(--dim);padding:5px 0;transition:color .15s}
 .f-col a:hover{color:var(--gold)}
+.f-col .f-soon{display:block;font-size:12.5px;color:var(--dimmer);padding:5px 0;cursor:default}
+.f-col .f-soon b{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:7px;font-weight:600;vertical-align:middle}
 .f-bot{border-top:1px solid var(--border2);padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .f-bot p{font-size:11.5px;color:var(--dimmer);font-family:var(--mono)}
 .f-social{display:flex;gap:8px}

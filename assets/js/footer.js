@@ -30,6 +30,7 @@
             '<a href="/bitcoin-outlook/">Bitcoin Outlook</a>' +
             '<a href="/fear-greed-index/">Fear &amp; Greed Index</a>' +
             '<a href="/funding-rate/">Funding Rate</a>' +
+            '<a href="/open-interest/">Open Interest</a>' +
             '<a href="/etf-flows/">ETF Flows</a>' +
           '</div>' +
           '<div class="f-col"><h5>News</h5>' +
@@ -44,11 +45,21 @@
             '<a href="/guides/creators/">Creators</a>' +
             '<a href="/guides/airdrops/">Airdrops</a>' +
           '</div>' +
+          '<div class="f-col"><h5>Tools</h5>' +
+            '<span class="f-soon">Position Size Calculator<b>Soon</b></span>' +
+            '<span class="f-soon">Liquidation Calculator<b>Soon</b></span>' +
+            '<span class="f-soon">Funding Fee Calculator<b>Soon</b></span>' +
+            '<span class="f-soon">Average Entry Calculator<b>Soon</b></span>' +
+            '<span class="f-soon">Profit &amp; Loss Calculator<b>Soon</b></span>' +
+          '</div>' +
           '<div class="f-col"><h5>About</h5>' +
             '<a href="/about/mission/">Our Mission</a>' +
             '<a href="/about/editorial-policy/">Editorial Policy</a>' +
             '<a href="/about/methodology/">Methodology</a>' +
+            '<a href="/about/data-sources/">Data Sources</a>' +
             '<a href="/about/contact/">Contact</a>' +
+            '<span class="f-soon">Developers<b>Soon</b></span>' +
+            '<a href="/media-kit/">Media Kit</a>' +
           '</div>' +
         '</div>' +
         '<div class="f-bot">' +
@@ -62,7 +73,6 @@
               '<a href="/terms-of-use/" style="font-size:11.5px;color:var(--dimmer)">Terms of Use</a>' +
               '<a href="/disclaimer/" style="font-size:11.5px;color:var(--dimmer)">Disclaimer</a>' +
               '<a href="/cookie-policy/" style="font-size:11.5px;color:var(--dimmer)">Cookie Policy</a>' +
-              '<a href="/media-kit/" style="font-size:11.5px;color:var(--dimmer)">Media Kit</a>' +
             '</div>' +
             '<div class="f-social">' +
               '<a href="https://twitter.com/coin_gyaan" title="X" target="_blank" rel="noopener"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.5 3h3.2l-7 8 8.2 10h-6.4l-5-6.1-5.7 6.1H1.6l7.5-8.6L1.2 3h6.6l4.5 5.6zm-1.1 16.1h1.8L7.7 4.8H5.8z"/></svg></a>' +
