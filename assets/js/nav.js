@@ -33,7 +33,14 @@
       { label: 'Creators',   href: '/guides/creators/' },
       { label: 'Airdrops',   href: '/guides/airdrops/' }
     ] },
-    { label: 'Tools', href: '/tools/' }
+    { label: 'Tools', key: 't', items: [
+      { label: 'All Tools',                href: '/tools/' },
+      { label: 'Position Size Calculator', href: '/tools/position-size-calculator/' },
+      { label: 'Liquidation Calculator',   href: '/tools/liquidation-calculator/' },
+      { label: 'Funding Fee Calculator',   href: '/tools/funding-fee-calculator/' },
+      { label: 'Average Entry Calculator', href: '/tools/average-entry-calculator/' },
+      { label: 'Profit &amp; Loss Calculator', href: '/tools/profit-loss-calculator/' }
+    ] }
   ];
 
   var here = location.pathname.replace(/index\.html$/, '');

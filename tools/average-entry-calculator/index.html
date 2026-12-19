@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b1120" />
+<meta name="color-scheme" content="dark" />
+<title>Average Entry Calculator | CoinGyaan</title>
+<meta name="description" content="Free average entry price calculator for crypto. Combine multiple buys or sells into one average cost, ideal for scaling in or dollar cost averaging." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://coingyaan.com/tools/average-entry-calculator/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CoinGyaan" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Average Entry Calculator | CoinGyaan" />
+<meta property="og:description" content="Combine multiple buys or sells into one average entry price. Free and instant." />
+<meta property="og:url" content="https://coingyaan.com/tools/average-entry-calculator/" />
+<meta property="og:image" content="https://coingyaan.com/assets/images/brand/universal-share-v1.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="CoinGyaan Crypto Intelligence" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@coin_gyaan" />
+<meta name="twitter:title" content="Average Entry Calculator | CoinGyaan" />
+<meta name="twitter:description" content="Combine multiple buys or sells into one average entry price." />
+<meta name="twitter:image" content="https://coingyaan.com/assets/images/brand/universal-share-v1.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": "https://coingyaan.com/#organization", "name": "CoinGyaan", "url": "https://coingyaan.com/", "logo": { "@type": "ImageObject", "url": "https://coingyaan.com/assets/images/brand/coingyaan-mark.png", "width": 512, "height": 512 }, "foundingDate": "2017-09", "founder": { "@type": "Person", "name": "Monesh Kumar" } },
+    { "@type": "WebSite", "@id": "https://coingyaan.com/#website", "url": "https://coingyaan.com/", "name": "CoinGyaan", "publisher": { "@id": "https://coingyaan.com/#organization" }, "inLanguage": "en-US" },
+    { "@type": "WebApplication", "name": "Average Entry Calculator", "url": "https://coingyaan.com/tools/average-entry-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "publisher": { "@id": "https://coingyaan.com/#organization" } },
+    { "@type": "WebPage", "@id": "https://coingyaan.com/tools/average-entry-calculator/#webpage", "url": "https://coingyaan.com/tools/average-entry-calculator/", "name": "Average Entry Calculator | CoinGyaan", "isPartOf": { "@id": "https://coingyaan.com/#website" }, "inLanguage": "en-US", "breadcrumb": { "@id": "https://coingyaan.com/tools/average-entry-calculator/#breadcrumb" } },
+    { "@type": "BreadcrumbList", "@id": "https://coingyaan.com/tools/average-entry-calculator/#breadcrumb", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://coingyaan.com/" }, { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://coingyaan.com/tools/" }, { "@type": "ListItem", "position": 3, "name": "Average Entry Calculator", "item": "https://coingyaan.com/tools/average-entry-calculator/" } ] }
+  ]
+}
+</script>
+<meta name="google-adsense-account" content="ca-pub-9704432095241296" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9704432095241296" crossorigin="anonymous"></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/coingyaan-favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/coingyaan-favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/coingyaan-apple-touch-icon-180x180.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/coingyaan.css" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DXY9ZZ543X"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DXY9ZZ543X');</script>
+</head>
+<body>
+<div id="site-nav"></div>
+<main class="wrap art">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span aria-current="page">Average Entry Calculator</span></nav>
+  <article class="art-body">
+    <header class="art-head">
+      <span class="page-eyebrow">Tools</span>
+      <h1>Average Entry Calculator</h1>
+    </header>
+    <div class="art-content">
+      <p class="art-lead">Combine several buys or sells into a single average price. Add a row for each fill with its price and quantity.</p>
+
+      <section class="calc" aria-label="Average entry calculator">
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <div class="calc-rowset" id="ae-rows"></div>
+            <button type="button" class="calc-addrow" id="ae-add">Add another fill</button>
+            <p class="calc-err" id="ae-err" role="alert"></p>
+          </div>
+          <div class="calc-out">
+            <div class="calc-result-label">Average entry price</div>
+            <div class="calc-result" id="ae-avg">--</div>
+            <div class="calc-rows">
+              <div class="calc-row"><span>Total quantity</span><span id="ae-qty">--</span></div>
+              <div class="calc-row"><span>Total cost</span><span id="ae-cost">--</span></div>
+              <div class="calc-row"><span>Fills counted</span><span id="ae-fills">--</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <h2>How it works</h2>
+      <p>The average entry is the total money spent divided by the total quantity bought:</p>
+      <ul>
+        <li>Total cost = the sum of each price multiplied by its quantity.</li>
+        <li>Average = total cost divided by total quantity.</li>
+      </ul>
+
+      <h2>Worked example</h2>
+      <p>Buying 0.1 BTC at $45,000 costs $4,500, and 0.2 BTC at $42,000 costs $8,400. Total cost is $12,900 across 0.3 BTC, so the average entry is 12,900 divided by 0.3, which is $43,000.</p>
+
+      <div class="art-note"><strong>Assumptions and limits.</strong> This is a simple cost-weighted average and does not include trading fees, funding or slippage, which raise your true break-even. Use the same quantity unit in every row. This is education, not financial advice.</div>
+
+      <h2>Related tools and pages</h2>
+      <div class="page-links">
+        <a href="/tools/profit-loss-calculator/">Profit and Loss Calculator</a>
+        <a href="/tools/position-size-calculator/">Position Size Calculator</a>
+        <a href="/bitcoin-outlook/">Bitcoin Outlook</a>
+        <a href="/tools/">All Tools</a>
+      </div>
+    </div>
+  </article>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/js/nav.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/tools-calc.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var usd=function(n){return (n==null||!isFinite(n))?'--':'$'+n.toLocaleString('en-US',{maximumFractionDigits:2});};
+  var qtyf=function(n){return (n==null||!isFinite(n))?'--':n.toLocaleString('en-US',{maximumFractionDigits:8});};
+  var wrap=$('ae-rows');
+  var seed=[{p:'45000',q:'0.1'},{p:'42000',q:'0.2'}];
+  function addRow(p,q){
+    var row=document.createElement('div');
+    row.className='calc-row-inputs';
+    row.innerHTML='<input class="calc-input ae-p" type="number" inputmode="decimal" min="0" step="any" placeholder="Price (USD)" aria-label="Price" />'
+      +'<input class="calc-input ae-q" type="number" inputmode="decimal" min="0" step="any" placeholder="Quantity" aria-label="Quantity" />'
+      +'<button type="button" class="calc-delrow" aria-label="Remove fill">&times;</button>';
+    wrap.appendChild(row);
+    if(p!=null) row.querySelector('.ae-p').value=p;
+    if(q!=null) row.querySelector('.ae-q').value=q;
+    row.querySelector('.calc-delrow').addEventListener('click',function(){
+      if(wrap.querySelectorAll('.calc-row-inputs').length>1){ row.remove(); run(); }
+    });
+    row.querySelector('.ae-p').addEventListener('input',run);
+    row.querySelector('.ae-q').addEventListener('input',run);
+  }
+  function run(){
+    var entries=[];
+    Array.prototype.forEach.call(wrap.querySelectorAll('.calc-row-inputs'),function(r){
+      var p=parseFloat(r.querySelector('.ae-p').value);
+      var q=parseFloat(r.querySelector('.ae-q').value);
+      entries.push({price:isFinite(p)?p:null,qty:isFinite(q)?q:null});
+    });
+    var res=CGCalc.averageEntry(entries);
+    if(!res.ok){$('ae-err').textContent=res.error;$('ae-avg').textContent='--';$('ae-qty').textContent='--';$('ae-cost').textContent='--';$('ae-fills').textContent='--';return;}
+    $('ae-err').textContent='';
+    $('ae-avg').textContent=usd(res.avg);
+    $('ae-qty').textContent=qtyf(res.totalQty);
+    $('ae-cost').textContent=usd(res.totalCost);
+    $('ae-fills').textContent=res.fills;
+  }
+  seed.forEach(function(s){addRow(s.p,s.q);});
+  $('ae-add').addEventListener('click',function(){addRow();});
+  run();
+})();
+</script>
+</body>
+</html>

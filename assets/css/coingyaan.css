@@ -861,3 +861,29 @@ main.etf-page{padding-left:20px;padding-right:20px}
 .ol-defs{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
 .ol-defs dt{font-weight:600;color:var(--text);font-size:13px;margin-top:8px}
 .ol-defs dd{margin:2px 0 0;color:var(--dim);font-size:13px;line-height:1.5}
+
+/* ── tools calculators ── */
+.calc{margin:6px 0 10px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.calc-field{margin-bottom:14px}
+.calc-field label{display:block;font-size:12px;color:var(--muted);font-family:var(--mono);letter-spacing:.04em;margin-bottom:6px}
+.calc-field .unit{color:var(--dimmer)}
+.calc-input,.calc-select{width:100%;background:#0c1524;border:1px solid var(--border2);border-radius:10px;color:var(--text);font-size:15px;padding:11px 13px;font-family:var(--sans)}
+.calc-input:focus,.calc-select:focus{outline:none;border-color:var(--gold)}
+.calc-seg{display:flex;gap:8px}
+.calc-seg button{flex:1;background:#0c1524;border:1px solid var(--border2);border-radius:10px;color:var(--dim);font-size:13px;padding:10px;cursor:pointer;font-family:var(--sans)}
+.calc-seg button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.calc-err{color:var(--red);font-size:12.5px;min-height:16px;margin-top:4px}
+.calc-out{background:#0b1322;border:1px solid var(--border2);border-radius:14px;padding:22px}
+.calc-result-label{font-size:10px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.calc-result{font-size:33px;font-weight:700;color:var(--text);line-height:1.1;word-break:break-word}
+.calc-result.pos{color:var(--green)} .calc-result.neg{color:var(--red)}
+.calc-rows{margin-top:16px;border-top:1px solid var(--border2);padding-top:14px}
+.calc-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:5px 0}
+.calc-row span:first-child{color:var(--dim)}
+.calc-row span:last-child{color:var(--text);font-family:var(--mono)}
+.calc-rowset{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.calc-row-inputs{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center}
+.calc-addrow{background:none;border:1px dashed var(--border2);border-radius:10px;color:var(--dim);padding:9px;cursor:pointer;font-size:12.5px;width:100%}
+.calc-delrow{background:none;border:1px solid var(--border2);border-radius:8px;color:var(--dimmer);cursor:pointer;font-size:15px;padding:0 11px;line-height:36px}
+@media(max-width:760px){.calc-grid{grid-template-columns:1fr;gap:18px}.calc-result{font-size:27px}}

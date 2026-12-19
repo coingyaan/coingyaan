@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b1120" />
+<meta name="color-scheme" content="dark" />
+<title>Liquidation Calculator | CoinGyaan</title>
+<meta name="description" content="Free Bitcoin liquidation price calculator. Estimate the liquidation price of a leveraged long or short from entry, leverage and maintenance margin. Simplified estimate." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://coingyaan.com/tools/liquidation-calculator/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CoinGyaan" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Liquidation Calculator | CoinGyaan" />
+<meta property="og:description" content="Estimate the liquidation price of a leveraged long or short from entry, leverage and maintenance margin. Simplified estimate." />
+<meta property="og:url" content="https://coingyaan.com/tools/liquidation-calculator/" />
+<meta property="og:image" content="https://coingyaan.com/assets/images/brand/universal-share-v1.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="CoinGyaan Crypto Intelligence" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@coin_gyaan" />
+<meta name="twitter:title" content="Liquidation Calculator | CoinGyaan" />
+<meta name="twitter:description" content="Estimate the liquidation price of a leveraged long or short. Simplified estimate." />
+<meta name="twitter:image" content="https://coingyaan.com/assets/images/brand/universal-share-v1.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": "https://coingyaan.com/#organization", "name": "CoinGyaan", "url": "https://coingyaan.com/", "logo": { "@type": "ImageObject", "url": "https://coingyaan.com/assets/images/brand/coingyaan-mark.png", "width": 512, "height": 512 }, "foundingDate": "2017-09", "founder": { "@type": "Person", "name": "Monesh Kumar" } },
+    { "@type": "WebSite", "@id": "https://coingyaan.com/#website", "url": "https://coingyaan.com/", "name": "CoinGyaan", "publisher": { "@id": "https://coingyaan.com/#organization" }, "inLanguage": "en-US" },
+    { "@type": "WebApplication", "name": "Liquidation Calculator", "url": "https://coingyaan.com/tools/liquidation-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "publisher": { "@id": "https://coingyaan.com/#organization" } },
+    { "@type": "WebPage", "@id": "https://coingyaan.com/tools/liquidation-calculator/#webpage", "url": "https://coingyaan.com/tools/liquidation-calculator/", "name": "Liquidation Calculator | CoinGyaan", "isPartOf": { "@id": "https://coingyaan.com/#website" }, "inLanguage": "en-US", "breadcrumb": { "@id": "https://coingyaan.com/tools/liquidation-calculator/#breadcrumb" } },
+    { "@type": "BreadcrumbList", "@id": "https://coingyaan.com/tools/liquidation-calculator/#breadcrumb", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://coingyaan.com/" }, { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://coingyaan.com/tools/" }, { "@type": "ListItem", "position": 3, "name": "Liquidation Calculator", "item": "https://coingyaan.com/tools/liquidation-calculator/" } ] }
+  ]
+}
+</script>
+<meta name="google-adsense-account" content="ca-pub-9704432095241296" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9704432095241296" crossorigin="anonymous"></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/coingyaan-favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/coingyaan-favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/coingyaan-apple-touch-icon-180x180.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/coingyaan.css" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DXY9ZZ543X"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DXY9ZZ543X');</script>
+</head>
+<body>
+<div id="site-nav"></div>
+<main class="wrap art">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span aria-current="page">Liquidation Calculator</span></nav>
+  <article class="art-body">
+    <header class="art-head">
+      <span class="page-eyebrow">Tools</span>
+      <h1>Liquidation Calculator</h1>
+    </header>
+    <div class="art-content">
+      <p class="art-lead">Estimate how far price can move against a leveraged position before it is liquidated. This is a simplified isolated-margin estimate, not an exact exchange figure.</p>
+
+      <section class="calc" aria-label="Liquidation calculator">
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <div class="calc-field"><label>Side</label>
+              <div class="calc-seg" id="lq-side" role="group" aria-label="Side">
+                <button type="button" data-side="long" aria-pressed="true">Long</button>
+                <button type="button" data-side="short" aria-pressed="false">Short</button>
+              </div>
+            </div>
+            <div class="calc-field"><label for="lq-entry">Entry price <span class="unit">(USD)</span></label><input class="calc-input" id="lq-entry" type="number" inputmode="decimal" min="0" step="any" value="45000" /></div>
+            <div class="calc-field"><label for="lq-lev">Leverage <span class="unit">(x)</span></label><input class="calc-input" id="lq-lev" type="number" inputmode="decimal" min="1" step="any" value="10" /></div>
+            <div class="calc-field"><label for="lq-mmr">Maintenance margin rate <span class="unit">(%)</span></label><input class="calc-input" id="lq-mmr" type="number" inputmode="decimal" min="0" max="100" step="any" value="0.5" /></div>
+            <p class="calc-err" id="lq-err" role="alert"></p>
+          </div>
+          <div class="calc-out">
+            <div class="calc-result-label">Estimated liquidation price</div>
+            <div class="calc-result" id="lq-price">--</div>
+            <div class="calc-rows">
+              <div class="calc-row"><span>Move to liquidation</span><span id="lq-dist">--</span></div>
+              <div class="calc-row"><span>Side</span><span id="lq-sideout">Long</span></div>
+              <div class="calc-row"><span>Basis</span><span>Isolated, simplified</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <h2>How it works</h2>
+      <p>For an isolated-margin linear perpetual, the simplified liquidation price is:</p>
+      <ul>
+        <li>Long: entry multiplied by (1 minus 1 divided by leverage plus maintenance margin rate).</li>
+        <li>Short: entry multiplied by (1 plus 1 divided by leverage minus maintenance margin rate).</li>
+      </ul>
+
+      <h2>Worked example</h2>
+      <p>A long at $45,000 with 10x leverage and a 0.5 percent maintenance margin rate liquidates near 45,000 multiplied by 0.905, which is about $40,725, roughly a 9.5 percent move away. A short at the same inputs liquidates near $49,275.</p>
+
+      <div class="art-note"><strong>Important: this is a simplified estimate.</strong> Real exchange liquidations differ. They depend on the specific maintenance-margin tier for your position size, trading and funding fees already paid, whether margin is isolated or cross, the mark-price method, insurance-fund and auto-deleveraging rules, and added margin. Treat this number as a rough guide and always confirm with your exchange. This is education, not financial advice.</div>
+
+      <h2>Related tools and pages</h2>
+      <div class="page-links">
+        <a href="/tools/position-size-calculator/">Position Size Calculator</a>
+        <a href="/tools/funding-fee-calculator/">Funding Fee Calculator</a>
+        <a href="/bitcoin-outlook/">Bitcoin Outlook</a>
+        <a href="/tools/">All Tools</a>
+      </div>
+    </div>
+  </article>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/js/nav.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/tools-calc.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var num=function(el){var v=parseFloat(el.value);return isFinite(v)?v:NaN;};
+  var usd=function(n){return (n==null||!isFinite(n))?'--':'$'+n.toLocaleString('en-US',{maximumFractionDigits:2});};
+  var pct=function(n){return (n==null||!isFinite(n))?'--':n.toLocaleString('en-US',{maximumFractionDigits:2})+'%';};
+  var side='long';
+  function run(){
+    var r=CGCalc.liquidation({entry:num($('lq-entry')),leverage:num($('lq-lev')),side:side,mmrPct:num($('lq-mmr'))});
+    $('lq-sideout').textContent=side.charAt(0).toUpperCase()+side.slice(1);
+    if(!r.ok){$('lq-err').textContent=r.error;$('lq-price').textContent='--';$('lq-dist').textContent='--';return;}
+    $('lq-err').textContent='';
+    $('lq-price').textContent=usd(r.liqPrice);
+    $('lq-dist').textContent=pct(r.distancePct);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#lq-side button'),function(b){
+    b.addEventListener('click',function(){
+      side=b.getAttribute('data-side');
+      Array.prototype.forEach.call(document.querySelectorAll('#lq-side button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      run();
+    });
+  });
+  ['lq-entry','lq-lev','lq-mmr'].forEach(function(id){$(id).addEventListener('input',run);});
+  run();
+})();
+</script>
+</body>
+</html>
