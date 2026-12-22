@@ -14,7 +14,6 @@ import { refreshCandles } from "../_lib/candles-cache.js";
 import { refreshMacro } from "../_lib/macro-cache.js";
 import { refreshNetwork } from "../_lib/network-cache.js";
 import { writeDailySnapshot } from "../_lib/snapshot.js";
-import { collectDerivObservation } from "../_lib/deriv-history-cache.js";
 
 export async function onRequest(context) {
   const { env, request } = context;
@@ -24,6 +23,19 @@ export async function onRequest(context) {
   if (!env.REFRESH_KEY || key !== env.REFRESH_KEY) {
     return json({ ok: false, error: "unauthorized" }, 401);
   }
+
+  // Dispatch the derivatives history collector into its OWN invocation so it gets a
+  // fresh subrequest budget and never competes with the heavy engine batch below.
+  // Fire-and-forget and fully isolated: any failure here can never affect the product
+  // refresh. The collector is hour-gated and locked, so firing it every 5 minutes is
+  // safe. The key is passed server to server in a header and is never sent to a client.
+  try {
+    const collectUrl = new URL("/api/collect", url).toString();
+    context.waitUntil(
+      fetch(collectUrl, { headers: { "x-refresh-key": env.REFRESH_KEY } }).catch(() => {})
+    );
+  } catch (e) { /* ignore: collector is best-effort and isolated from the refresh */ }
+
   // Refresh each engine independently so one failing does not block the others.
   const [outlook, ethOutlook, solOutlook, fng, markets, funding, oi, altcoins, stablecoins, ethMetrics, etf, movement, candles, macro, network] = await Promise.allSettled([
     refreshOutlook(env),
@@ -48,13 +60,9 @@ export async function onRequest(context) {
   let snapshot;
   try { snapshot = await writeDailySnapshot(env); }
   catch (e) { snapshot = { ok: false, error: String(e) }; }
-  // Hourly derivatives observation collector (Stage 1). Reads the fresh product
-  // values from KV and appends one hourly record. Hour-gated, so it no-ops on most
-  // 5-minute pings. Additive; never changes any product value.
-  let derivHistory;
-  try { derivHistory = await collectDerivObservation(env); }
-  catch (e) { derivHistory = { ok: false, error: String(e) }; }
-  const body = { ok: true, outlook: unwrap(outlook), ethOutlook: unwrap(ethOutlook), solOutlook: unwrap(solOutlook), fng: unwrap(fng), markets: unwrap(markets), funding: unwrap(funding), oi: unwrap(oi), altcoins: unwrap(altcoins), stablecoins: unwrap(stablecoins), ethMetrics: unwrap(ethMetrics), etf: unwrap(etf), movement: unwrap(movement), candles: unwrap(candles), macro: unwrap(macro), network: unwrap(network), snapshot, derivHistory };
+  // The derivatives history collector now runs in its own isolated invocation,
+  // dispatched above via /api/collect, so it is not run inline here anymore.
+  const body = { ok: true, outlook: unwrap(outlook), ethOutlook: unwrap(ethOutlook), solOutlook: unwrap(solOutlook), fng: unwrap(fng), markets: unwrap(markets), funding: unwrap(funding), oi: unwrap(oi), altcoins: unwrap(altcoins), stablecoins: unwrap(stablecoins), ethMetrics: unwrap(ethMetrics), etf: unwrap(etf), movement: unwrap(movement), candles: unwrap(candles), macro: unwrap(macro), network: unwrap(network), snapshot, derivHistory: "dispatched to /api/collect (isolated)" };
   // Always 200 so the diagnostic body is visible; cron treats any 2xx as success.
   return json(body, 200);
 }
