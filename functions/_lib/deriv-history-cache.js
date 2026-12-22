@@ -6,7 +6,7 @@
 import { buildObservation } from "./deriv-history-engine.js";
 import {
   SCHEMA_VERSION, RETENTION_DAYS, KEY_PREFIX, INDEX_KEY, MARKER_KEY, LOCK_KEY,
-  REFETCH_SECONDS, LOCK_SECONDS, SRC, REDISTRIBUTION, SETTLEMENT,
+  LOCK_SECONDS, SRC, REDISTRIBUTION, SETTLEMENT,
 } from "./deriv-history-config.js";
 
 const UA = { "User-Agent": "CoinGyaan/1.0 (+https://coingyaan.com)" };
@@ -51,12 +51,12 @@ async function fetchSettlements() {
 }
 
 export async function collectDerivObservation(env) {
-  // Hourly gate: skip cheaply unless the marker is at least an hour old.
+  // Hourly gate on the UTC clock hour: skip if this hour is already collected.
+  // (An elapsed-time gate drifted with cron jitter and could skip whole hours.)
   try {
     const raw = await env.OUTLOOK_KV.get(MARKER_KEY);
-    if (raw) {
-      const age = (Date.now() - Date.parse(JSON.parse(raw).asOf)) / 1000;
-      if (age < REFETCH_SECONDS) return { ok: true, skipped: "not-due" };
+    if (raw && String(JSON.parse(raw).asOf).slice(0, 13) === new Date().toISOString().slice(0, 13)) {
+      return { ok: true, skipped: "not-due" };
     }
   } catch { /* fail-open: proceed */ }
 

@@ -15,6 +15,32 @@ import { refreshMacro } from "../_lib/macro-cache.js";
 import { refreshNetwork } from "../_lib/network-cache.js";
 import { writeDailySnapshot } from "../_lib/snapshot.js";
 
+const ENGINES = {
+  outlook: (env) => refreshOutlook(env),
+  ethOutlook: (env) => refreshOutlook(env, "eth"),
+  solOutlook: (env) => refreshOutlook(env, "sol"),
+  fng: refreshFearGreed,
+  markets: refreshMarkets,
+  funding: refreshFunding,
+  oi: refreshOpenInterest,
+  altcoins: refreshAltcoins,
+  stablecoins: refreshStablecoins,
+  ethMetrics: refreshEthMetrics,
+  etf: (env) => refreshETF(env),
+  movement: refreshMovement,
+  candles: refreshCandles,
+  macro: refreshMacro,
+  network: refreshNetwork,
+};
+
+// Sized by worst-case external requests, each group well under 50.
+export const GROUPS = {
+  btc: ["outlook", "etf"],
+  alts: ["ethOutlook", "solOutlook", "markets"],
+  market: ["funding", "oi", "movement", "candles", "fng"],
+  context: ["altcoins", "stablecoins", "ethMetrics", "network", "macro"],
+};
+
 export async function onRequest(context) {
   const { env, request } = context;
   const url = new URL(request.url);
@@ -24,33 +50,29 @@ export async function onRequest(context) {
     return json({ ok: false, error: "unauthorized" }, 401);
   }
 
+  // ?group=<name> refreshes one slice so it stays inside the per-invocation limit
+  // of 50 external requests. The cron worker calls every group, then "snapshot".
+  // Without ?group the behaviour is unchanged: all engines, then the snapshot.
+  const group = url.searchParams.get("group");
+  if (group && group !== "snapshot" && !Object.prototype.hasOwnProperty.call(GROUPS, group)) {
+    return json({ ok: false, error: "unknown group" }, 400);
+  }
+  const names = !group ? Object.keys(ENGINES) : group === "snapshot" ? [] : GROUPS[group];
+
   // Refresh each engine independently so one failing does not block the others.
-  const [outlook, ethOutlook, solOutlook, fng, markets, funding, oi, altcoins, stablecoins, ethMetrics, etf, movement, candles, macro, network] = await Promise.allSettled([
-    refreshOutlook(env),
-    refreshOutlook(env, "eth"),
-    refreshOutlook(env, "sol"),
-    refreshFearGreed(env),
-    refreshMarkets(env),
-    refreshFunding(env),
-    refreshOpenInterest(env),
-    refreshAltcoins(env),
-    refreshStablecoins(env),
-    refreshEthMetrics(env),
-    refreshETF(env),
-    refreshMovement(env),
-    refreshCandles(env),
-    refreshMacro(env),
-    refreshNetwork(env),
-  ]);
+  const results = await Promise.allSettled(names.map((n) => ENGINES[n](env)));
   const unwrap = (r) => (r.status === "fulfilled" ? r.value : { ok: false, error: String(r.reason) });
+  const body = { ok: true };
+  names.forEach((n, i) => { body[n] = unwrap(results[i]); });
+
   // Daily snapshot runs after the engines refresh so it reads fresh values. It is
   // date-guarded, so it writes at most once per UTC day and no-ops on every other ping.
-  let snapshot;
-  try { snapshot = await writeDailySnapshot(env); }
-  catch (e) { snapshot = { ok: false, error: String(e) }; }
+  if (!group || group === "snapshot") {
+    try { body.snapshot = await writeDailySnapshot(env); }
+    catch (e) { body.snapshot = { ok: false, error: String(e) }; }
+  }
   // The derivatives history collector is not run here. The cron worker calls
   // /api/collect as its own request.
-  const body = { ok: true, outlook: unwrap(outlook), ethOutlook: unwrap(ethOutlook), solOutlook: unwrap(solOutlook), fng: unwrap(fng), markets: unwrap(markets), funding: unwrap(funding), oi: unwrap(oi), altcoins: unwrap(altcoins), stablecoins: unwrap(stablecoins), ethMetrics: unwrap(ethMetrics), etf: unwrap(etf), movement: unwrap(movement), candles: unwrap(candles), macro: unwrap(macro), network: unwrap(network), snapshot };
   // Always 200 so the diagnostic body is visible; cron treats any 2xx as success.
   return json(body, 200);
 }

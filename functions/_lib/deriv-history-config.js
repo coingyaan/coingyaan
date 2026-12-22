@@ -15,7 +15,7 @@ export const INDEX_KEY = "obs:deriv:index";  // list of stored dates, drives ret
 export const MARKER_KEY = "obs:deriv:marker"; // tiny {asOf} used for the hourly gate
 export const LOCK_KEY = "obs:deriv:lock";     // short lock to avoid overlapping runs
 
-export const REFETCH_SECONDS = 3600;         // hourly cadence (cron still pings every 5 min)
+export const REFETCH_SECONDS = 3600;         // nominal cadence; the collector gates on the UTC clock hour
 export const LOCK_SECONDS = 90;
 export const INTERVAL_MINUTES = 60;          // nominal interval; NOT a synchronization claim
 
