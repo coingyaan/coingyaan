@@ -1,4 +1,4 @@
-# CoinGyaan Outlook cron — tiny Worker whose only job is to ping /api/refresh
+# CoinGyaan Outlook cron — tiny Worker that calls /api/refresh and /api/collect
 # every 5 minutes so the KV cache stays warm even without site traffic.
 name = "coingyaan-outlook-cron"
 main = "src/index.js"
@@ -9,4 +9,9 @@ crons = ["*/5 * * * *"]
 
 [vars]
 REFRESH_URL = "https://coingyaan.com/api/refresh"
+COLLECT_URL = "https://coingyaan.com/api/collect"
 # REFRESH_KEY is a secret, set with:  wrangler secret put REFRESH_KEY
+
+# Keeps request status lines so a failing call is visible.
+[observability]
+enabled = true

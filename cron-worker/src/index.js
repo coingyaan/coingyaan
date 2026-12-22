@@ -1,25 +1,34 @@
 // CoinGyaan Outlook cron worker.
-// scheduled(): fires every 5 min, pings the Pages refresh endpoint.
-// fetch(): /run lets you trigger it manually for testing.
+// scheduled(): fires every 5 min and calls two Pages endpoints as separate requests:
+//   /api/refresh  recomputes the live products
+//   /api/collect  appends the derivatives history observation (hour-gated)
+// The key is sent in the x-refresh-key header, never in a URL, and is never logged.
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(ping(env));
+    ctx.waitUntil(run(env));
   },
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    if (url.pathname === "/run") {
-      const r = await ping(env);
-      return new Response(JSON.stringify(r), { headers: { "content-type": "application/json" } });
-    }
+  async fetch() {
     return new Response("coingyaan-outlook-cron ok\n");
   },
 };
 
-async function ping(env) {
+// Each call is handled on its own so one failure never blocks the other.
+function run(env) {
+  return Promise.allSettled([
+    ping("refresh", env.REFRESH_URL, env),
+    ping("collect", env.COLLECT_URL, env),
+  ]);
+}
+
+async function ping(name, target, env) {
   try {
-    const res = await fetch(`${env.REFRESH_URL}?key=${env.REFRESH_KEY}`, { method: "POST" });
-    return { ok: res.ok, status: res.status, at: new Date().toISOString() };
+    const res = await fetch(target, { method: "POST", headers: { "x-refresh-key": env.REFRESH_KEY } });
+    let detail = "";
+    // Only the collector's short diagnostic is logged.
+    if (name === "collect" && res.ok) detail = " " + (await res.text()).slice(0, 300);
+    const line = `${name} ${res.status}${detail}`;
+    if (res.ok) console.log(line); else console.error(line);
   } catch (e) {
-    return { ok: false, error: String(e) };
+    console.error(`${name} failed: ${e && e.message ? e.message : "request error"}`);
   }
 }
