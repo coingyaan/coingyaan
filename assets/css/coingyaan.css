@@ -891,3 +891,12 @@ main.etf-page{padding-left:20px;padding-right:20px}
 /* ── tools nav: submenu nesting ── */
 .dd-menu a.dd-sub{padding-left:26px}
 .macc-panel a.macc-sub{padding-left:32px}
+
+/* Guides: self-hosted video and copyable prompt */
+.guide-video{margin:18px 0}
+.guide-video video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px}
+.prompt-block{margin:18px 0}
+.prompt-copy{background:#f59e0b;color:#0b1120;border:0;border-radius:8px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer}
+.prompt-copy:focus-visible,.prompt-box:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.prompt-status{margin-left:10px;color:#16c784;font-size:14px}
+.prompt-box{margin-top:12px;max-height:520px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1626;border:1px solid #1e3048;border-radius:12px;padding:16px;font:13.5px/1.65 'JetBrains Mono',monospace;color:#e6ebf5;user-select:text}

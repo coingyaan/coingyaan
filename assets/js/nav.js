@@ -29,7 +29,7 @@
       { label: 'Press Releases', href: '/news/press-releases/' }
     ] },
     { label: 'Guides', key: 'g', items: [
-      { label: 'AI',         href: '/guides/ai/' },
+      { label: 'AI &amp; Tech',  href: '/guides/ai/' },
       { label: 'Creators',   href: '/guides/creators/' },
       { label: 'Airdrops',   href: '/guides/airdrops/' }
     ] },

@@ -46,7 +46,7 @@ function relatedGuides(guide, n = 3) {
 
 /* Lightweight, self-contained branded hero (used when no heroImage is set). */
 function guideHero(guide) {
-  if (guide.heroImage) return `<img src="${esc(guide.heroImage)}" alt="${esc(guide.title)}" width="1200" height="630" />`;
+  if (guide.heroImage) return `<img src="${esc(guide.heroImage)}" alt="${esc(guide.title)}" width="1200" height="${guide.heroHeight || 630}" />`;
   const accent = "#f59e0b";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="${esc(guide.title)}">
   <defs>
@@ -164,7 +164,7 @@ function guideHtml(guide) {
       author: { "@type": "Person", name: au.name, url: `${SITE}/authors/${au.slug}/`, ...((au.x || au.linkedin || au.website) ? { sameAs: [au.x, au.linkedin, au.website].filter(Boolean) } : {}) },
       publisher: { "@type": "Organization", name: "CoinGyaan", logo: { "@type": "ImageObject", url: SITE + "/assets/images/brand/coingyaan-mark.png" } },
       image: ogImage, mainEntityOfPage: { "@id": url + "#webpage" }, articleSection: "Guides",
-      keywords: guide.tags.map(tagName).join(", "), inLanguage: "en-US" },
+      keywords: guide.keywords || guide.tags.map(tagName).join(", "), inLanguage: "en-US" },
     { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
       { "@type": "ListItem", position: 2, name: "Guides", item: SITE + "/guides/" },
@@ -173,7 +173,17 @@ function guideHtml(guide) {
     ] },
   ] };
 
-  return head({ title: guide.seoTitle ? guide.seoTitle : `${guide.title} | CoinGyaan Guides`, desc: guide.excerpt, url, ogImage, extraLd: null })
+  // Optional self-hosted video: fills <!-- GUIDE-VIDEO --> and adds VideoObject.
+  const v = guide.video;
+  if (v && v.src) {
+    ld["@graph"].push({ "@type": "VideoObject", name: v.name || guide.title, description: guide.metaDesc || guide.excerpt,
+      contentUrl: SITE + v.src, thumbnailUrl: SITE + v.poster, uploadDate: v.uploadDate, ...(v.duration ? { duration: v.duration } : {}) });
+  }
+  const videoHtml = v && v.src
+    ? `<div class="guide-video"><video controls playsinline preload="metadata" poster="${esc(v.poster)}" aria-label="${esc(v.name || guide.title)}"><source src="${esc(v.src)}" type="video/mp4" />Your browser cannot play this video. <a href="${esc(v.src)}">Download the MP4</a>.</video></div>`
+    : "";
+
+  return head({ title: guide.seoTitle ? guide.seoTitle : `${guide.title} | CoinGyaan Guides`, desc: guide.metaDesc || guide.excerpt, url, ogImage, extraLd: null })
     .replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />')
     .replace('<meta name="robots" content="index, follow" />', guide.draft ? '<meta name="robots" content="noindex, nofollow" />' : '<meta name="robots" content="index, follow" />')
     + `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>` + `
@@ -187,7 +197,7 @@ function guideHtml(guide) {
     </header>
     <figure class="art-cover">${guideHero(guide)}</figure>
     <div class="art-content">
-${body}
+${body.replace("<!-- GUIDE-VIDEO -->", () => videoHtml)}
     </div>
 ${relHtml}
   </article>
@@ -195,7 +205,7 @@ ${relHtml}
 ` + FOOT_GUIDE;
 }
 
-/* ---------- category archive (AI / Creators / Airdrops) ---------- */
+/* ---------- category archive (AI & Tech / Creators / Airdrops) ---------- */
 function guideCategoryHtml(cat) {
   const url = `${SITE}/guides/${cat.slug}/`;
   const items = published.filter((g) => (g.category || "") === cat.slug);
@@ -260,7 +270,7 @@ for (const guide of all) {
 fs.writeFileSync(path.join(ROOT, "guides", "index.html"), hubHtml());
 console.log("hub          /guides/  (robots: " + matureRobots(published.length) + ", " + published.length + " published)");
 
-/* category archives: AI / Creators / Airdrops */
+/* category archives: AI & Tech / Creators / Airdrops */
 for (const cat of CATS) {
   const dir = path.join(ROOT, "guides", cat.slug); fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), guideCategoryHtml(cat));

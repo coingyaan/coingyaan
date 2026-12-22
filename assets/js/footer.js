@@ -41,7 +41,7 @@
             '<a href="/news/press-releases/">Press Releases</a>' +
           '</div>' +
           '<div class="f-col"><h5>Guides</h5>' +
-            '<a href="/guides/ai/">AI</a>' +
+            '<a href="/guides/ai/">AI &amp; Tech</a>' +
             '<a href="/guides/creators/">Creators</a>' +
             '<a href="/guides/airdrops/">Airdrops</a>' +
           '</div>' +

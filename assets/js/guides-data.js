@@ -22,16 +22,24 @@ var GUIDE_TAGS = {
   "perp-dex": "Perp DEX",
   "creator-economy": "Creator Economy",
   "x-monetization": "X Monetization",
+  "claude": "Claude",
+  "anthropic": "Anthropic",
+  "claude-opus-5-6": "Claude Opus 5.6",
+  "ai-filmmaking": "AI Filmmaking",
+  "ai-video": "AI Video",
+  "generative-ai": "Generative AI",
+  "ai-tools": "AI Tools",
+  "cinema": "Cinema",
 };
 
 // Primary Guides categories (archive-only pages at /guides/<slug>/). One per guide.
 // Header stays a single Guides link; categories surface in the footer, the hub and
 // the archives. Flat guide URLs are preserved: category never enters the permalink.
 var GUIDE_CATEGORIES = [
-  { slug: "ai", name: "AI", accent: "#a855f7",
-    h1: "AI Guides and Practical Workflows",
-    seoTitle: "AI Guides and Practical Workflows | Tools, Agents and Automation | CoinGyaan",
-    metaDesc: "CoinGyaan AI guides covering AI tools, AI agents, automation and practical AI workflows you can use.",
+  { slug: "ai", name: "AI & Tech", accent: "#a855f7",
+    h1: "AI & Tech Guides and Practical Workflows",
+    seoTitle: "AI & Tech Guides and Practical Workflows | Tools, Agents and Automation | CoinGyaan",
+    metaDesc: "CoinGyaan AI & Tech guides covering AI tools, AI agents, automation and practical AI workflows you can use.",
     intro: "Guides to AI tools, AI agents, automation and the practical workflows that put them to work, written for people who want results rather than hype." },
   { slug: "creators", name: "Creators", accent: "#ec4899",
     h1: "Creator Guides and Monetization",
@@ -46,6 +54,25 @@ var GUIDE_CATEGORIES = [
 ];
 
 var GUIDES = [
+  {
+    slug: "claude-opus-5-6-ai-filmmaking",
+    title: "We Gave Claude Opus 5.6 a Hollywood Film Brief. The Result Was Unreal.",
+    seoTitle: "We Tested Claude Opus 5.6 for AI Filmmaking",
+    metaDesc: "We gave Claude Opus 5.6 a Hollywood-style film brief and created a 30-second cinematic sci-fi video. Watch the result and try our full prompt.",
+    excerpt: "We challenged Claude Opus 5.6 to create a 30-second Hollywood-style science-fiction film. Here's the video, the complete prompt and what this experiment reveals about the future of AI-assisted filmmaking.",
+    keywords: "Claude Opus 5.6 video creation, AI filmmaking, Claude Opus 5.6 capabilities, AI cinematic video, Claude AI video creation, AI-generated films, AI video production",
+    category: "ai",
+    author: "monesh-kumar",
+    date: "2026-12-23",
+    updated: "2026-12-23",
+    readMins: 7,
+    tags: ["claude", "anthropic", "claude-opus-5-6", "ai-filmmaking", "ai-video", "generative-ai", "ai-tools", "cinema"],
+    heroImage: "/assets/images/articles/claude-opus-5-6-ai-filmmaking.jpg",
+    heroHeight: 675,
+    video: { src: "/assets/video/last-light-on-earth-1080p.mp4", poster: "/assets/video/last-light-on-earth-poster.jpg", duration: "PT30S", uploadDate: "2026-12-23", name: "The Last Light on Earth" },
+    draft: false,
+    featured: true,
+  },
   {
     slug: "x-creator-payouts-by-niche",
     title: "Same Impressions, Different Payouts: The Economics of X Creators",
