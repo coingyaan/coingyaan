@@ -17,7 +17,7 @@ const INTERVALS = {
 };
 const SYM_BINANCE = "BTCUSDT", SYM_BYBIT = "BTCUSDT", INST_OKX = "BTC-USDT-SWAP";
 const KV_KEY = "candles:btc:v1", LOCK_KEY = "candles:btc:lock";
-const TTL = 120, STALE = 900, LOCK = 60, REFETCH = 120;
+const TTL = 600, STALE = 900, LOCK = 60, REFETCH = 540; // 10 min cadence, saves KV writes
 const UA = { "User-Agent": "CoinGyaan/1.0 (+https://coingyaan.com)" };
 
 async function getJson(url, timeout) {

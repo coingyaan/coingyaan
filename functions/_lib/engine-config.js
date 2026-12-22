@@ -82,8 +82,8 @@ export const REFRESH = {
   coinId: "bitcoin", // CoinGecko id (price fallback)
   klineInterval: "1h",
   klineLimit: 200,
-  ttlSeconds: 300, // 5 min: below this, cache is "fresh"
-  refetchSeconds: 240, // FAST tier: BTC flagship refetches ~every 5 min cron tick
+  ttlSeconds: 600, // 10 min: below this, cache is "fresh"
+  refetchSeconds: 540, // BTC flagship refetches every 10 min (every 2nd cron tick), saves KV writes
   staleSeconds: 1800, // above this, force a synchronous refresh on read
   lockSeconds: 90, // refresh lock TTL to avoid stampede
   kvKey: "outlook:btc:v1",
