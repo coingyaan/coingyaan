@@ -45,7 +45,7 @@ async function fetchSettlements() {
   const bRow = bb && bb.result && bb.result.list && bb.result.list[0];
   if (bRow && bRow.nextFundingTime) out.Bybit = { nextFundingTime: iso(bRow.nextFundingTime), lastFundingTime: null };
   const oRow = ok && ok.data && ok.data[0];
-  if (oRow) out.OKX = { nextFundingTime: iso(oRow.nextFundingTime), lastFundingTime: iso(oRow.fundingTime) };
+  if (oRow) out.OKX = { nextFundingTime: iso(oRow.fundingTime), lastFundingTime: iso(oRow.prevFundingTime) }; // OKX fundingTime is the upcoming settlement
   if (bn && bn.nextFundingTime) out.Binance = { nextFundingTime: iso(bn.nextFundingTime), lastFundingTime: iso(bn.time) };
   return out;
 }
