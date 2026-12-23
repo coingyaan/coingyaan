@@ -5,8 +5,7 @@
 
 import { buildObservation } from "./deriv-history-engine.js";
 import {
-  SCHEMA_VERSION, RETENTION_DAYS, KEY_PREFIX, INDEX_KEY, MARKER_KEY, LOCK_KEY,
-  LOCK_SECONDS, SRC, REDISTRIBUTION, SETTLEMENT,
+  SCHEMA_VERSION, RETENTION_DAYS, KEY_PREFIX, INDEX_KEY, SRC, REDISTRIBUTION, SETTLEMENT,
 } from "./deriv-history-config.js";
 
 const UA = { "User-Agent": "CoinGyaan/1.0 (+https://coingyaan.com)" };
@@ -50,78 +49,107 @@ async function fetchSettlements() {
   return out;
 }
 
+// KV has no atomic update. To keep runs from different hours apart, a run may only
+// write inside the UTC hour it started in and before minute 55, and no run starts
+// after minute 49. This separates one hour's write from the next hour's read by at
+// least 5 minutes.
+// RESIDUAL LIMITATION: this reduces the race, it does not remove it. KV is
+// eventually consistent: a write can take 60 seconds "or more" to be visible in
+// another location, with no stated upper bound. A run that reads an older copy of
+// the day document would overwrite the newer records. Only atomic storage (for
+// example a Durable Object) closes this.
+const START_CUTOFF_MINUTE = 50;
+const WRITE_CUTOFF_MINUTE = 55;
+// Earlier days checked when today is added to the index (see below).
+const INDEX_REPAIR_DAYS = 7;
+
 export async function collectDerivObservation(env) {
-  // Hourly gate on the UTC clock hour: skip if this hour is already collected.
-  // (An elapsed-time gate drifted with cron jitter and could skip whole hours.)
+  // Hourly gate on the UTC clock hour. Today's day document is its own gate, so
+  // no separate marker or lock key is written: one KV write per collected hour.
+  // Overlapping calls in the same hour each write earlier records plus one record
+  // for this hour, so the last write wins and the hour is never duplicated.
+  // A failed read must stop the run: writing then would replace the day's records.
+  const now = new Date().toISOString();
+  if (new Date(now).getUTCMinutes() >= START_CUTOFF_MINUTE) return { ok: true, skipped: "window-closed" };
+  let existing;
   try {
-    const raw = await env.OUTLOOK_KV.get(MARKER_KEY);
-    if (raw && String(JSON.parse(raw).asOf).slice(0, 13) === new Date().toISOString().slice(0, 13)) {
-      return { ok: true, skipped: "not-due" };
-    }
-  } catch { /* fail-open: proceed */ }
+    const raw = await env.OUTLOOK_KV.get(KEY_PREFIX + now.slice(0, 10));
+    existing = raw ? JSON.parse(raw) : null;
+  } catch (e) { return { ok: false, reason: "day read failed: " + String(e) }; }
+  if (existing && !Array.isArray(existing.observations)) return { ok: false, reason: "day document invalid" };
+  if (existing && existing.observations.some((o) => o.hour === now.slice(0, 13))) {
+    return { ok: true, skipped: "not-due" };
+  }
 
-  // Short lock so overlapping cron pings do not double-run.
+  const collectedAt = now;
+  const [outlook, oi, funding] = await Promise.all([
+    readKV(env, SRC.outlook), readKV(env, SRC.oi), readKV(env, SRC.funding),
+  ]);
+  if (!outlook && !oi && !funding) return { ok: false, reason: "no source payloads yet" };
+
+  // Only enrich with settlement timestamps when funding data is present. If funding
+  // is unavailable this cycle, skip the three settlement requests entirely.
+  const settlements = funding ? await fetchSettlements() : {};
+  const obs = buildObservation({ collectedAt, outlook, oi, funding, fundingSettlements: settlements });
+
+  const date = collectedAt.slice(0, 10);
+  const dayKey = KEY_PREFIX + date;
+  const day = existing || { date, schemaVersion: SCHEMA_VERSION, redistribution: REDISTRIBUTION, observations: [] };
+
+  day.observations.push(obs);
+  // Checked immediately before the write. A run that is too late records nothing:
+  // a visible gap is better than overwriting a later hour.
+  const writeAt = new Date();
+  if (writeAt.toISOString().slice(0, 13) !== obs.hour || writeAt.getUTCMinutes() >= WRITE_CUTOFF_MINUTE) {
+    return { ok: false, reason: "write window closed" };
+  }
+  try { await env.OUTLOOK_KV.put(dayKey, JSON.stringify(day)); }
+  catch (e) { return { ok: false, reason: "write failed: " + String(e) }; }
+
+  // Index + retention prune. Write the index ONLY when the kept set actually
+  // changes (a new date or a prune), so same-day hourly runs never rewrite it.
+  // An index that cannot be read is left untouched: rewriting it from today alone
+  // would drop every earlier day from view. The next hourly run tries again.
+  let index;
   try {
-    if (await env.OUTLOOK_KV.get(LOCK_KEY)) return { ok: true, skipped: "locked" };
-    await env.OUTLOOK_KV.put(LOCK_KEY, "1", { expirationTtl: LOCK_SECONDS });
-  } catch { /* proceed */ }
-
-  try {
-    const collectedAt = new Date().toISOString();
-    const [outlook, oi, funding] = await Promise.all([
-      readKV(env, SRC.outlook), readKV(env, SRC.oi), readKV(env, SRC.funding),
-    ]);
-    if (!outlook && !oi && !funding) return { ok: false, reason: "no source payloads yet" };
-
-    // Only enrich with settlement timestamps when funding data is present. If funding
-    // is unavailable this cycle, skip the three settlement requests entirely.
-    const settlements = funding ? await fetchSettlements() : {};
-    const obs = buildObservation({ collectedAt, outlook, oi, funding, fundingSettlements: settlements });
-
-    const date = collectedAt.slice(0, 10);
-    const dayKey = KEY_PREFIX + date;
-    let day = await readKV(env, dayKey);
-    if (!day || typeof day !== "object" || !Array.isArray(day.observations)) {
-      day = { date, schemaVersion: SCHEMA_VERSION, redistribution: REDISTRIBUTION, observations: [] };
+    const raw = await env.OUTLOOK_KV.get(INDEX_KEY);
+    index = raw ? JSON.parse(raw) : [];
+  } catch { index = null; }
+  // A day is normally listed by its first successful run. If the index could not be
+  // read then and no later run followed that day, the day document exists but is
+  // unlisted. So when today is about to be added, also look for recent unlisted
+  // days. This adds reads only, never writes. A failed look leaves the index alone.
+  const found = [];
+  if (Array.isArray(index) && index.indexOf(date) === -1) {
+    for (let i = 1; i <= INDEX_REPAIR_DAYS; i++) {
+      const earlier = new Date(Date.parse(date) - i * 86400000).toISOString().slice(0, 10);
+      if (index.indexOf(earlier) !== -1) continue;
+      try { if (await env.OUTLOOK_KV.get(KEY_PREFIX + earlier)) found.push(earlier); }
+      catch { index = null; break; }
     }
-
-    // Dedupe: at most one observation per UTC hour.
-    if (day.observations.some((o) => o.hour === obs.hour)) {
-      try { await env.OUTLOOK_KV.put(MARKER_KEY, JSON.stringify({ asOf: collectedAt })); } catch { /* ignore */ }
-      return { ok: true, skipped: "hour-exists", hour: obs.hour };
-    }
-
-    day.observations.push(obs);
-    try { await env.OUTLOOK_KV.put(dayKey, JSON.stringify(day)); }
-    catch (e) { return { ok: false, reason: "write failed: " + String(e) }; }
-
-    // Index + retention prune. Write the index ONLY when the kept set actually
-    // changes (a new date or a prune), so same-day hourly runs never rewrite it.
-    let index = (await readKV(env, INDEX_KEY)) || [];
-    if (!Array.isArray(index)) index = [];
+  }
+  let keep = null, drop = [];
+  if (Array.isArray(index)) {
     const prev = index.filter((v, i, a) => a.indexOf(v) === i).sort();
-    let next = prev.slice();
+    let next = prev.concat(found);
     if (next.indexOf(date) === -1) next.push(date);
     next.sort();
     const cutoff = new Date(Date.now() - RETENTION_DAYS * 86400000).toISOString().slice(0, 10);
-    const keep = [], drop = [];
+    keep = [];
     next.forEach((dt) => { (dt >= cutoff ? keep : drop).push(dt); });
     for (const dt of drop) { try { await env.OUTLOOK_KV.delete(KEY_PREFIX + dt); } catch { /* ignore */ } }
     if (JSON.stringify(keep) !== JSON.stringify(prev)) {
       try { await env.OUTLOOK_KV.put(INDEX_KEY, JSON.stringify(keep)); } catch { /* ignore */ }
     }
-    try { await env.OUTLOOK_KV.put(MARKER_KEY, JSON.stringify({ asOf: collectedAt })); } catch { /* ignore */ }
-
-    return {
-      ok: true,
-      hour: obs.hour,
-      date,
-      observationsToday: day.observations.length,
-      coverage: { price: obs.price.value != null ? 1 : 0, oiVenues: obs.openInterest.coverageCount, fundingVenues: obs.funding.coverageCount },
-      kept: keep.length,
-      pruned: drop.length,
-    };
-  } finally {
-    try { await env.OUTLOOK_KV.delete(LOCK_KEY); } catch { /* ignore */ }
   }
+
+  return {
+    ok: true,
+    hour: obs.hour,
+    date,
+    observationsToday: day.observations.length,
+    coverage: { price: obs.price.value != null ? 1 : 0, oiVenues: obs.openInterest.coverageCount, fundingVenues: obs.funding.coverageCount },
+    kept: keep ? keep.length : null,
+    pruned: drop.length,
+  };
 }
