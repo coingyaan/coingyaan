@@ -46,3 +46,8 @@ export const REFRESH = {
   priceSymbol: "BTCUSDT", // daily BTC closes for the price vs flows overlay
   priceDays: 260,
 };
+
+// Other US spot crypto ETF assets shown in the comparison tables. One asset is
+// refreshed per cron call, on a call where Bitcoin did not need fetching, so the
+// provider's 20 requests per minute limit is respected.
+export const ALTS = { symbols: ["ETH", "SOL"], kvKey: "etf:alts:v1", refetchSeconds: 10800 };

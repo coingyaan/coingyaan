@@ -90,6 +90,8 @@ function concentration(funds) {
   const rows = valid.map((f) => ({
     ticker: f.ticker, name: f.name || f.ticker,
     aum: num(f.net_assets), day: num(f.net_inflow), cum: num(f.cum_inflow),
+    // Passed through from the same market snapshot, not calculated.
+    date: f.date ?? null, fee: num(f.sponsor_fee), price: num(f.mkt_price), volume: num(f.value_traded),
   }));
   const totalAum = rows.reduce((a, f) => a + (f.aum || 0), 0);
   const totalPosDay = rows.reduce((a, f) => a + Math.max(0, f.day || 0), 0);
@@ -184,7 +186,7 @@ export function computeEtf(history, funds, priceSeries) {
   };
 
   // Chart series (chronological). Daily flow + cumulative, each dated.
-  const daily = series.map((r) => ({ date: r.date, netM: roundM(num(r.total_net_inflow)), cumM: roundM(num(r.cum_net_inflow)) }));
+  const daily = series.map((r) => ({ date: r.date, netM: roundM(num(r.total_net_inflow)), cumM: roundM(num(r.cum_net_inflow)), aumM: roundM(num(r.total_net_assets)) }));
   const price = alignPrice(daily, priceSeries);
 
   return {

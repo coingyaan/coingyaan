@@ -1,0 +1,35 @@
+/* CoinGyaan · fund facts taken from each issuer's own pages or SEC filings,
+   checked 24 December 2026. fee is a fraction (0.0025 = 0.25%). launch is the
+   fund inception date the issuer states. A field that could not be confirmed is
+   left out and shows as a dash. Recheck fees when issuers change them. */
+window.CGEtfRef = {
+  IBIT: { fee: 0.0025, launch: "2024-01-05", source: "https://www.ishares.com/us/products/333011/ishares-bitcoin-trust-etf" },
+  FBTC: { fee: 0.0025, launch: "2024-01-10", source: "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=FBTC" },
+  GBTC: { fee: 0.015, launch: "2013-09-25", source: "https://etfs.grayscale.com/gbtc" },
+  BTC: { fee: 0.0015, launch: "2024-07-31", source: "https://etfs.grayscale.com/btc" },
+  BITB: { fee: 0.002, launch: "2024-01-10", source: "https://bitbetf.com/" },
+  TBIT: { fee: 0.0021, launch: "2024-01-10", source: "https://www.21shares.com/en-us/products-us/tbit" },
+  HODL: { fee: 0.002, launch: "2024-01-04", source: "https://www.vaneck.com/us/en/investments/bitcoin-etf-hodl/" },
+  MSBT: { fee: 0.0014, launch: "2026-04-07", source: "https://www.morganstanley.com/im/en-us/financial-advisor/products/etfs/digital-assets/morgan-stanley-bitcoin-trust.html" },
+  BRRR: { fee: 0.0025, source: "https://coinshares.com/us/etf/brrr/product-guide/" },
+  EZBC: { fee: 0.0019, launch: "2024-01-11", source: "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/39639/SINGLCLASS/franklin-bitcoin-etf/EZBC" },
+  BTCO: { fee: 0.0025, launch: "2024-01-11", source: "https://www.invesco.com/us-rest/contentdetail?contentId=01e3cbc6-96ed-4427-a56e-ad53a1ad0360&dnsName=us" },
+  BTCW: { fee: 0.0025, launch: "2024-01-11", source: "https://www.wisdomtree.com/us/products/crypto/btcw" },
+  ETHE: { fee: 0.025, launch: "2017-12-14", source: "https://etfs.grayscale.com/ethe" },
+  ETH: { fee: 0.0015, launch: "2024-07-23", source: "https://etfs.grayscale.com/eth" },
+  ETHB: { fee: 0.0025, launch: "2026-02-18", source: "https://www.ishares.com/us/products/348532/fund" },
+  ETHW: { fee: 0.002, launch: "2024-07-23", source: "https://bitwiseinvestments.com/newsroom/crypto-specialist-bitwise-launches-spot-ethereum-etp-ethw" },
+  ETHV: { fee: 0.002, launch: "2024-06-25", source: "https://vaneck.com/us/en/investments/ethereum-etf-ethv-fact-sheet.pdf" },
+  TETH: { fee: 0.0021, launch: "2024-07-22", source: "https://www.21shares.com/en-us/product/teth" },
+  QETH: { fee: 0.0025, launch: "2024-07-23", source: "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-ethereum-etf.html" },
+  FETH: { fee: 0.0025, launch: "2024-07-23", source: "https://fidelitydigitalassets.com/research-and-insights/fidelity-investmentsr-launches-spot-ether-exchange-traded-product-fidelityr" },
+  MSSE: { fee: 0.0014, launch: "2026-07-27", source: "https://www.morganstanley.com/press-releases/morgan-stanley-investment-management-launches-ethereum-and-solana-etps" },
+  BSOL: { fee: 0.002, launch: "2025-10-28", source: "https://bitwiseinvestments.com/newsroom/the-bitwise-solana-staking-etf-bsol-begins-trading" },
+  GSOL: { fee: 0.0019, launch: "2021-11-18", source: "https://etfs.grayscale.com/gsol" },
+  VSOL: { fee: 0.003, launch: "2025-10-30", source: "https://www.vaneck.com/us/en/investments/solana-etf-vsol-fact-sheet.pdf" },
+  SOLC: { fee: 0.005, launch: "2025-11-17", source: "https://canaryetfs.com/solc/" },
+  TSOL: { fee: 0.0021, launch: "2025-11-18", source: "https://cdn.21shares.com/uploads/product_documents/Factsheets/Factsheet_TSOL.pdf" },
+  SOEZ: { launch: "2025-12-03", source: "https://www.businesswire.com/news/home/20251203492959/en" },
+  QSOL: { launch: "2025-12-15", source: "https://www.invesco.com/us/en/financial-products/etfs/invesco-galaxy-solana-etf.html" },
+  MSOL: { fee: 0.0014, launch: "2026-07-27", source: "https://www.sec.gov/Archives/edgar/data/2103547/000110465926127031/msol-20260930x10q.htm" }
+};

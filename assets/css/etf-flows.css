@@ -1,0 +1,80 @@
+/* CoinGyaan · /etf-flows/ only. Uses the site tokens from coingyaan.css. */
+.etf-page .up{color:var(--green)} .etf-page .dn{color:#fb7a45}
+.etfx-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+.etfx-split{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:14px;align-items:start;margin:0 0 30px}
+.etfx-card,.etfx-panel{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:10px;padding:18px 20px;min-width:0}
+.etfx-card{display:flex;flex-direction:column;border-top:2px solid #2b5a8f}
+.etfx-card-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.etfx-card h2,.etfx-panel h2{font-size:15px;font-weight:700;letter-spacing:-.005em;margin:0}
+.etfx-when,.etfx-panel-h p{font-family:var(--mono);font-size:11px;color:var(--dim);margin:0}
+.etfx-panel-h p{margin-top:3px}
+.etfx-big{font-family:var(--mono);font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin:14px 0 12px;overflow-wrap:anywhere}
+.etfx-reading{display:flex;flex-direction:column;margin:14px 0 12px}
+.etfx-reading span,.etfx-triple span,.etfx-kv dt,.etfx-stats span,.etfx-intel p span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.etfx-reading b{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.etfx-r-strong{color:var(--green)} .etfx-r-weak{color:#fb7a45} .etfx-r-mixed{color:var(--gold)} .etfx-reading b.etfx-r-insufficient{color:var(--muted);font-size:24px}
+.etfx-triple{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border2);border-radius:8px}
+.etfx-triple div{padding:9px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.etfx-triple div+div{border-left:1px solid var(--border2)}
+.etfx-triple b{font-family:var(--mono);font-size:16px}
+.etfx-kv{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:10px 0 0}
+.etfx-kv>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px solid var(--border2);min-width:0}
+.etfx-kv dd{margin:0;font-family:var(--mono);font-size:13px;font-weight:700;text-align:right}
+.etfx-kv3{grid-template-columns:1fr;margin:0 0 14px}
+.etfx-foot{font-size:11.5px;line-height:1.55;color:var(--dim);margin:12px 0 0}
+.etfx-card .etfx-foot{margin-top:auto;padding-top:12px}
+.etfx-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 10px}
+.etfx-seg{display:flex;flex-wrap:wrap;gap:2px;background:var(--bg);border:1px solid var(--border2);border-radius:8px;padding:3px}
+.etfx-seg button{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--muted);background:none;border:0;border-radius:5px;padding:6px 10px;cursor:pointer}
+.etfx-seg button.on{background:var(--border);color:var(--text)}
+.etfx-seg button:disabled{color:var(--dimmer);cursor:not-allowed}
+.etfx-readout{font-family:var(--mono);font-size:11.5px;color:var(--muted);min-height:18px}
+.etfx-chart{min-height:240px;width:100%}
+.etfx-chart svg{display:block;max-width:100%}
+.etfx-chart text{fill:var(--dim);font-family:var(--mono);font-size:10px}
+.etfx-grid{stroke:rgba(148,163,184,.12)} .etfx-zero{stroke:rgba(226,232,240,.55);stroke-width:1.2}
+.etfx-chart rect.up{fill:var(--green)} .etfx-chart rect.dn{fill:#fb7a45}
+.etfx-line{fill:none;stroke:#60a5fa;stroke-width:2}
+.etfx-hit{fill:transparent}
+.etfx-stats{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--border2);margin-top:10px;padding-top:10px;gap:10px}
+.etfx-stats div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.etfx-stats b{font-family:var(--mono);font-size:14px}
+.etfx-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border2);font-family:var(--mono);font-size:12px}
+.etfx-tk{min-width:40px}
+.etfx-mid{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.etfx-axis{grid-column:1/-1;display:block;position:relative;height:3px;background:var(--border2);border-radius:3px}
+.etfx-axis i{position:absolute;top:0;bottom:0;background:var(--dim)} .etfx-axis i.up{background:var(--green)} .etfx-axis i.dn{background:#fb7a45}
+.etfx-sub{font-size:12.5px;font-weight:700;margin:18px 0 0}
+.etfx-scope{font-size:13px;color:var(--muted);margin:0}
+.etfx-search{font:inherit;font-size:13px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 12px;width:240px;max-width:100%}
+.etfx-table{font-size:12.5px}
+.etfx-table th,.etf-page .etfx-table td{padding:10px 11px}
+.etfx-table th button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.etfx-table th[aria-sort] button{color:var(--text)}
+.etfx-table td:first-child,.etfx-table th:first-child{position:sticky;left:0;background:var(--card2);z-index:1}
+.etfx-funds td:first-child{font-family:var(--mono);font-weight:700}
+.etfx-dim{color:var(--dim);font-family:var(--mono);font-size:11px}
+.etfx-intel-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;margin-top:8px}
+.etfx-intel article{border-top:1px solid var(--border);padding:13px 0}
+.etfx-intel h3{font-size:14.5px;margin:0 0 8px}
+.etfx-intel p{font-size:13.5px;line-height:1.6;color:var(--muted);margin:0 0 8px}
+.etfx-intel p span{display:block}
+.etfx-intel .etfx-wide{grid-column:1/-1}
+@media(max-width:900px){.etfx-split{grid-template-columns:minmax(0,1fr)} .etfx-stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.etfx-duo,.etfx-intel-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){
+  .etfx-card,.etfx-panel{padding:14px}
+  .etfx-big{font-size:36px}
+  .etfx-kv{grid-template-columns:1fr}
+  .etfx-stats{grid-template-columns:1fr 1fr}
+  .etfx-triple div{padding:8px} .etfx-triple b{font-size:13px}
+  .etfx-search{width:100%}
+}
+main.etf-page{max-width:1240px}
+.etf-page .etfx-card-h,.etf-page .etfx-panel-h{background:none;border:0;position:static;padding:0;height:auto;backdrop-filter:none}
+.etfx-funds th,.etf-page .etfx-funds td{padding:9px 8px}
+.etfx-funds td:nth-child(2){white-space:normal;min-width:150px}
+/* FAQ spacing: the site reset removes margins inside this section. */
+.etf-page .ol-sec>h3{margin:28px 0 8px;font-size:17px;line-height:1.4}
+.etf-page .ol-sec>h2+h3{margin-top:18px}
+.etf-page .ol-sec>h3+p{margin:0;max-width:820px;font-size:15px;line-height:1.75;color:#94a3b8}

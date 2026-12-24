@@ -5,7 +5,7 @@
 // about once per trading day. Any failed source yields null, never fake data.
 
 import { computeEtf } from "./etf-engine.js";
-import { SOSO, REFRESH } from "./etf-config.js";
+import { SOSO, REFRESH, ALTS } from "./etf-config.js";
 import { putIfChanged } from "./kv-write.js";
 
 const UA = { "User-Agent": "CoinGyaan/1.0 (+https://coingyaan.com)" };
@@ -35,16 +35,16 @@ function sosoHeaders(env) {
   return key ? { "x-soso-api-key": key } : null;
 }
 
-async function fetchSummaryHistory(env) {
+async function fetchSummaryHistory(env, symbol = SOSO.symbol) {
   const h = sosoHeaders(env); if (!h) return null;
-  const url = `${SOSO.base}/etfs/summary-history?symbol=${SOSO.symbol}&country_code=${SOSO.countryCode}&limit=${SOSO.historyLimit}`;
+  const url = `${SOSO.base}/etfs/summary-history?symbol=${symbol}&country_code=${SOSO.countryCode}&limit=${SOSO.historyLimit}`;
   const data = unwrap(await getJson(url, h));
   return Array.isArray(data) && data.length ? data : null;
 }
 
-async function fetchList(env) {
+async function fetchList(env, symbol = SOSO.symbol) {
   const h = sosoHeaders(env); if (!h) return null;
-  const url = `${SOSO.base}/etfs?symbol=${SOSO.symbol}&country_code=${SOSO.countryCode}`;
+  const url = `${SOSO.base}/etfs?symbol=${symbol}&country_code=${SOSO.countryCode}`;
   const data = unwrap(await getJson(url, h));
   return Array.isArray(data) ? data : null;
 }
@@ -90,6 +90,32 @@ async function readCached(env) {
   return null;
 }
 
+export async function readAlts(env) {
+  try { const s = await env.OUTLOOK_KV.get(ALTS.kvKey); if (s) return JSON.parse(s).assets || {}; } catch { /* ignore */ }
+  return {};
+}
+
+// Refresh the one asset that was tried longest ago, if it is due. A failed fetch
+// keeps the last good data and its own fetchedAt, so age stays visible.
+export async function refreshAltAsset(env) {
+  if (!sosoHeaders(env)) return null;
+  const assets = await readAlts(env);
+  const tried = (s) => Date.parse(assets[s]?.triedAt || 0) || 0;
+  const symbol = ALTS.symbols.slice().sort((a, b) => tried(a) - tried(b))[0];
+  if ((Date.now() - tried(symbol)) / 1000 < ALTS.refetchSeconds) return null;
+
+  const now = new Date().toISOString();
+  const history = await fetchSummaryHistory(env, symbol);
+  let entry = { ...(assets[symbol] || { available: false }), triedAt: now };
+  if (history) {
+    const funds = await fetchFunds(env, (await fetchList(env, symbol)) || []);
+    const c = computeEtf(history, funds, null);
+    if (c.available) entry = { available: true, fetchedAt: now, triedAt: now, metrics: c.metrics, daily: c.daily, funds: c.concentration?.funds || [] };
+  }
+  await putIfChanged(env, ALTS.kvKey, { assets: { ...assets, [symbol]: entry } });
+  return symbol;
+}
+
 export async function refreshETF(env, opts) {
   const force = opts && opts.force;
   // Slow-cadence throttle: skip refetch if the cache is younger than refetchSeconds.
@@ -97,7 +123,11 @@ export async function refreshETF(env, opts) {
     const cached = await readCached(env);
     if (cached && cached.asOf) {
       const age = (Date.now() - Date.parse(cached.asOf)) / 1000;
-      if (age < REFRESH.refetchSeconds) return { ok: true, skipped: true, etf: cached };
+      if (age < REFRESH.refetchSeconds) {
+        let alt = null;
+        try { alt = await refreshAltAsset(env); } catch { /* never block Bitcoin */ }
+        return { ok: true, skipped: true, etf: cached, alt };
+      }
     }
   }
   if (!sosoHeaders(env)) return { ok: false, reason: "SOSOVALUE_API_KEY not configured" };

@@ -119,6 +119,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/coingyaan.css" />
+<link rel="stylesheet" href="/assets/css/etf-flows.css?v=2" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXY9ZZ543X"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DXY9ZZ543X');</script>
 <!-- IMAGE-TODO: dedicated Brand v1 hero illustration pending. Using Brand Hero v1 as fallback per Image & Brand Policy. -->
@@ -134,114 +135,102 @@
   <div class="etf-empty" data-cg="empty" hidden></div>
   <div data-cg="product">
 
-  <section class="etf-head" aria-label="ETF flow headline metrics">
-    <div class="etf-stamp" data-cg="stamp"><i class="dot"></i>--</div>
-    <div class="etf-head-grid">
-      <div class="etf-hero">
-        <div class="etf-hero-k">Latest net flow</div>
-        <div class="etf-hero-v" data-cg="m-latest">--</div>
-        <div class="etf-hero-sub">as of <span data-cg="m-latest-date">--</span></div>
+  <div class="etfx-stamp etf-stamp" data-cg="stamp"><i class="dot"></i>--</div>
+
+  <div class="etfx-duo">
+    <section class="etfx-card" aria-labelledby="etfx-flow-h">
+      <header class="etfx-card-h"><h2 id="etfx-flow-h">Latest net flow</h2><span class="etfx-when">Report date <b data-cg="m-latest-date">--</b></span></header>
+      <div class="etfx-big" data-cg="m-latest">--</div>
+      <div class="etfx-triple">
+        <div><span>1D</span><b data-cg="m-1d">--</b></div>
+        <div><span>7D</span><b data-cg="m-7d">--</b></div>
+        <div><span>30D</span><b data-cg="m-30d">--</b></div>
       </div>
-      <div class="etf-metrics">
-        <div class="etf-m"><span>1D</span><b data-cg="m-1d">--</b></div>
-        <div class="etf-m"><span>5D</span><b data-cg="m-5d">--</b></div>
-        <div class="etf-m"><span>20D</span><b data-cg="m-20d">--</b></div>
-        <div class="etf-m"><span>90D</span><b data-cg="m-90d">--</b></div>
-        <div class="etf-m"><span>Cumulative net inflow</span><b data-cg="m-cum">--</b></div>
-        <div class="etf-m"><span>Total net assets</span><b data-cg="m-aum">--</b></div>
+      <dl class="etfx-kv">
+        <div><dt>90D</dt><dd data-cg="m-90d">--</dd></div>
+        <div><dt>200D</dt><dd data-cg="m-200d">--</dd></div>
+        <div><dt>Cumulative net inflow</dt><dd data-cg="m-cum">--</dd></div>
+        <div><dt>Total net assets</dt><dd data-cg="m-aum">--</dd></div>
+      </dl>
+      <p class="etfx-foot" data-cg="flow-foot"></p>
+    </section>
+
+    <section class="etfx-card" aria-labelledby="etfx-dem-h">
+      <header class="etfx-card-h"><h2 id="etfx-dem-h">Institutional demand</h2><span class="etfx-when">Bitcoin ETFs</span></header>
+      <div class="etfx-reading"><span>Demand reading</span><b data-cg="dem-read">--</b></div>
+      <dl class="etfx-kv etfx-kv3">
+        <div><dt>Cumulative net inflow</dt><dd data-cg="dem-cum">--</dd></div>
+        <div><dt>Total net assets</dt><dd data-cg="dem-aum">--</dd></div>
+        <div><dt>Largest fund</dt><dd data-cg="dem-top">--</dd></div>
+      </dl>
+      <ul class="etf-obs" data-cg="dem-obs"></ul>
+      <p class="etfx-foot">Strong means the latest day, 7D and 30D are all net inflows. Weak means all three are net outflows. Anything else reads Mixed.</p>
+    </section>
+  </div>
+
+  <div class="etfx-split">
+    <section class="etfx-panel" aria-labelledby="etfx-chart-h">
+      <header class="etfx-panel-h"><h2 id="etfx-chart-h">Bitcoin ETF net flows</h2><p>US spot Bitcoin ETFs, by reporting day</p></header>
+      <div class="etfx-controls">
+        <div class="etfx-seg" data-cg="views" role="group" aria-label="Chart view">
+          <button type="button" data-view="daily">Daily Flows</button><button type="button" data-view="asset">By Asset</button><button type="button" data-view="cum">Cumulative</button><button type="button" data-view="aum">AUM</button>
+        </div>
+        <div class="etfx-seg" data-cg="ranges" role="group" aria-label="Time range">
+          <button type="button" data-range="1M">1M</button><button type="button" data-range="3M">3M</button><button type="button" data-range="6M">6M</button><button type="button" data-range="1Y">1Y</button><button type="button" data-range="All">All</button>
+        </div>
       </div>
+      <div class="etfx-readout" data-cg="readout" aria-live="polite"></div>
+      <div class="etfx-chart" data-cg="chart-main"></div>
+      <div class="etfx-stats" data-cg="stats"></div>
+      <p class="etfx-foot" data-cg="coverage"></p>
+    </section>
+
+    <aside class="etfx-panel" aria-labelledby="etfx-asset-h">
+      <header class="etfx-panel-h"><h2 id="etfx-asset-h">Latest flows by asset</h2><p data-cg="asset-date">--</p></header>
+      <div data-cg="asset-flows"></div>
+      <p class="etfx-foot" data-cg="asset-missing"></p>
+      <h3 class="etfx-sub">Largest fund flows</h3>
+      <div data-cg="movers"></div>
+    </aside>
+  </div>
+
+  <section class="ol-sec">
+    <h2>Crypto ETFs by asset</h2>
+    <div class="etf-table-wrap"><table class="etf-table etfx-table"><thead><tr><th>Asset</th><th>Report date</th><th class="r">Funds</th><th class="r">Latest day</th><th class="r">7 days</th><th class="r">30 days</th><th class="r">Cumulative flows</th><th class="r">Total assets</th><th class="r">Share</th><th class="r">Coins held</th><th class="r">Of supply</th><th>Largest fund</th></tr></thead><tbody data-cg="asset-body"></tbody></table></div>
+    <p class="etf-note">Net flows measure money moving in or out. Total assets is the current value the funds hold, which also moves with coin prices. <span data-cg="share-note"></span> Coins held and share of supply are not available from the current source.</p>
+  </section>
+
+  <section class="ol-sec">
+    <h2>All US crypto ETFs compared</h2>
+    <p class="etfx-scope" data-cg="scope">US spot crypto ETFs.</p>
+    <div class="etfx-controls">
+      <div class="etfx-seg" data-cg="filters" role="group" aria-label="Asset filter">
+        <button type="button" data-asset="All" class="on">All</button><button type="button" data-asset="BTC">BTC</button><button type="button" data-asset="ETH">ETH</button><button type="button" data-asset="SOL">SOL</button>
+      </div>
+      <input type="search" class="etfx-search" data-cg="search" placeholder="Search ticker or fund" aria-label="Search funds">
     </div>
+    <div class="etf-table-wrap"><table class="etf-table etfx-table etfx-funds"><thead><tr data-cg="fund-head"></tr></thead><tbody data-cg="lb-body"></tbody></table></div>
+    <p class="etf-note" data-cg="fund-note"></p>
   </section>
 
-  <section class="ol-sec">
-    <h2>Institutional demand</h2>
-    <div class="etf-summary-head"><span class="st" data-cg="s-headline">--</span></div>
-    <ul class="etf-obs" data-cg="s-obs"></ul>
-  </section>
-
-  <section class="ol-sec etf-signal">
-    <h2>ETF Flow Signal</h2>
-    <div class="etf-signal-row"><span class="st st-lg" data-cg="sig-state">--</span><span class="etf-signal-score">Blended score <b data-cg="sig-score">--</b> $m</span></div>
-    <div class="etf-break" data-cg="sig-break"></div>
-    <p class="etf-note">This signal reads ETF positioning only. It is one input into the Bitcoin Outlook and does not replace it.</p>
-  </section>
-
-  <section class="ol-sec">
-    <h2>Daily US spot Bitcoin ETF net flows</h2>
-    <div class="etf-range" data-cg="range-daily"><button data-range="7">7D</button><button data-range="30" class="on">30D</button><button data-range="90">90D</button><button data-range="260">1Y</button><button data-range="all">Max</button></div>
-    <div class="etf-chart" data-cg="chart-daily"></div>
-    <p class="etf-note">Green is net inflow, red is net outflow. Max shows the most recent available window, not the full since launch history.</p>
-  </section>
-
-  <section class="ol-sec">
-    <h2>Cumulative US spot Bitcoin ETF net flows</h2>
-    <div class="etf-range" data-cg="range-cum"><button data-range="30">30D</button><button data-range="90" class="on">90D</button><button data-range="260">1Y</button><button data-range="all">Max</button></div>
-    <div class="etf-chart" data-cg="chart-cum"></div>
-    <p class="etf-note">Each point is the true cumulative net inflow since launch. The headline cumulative figure above is exact even when the chart window is shorter.</p>
-  </section>
-
-  <section class="ol-sec">
+  <section class="ol-sec" data-cg="cmp-sec" hidden>
     <h2>ETF flows vs Bitcoin price</h2>
     <div class="etf-range" data-cg="range-cmp"><button data-range="30">30D</button><button data-range="90" class="on">90D</button><button data-range="260">1Y</button><button data-range="all">Max</button></div>
     <div class="etf-chart" data-cg="chart-cmp"></div>
     <p class="etf-note">Price sits above, daily flows below. Shown together for context. This is correlation, not causation.</p>
   </section>
 
-  <section class="ol-sec">
-    <h2>ETF leaderboard</h2>
-    <div class="etf-table-wrap"><table class="etf-table"><thead><tr><th>ETF</th><th>Ticker</th><th class="r">AUM</th><th class="r">1D flow</th><th class="r">Cumulative</th></tr></thead><tbody data-cg="lb-body"></tbody></table></div>
-    <p class="etf-note">Per fund 5D and 20D flows are deferred until per fund history is wired. They are not approximated here.</p>
-  </section>
-
-  <section class="ol-sec">
-    <h2>Flow concentration</h2>
-    <p class="etf-lead2" data-cg="conc-lead">--</p>
-    <div class="etf-bars" data-cg="conc-bars"></div>
-    <p class="etf-note" data-cg="conc-note"></p>
-  </section>
-
-  <section class="ol-sec">
-    <h2>Current period vs previous period</h2>
-    <div class="etf-compare" data-cg="compare"></div>
-  </section>
-
-  <section class="ol-sec etf-connect">
-    <h2>ETF flows in Bitcoin Intelligence</h2>
-    <p>ETF flows are one of the signals CoinGyaan uses to assess Bitcoin market conditions. The ETF signal contributes 12 percent to the broader Bitcoin Intelligence model and is read alongside trend, momentum, funding, open interest and Fear and Greed. It does not independently determine the Bitcoin Outlook.</p>
-    <pre class="etf-formula">etfNet = 5D average daily aggregate net inflow / 1,000,000
-etfScore = tanh(etfNet / 300)
-contribution = etfScore x 0.12</pre>
-    <div class="page-links"><a href="/bitcoin-outlook/">Bitcoin Outlook</a><a href="/funding-rate/">Funding Rate</a><a href="/open-interest/">Open Interest</a><a href="/fear-greed-index/">Fear &amp; Greed</a></div>
-  </section>
-
-  <section class="ol-sec etf-source">
-    <h2>Data source</h2>
-    <div class="etf-src" data-cg="src"></div>
-    <p class="etf-note">ETF flow data may be delayed depending on the underlying source. Figures are net flows in US dollars.</p>
+  <section class="ol-sec etfx-intel">
+    <h2>CoinGyaan Intelligence</h2>
+    <p class="etf-note">Observed lines are reported figures or simple arithmetic on them. Interpretation lines are CoinGyaan's view of them.</p>
+    <div class="etfx-intel-grid" data-cg="intel"></div>
   </section>
 
   <section class="ol-sec etf-method">
-    <h2>Methodology</h2>
-    <h3>What ETF flows measure</h3>
-    <p>Net capital entering or leaving the tracked US spot Bitcoin ETF products, in US dollars.</p>
-    <h3>How aggregate flow is calculated</h3>
-    <p>The daily aggregate net flow, total net assets and cumulative net inflow come directly from the provider's aggregate series for US spot Bitcoin ETFs. No values are estimated.</p>
-    <h3>How flow momentum is calculated</h3>
-    <p>The average daily net flow over the most recent 5 trading days compared with the prior 5 trading days. A difference beyond 40 million dollars reads Accelerating or Decelerating, otherwise Stable.</p>
-    <h3>How flow concentration is calculated</h3>
-    <p>Each fund's share of total ETF assets under management, which is always well defined between 0 and 100 percent. Cumulative flow share is deliberately avoided because funds with large lifetime outflows can distort it.</p>
-    <h3>How the ETF Flow Signal is calculated</h3>
-    <p>A blended score in millions of dollars: 50 percent the 5 day average daily net flow, 30 percent the 20 day average, 20 percent the flow momentum. Bands are at or above 250 Strongly Bullish, at or above 60 Bullish, at or below minus 60 Bearish, at or below minus 250 Strongly Bearish, otherwise Neutral.</p>
-    <h3>How ETF flows contribute to Bitcoin Intelligence</h3>
-    <p>etfNet is the 5 day average daily aggregate net inflow divided by 1,000,000. The engine applies etfScore = tanh(etfNet / 300) at a fixed 0.12 weight. The 5 day smoothing prevents a single unusual flow day from dominating the 24 hour outlook.</p>
-    <h3>Limitations</h3>
-    <ul>
-      <li>ETF flows do not equal all institutional Bitcoin activity.</li>
-      <li>ETF data can be delayed.</li>
-      <li>ETF flows do not guarantee Bitcoin price direction.</li>
-      <li>Different providers can have methodology differences.</li>
-      <li>Flow data should be read alongside broader market indicators.</li>
-    </ul>
+    <h2>Data and method</h2>
+    <p>Flows, assets, ETF price and daily trading volume come from SoSoValue and refer to the report date shown. They are not a live intraday feed. Expense ratios and launch dates come from each issuer's own disclosures, checked on 24 December 2026. A dash means we could not confirm the figure. The expense ratio is the standard annual fee and some funds such as ETHB, TETH and TSOL have temporary waivers. Hyperliquid funds are not listed because our data provider does not cover them.</p>
+    <p>7, 30, 90 and 200 day figures add the reported daily net flows inside that many calendar days. No figure is shown when the history does not reach that far back.</p>
+    <p>ETF flows do not equal all institutional activity, can be delayed and do not guarantee price direction. Different providers can report different figures.</p>
   </section>
 
   <section class="ol-sec">
@@ -269,7 +258,9 @@ contribution = etfScore x 0.12</pre>
   </section>
 
   </div>
-  <script src="/assets/js/etf-page.js"></script>
+  <script src="/assets/js/etf-view.js"></script>
+  <script src="/assets/js/etf-reference.js"></script>
+  <script src="/assets/js/etf-page.js?v=3"></script>
 </main>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
