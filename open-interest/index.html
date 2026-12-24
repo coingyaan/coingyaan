@@ -119,64 +119,91 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/coingyaan.css" />
+<link rel="stylesheet" href="/assets/css/open-interest.css?v=1" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXY9ZZ543X"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DXY9ZZ543X');</script>
 <!-- IMAGE-TODO: dedicated Brand v1 hero illustration pending. Using Brand Hero v1 as fallback per Image & Brand Policy. -->
 </head>
 <body>
 <div id="site-nav"></div>
-<main class="wrap ol">
+<main class="wrap ol oix">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/intelligence/">Intelligence</a><span>/</span><span>Open Interest</span></nav>
-  <span class="page-eyebrow">Intelligence</span>
-  <h1>Bitcoin Open Interest <em class="gold-em">Today</em></h1>
-  <p class="page-lead">Total capital held in Bitcoin perpetual futures across major venues, and the CoinGyaan read on whether money is entering or leaving. This is market analysis, not financial advice.</p>
+  <div class="oix-top">
+    <div><h1>Bitcoin Open Interest <em class="gold-em">Today</em></h1><p>Bitcoin derivatives positions on the venues CoinGyaan tracks.</p></div>
+    <span class="oix-live" data-cg="oi-stamp">Loading live data</span>
+  </div>
 
-  <section class="ol-panel" aria-label="Current open interest">
-    <div class="ol-phd">
-      <span class="ol-phd-t"><i class="dot"></i>CoinGyaan Open Interest · BTC</span>
-      <span class="bmo-live" data-cg="oi-stamp"><i class="dot"></i>Loading live data</span>
-    </div>
-    <div class="ol-verdict">
-      <div class="ol-vmain">
-        <div class="ol-big" data-cg="oi-value">--</div>
-        <div class="bmo-cap">Aggregate open interest across venues</div>
-        <div class="ol-dir" data-cg="oi-activity">Reading the market</div>
-        <p class="bmo-note" data-cg="oi-interp">Fetching open interest across venues.</p>
+  <section class="oix-kpis" aria-label="Bitcoin open interest overview">
+    <div><div class="oix-kk">Tracked open interest</div><div class="oix-kv na" data-cg="k-total">--</div><div class="oix-kn" data-cg="n-total"></div></div>
+    <div><div class="oix-kk">24h change</div><div class="oix-kv na" data-cg="k-d1">--</div><div class="oix-kn" data-cg="n-d1"></div></div>
+    <div><div class="oix-kk">7d change</div><div class="oix-kv na" data-cg="k-d7">--</div><div class="oix-kn" data-cg="n-d7"></div></div>
+    <div><div class="oix-kk">30d change</div><div class="oix-kv na" data-cg="k-d30">--</div><div class="oix-kn" data-cg="n-d30"></div></div>
+    <div><div class="oix-kk">1y change</div><div class="oix-kv na" data-cg="k-y1">--</div><div class="oix-kn" data-cg="n-y1"></div></div>
+    <div><div class="oix-kk">OI / market cap</div><div class="oix-kv na" data-cg="k-mcap">--</div><div class="oix-kn" data-cg="n-mcap"></div></div>
+  </section>
+  <p class="oix-scope">Tracked means Bybit, OKX and Hyperliquid BTC perpetuals only. It is not market wide open interest. CME futures and other exchanges are not included.</p>
+
+  <div class="oix-main">
+    <section class="oix-box" aria-label="Open interest history">
+      <h2>Bitcoin open interest history</h2>
+      <p class="oix-note" data-cg="chart-title-note"></p>
+      <div class="oix-ctl">
+        <div class="oix-seg"><button type="button" data-view="total">Total OI</button><button type="button" data-view="venue">By exchange</button></div><div class="oix-seg"><button type="button" data-unit="USD">USD</button><button type="button" data-unit="BTC">BTC</button></div><div class="oix-seg"><button type="button" data-range="24H">24H</button><button type="button" data-range="7D">7D</button><button type="button" data-range="30D">30D</button><button type="button" data-range="90D">90D</button><button type="button" data-range="1Y">1Y</button><button type="button" data-range="All">All</button></div><div class="oix-seg"><button type="button" data-overlay="price">BTC price</button></div>
       </div>
-      <div class="ol-vmeta">
-        <div class="ol-metric"><span class="m">24 hour change</span><span class="v" data-cg="oi-change">--</span></div>
-        <div class="ol-metric"><span class="m">Activity</span><span class="v"><i class="st st-amber" data-cg="oi-activity-st">--</i></span></div>
-        <div class="ol-metric"><span class="m">Venues counted</span><span class="v" data-cg="oi-venue-count">--</span></div>
-      </div>
+      <div class="oix-legend" data-cg="legend"></div>
+      <div class="oix-hover" data-cg="hover"></div>
+      <div data-cg="chart"></div>
+      <p class="oix-note" data-cg="chart-foot"></p>
+    </section>
+    <aside class="oix-side">
+      <section class="oix-box">
+        <h2>Open interest by exchange</h2>
+        <ul class="oix-list" data-cg="oi-venues"><li class="off"><span>Loading venues</span></li></ul>
+        <p class="oix-note" data-cg="venue-note"></p>
+      </section>
+      <section class="oix-box">
+        <h2>OI reading · 24h</h2>
+        <h3 data-cg="read-title">Reading the market</h3>
+        <p class="oix-note" data-cg="read-body"></p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="oix-box oix-sec">
+    <h2>Bitcoin OI / market cap</h2>
+    <div class="oix-ratio">
+      <div><div class="oix-kk">Current ratio</div><div class="oix-kv na" data-cg="ratio-now">--</div><p class="oix-kn">No current or historical ratio until a market cap source is connected.</p></div>
+      <p class="oix-note">The ratio divides the value of open derivative positions by the market value of Bitcoin. It shows derivatives exposure relative to the size of the asset. It is not a direct measure of leverage and on its own it does not predict direction.</p>
     </div>
-    <p class="bmo-disc">Aggregate of the venues that respond. Absolute totals may differ from other trackers. Not financial advice.</p>
   </section>
 
-  <section class="ol-sec">
-    <h2>Open interest by venue</h2>
-    <p class="ol-sub">Current open interest in single side US dollars on each venue we aggregate. The 24 hour change is measured on the deepest venue history so it reflects a real move, not a blend.</p>
-    <div class="ol-tablewrap"><table class="ol-table"><thead><tr><th>Venue</th><th>Open interest</th></tr></thead><tbody data-cg="oi-venues"><tr><td colspan="2" class="ol-empty">Loading venues</td></tr></tbody></table></div>
+  <section class="oix-box oix-sec">
+    <h2>Open interest vs price</h2>
+    <table class="oix-table"><thead><tr><th>Period</th><th>OI change</th><th>BTC price change</th><th>What it describes</th></tr></thead><tbody data-cg="vs-body"></tbody></table>
+    <p class="oix-note" style="margin-top:10px">These are readings of total movements. They do not prove which side is opening or closing positions.</p>
   </section>
 
-    <section class="ol-sec" style="text-align:center;padding-top:8px">
-    <a class="btn btn-ghost btn-lg" href="/news/">Explore CoinGyaan News &#8594;</a>
+  <section class="oix-box oix-sec" data-cg="who-sec" hidden>
+    <div class="oix-head"><h2>Who added, who cut</h2><div class="oix-seg"><button type="button" data-who="1">1h</button><button type="button" data-who="4">4h</button><button type="button" data-who="24">24h</button></div></div>
+    <ul class="oix-list oix-who" data-cg="who-body"></ul>
+    <p class="oix-note" data-cg="who-note"></p>
   </section>
 
-  <section class="ol-sec ol-prose">
-    <h2>How to read open interest</h2>
-    <p>Open interest is the total value of derivative positions that are currently open. It rises when new positions are created and falls when positions are closed. Unlike volume, which counts every trade, open interest tells you how much money is committed to the market right now.</p>
-    <h3>Rising versus falling</h3>
-    <p>Rising open interest means new money is entering and traders are building positions, which tends to confirm the conviction behind a move. Falling open interest means positions are being closed and leverage is leaving, which often lines up with a move running out of steam or traders taking profit. Reading it next to price is where it gets powerful: rising open interest with rising price is a strong trend, while rising open interest with flat price can signal a build up before a larger move.</p>
-    <h3>The CoinGyaan approach</h3>
-    <p>We sum current open interest in US dollars across several venues to get a picture closer to the whole market, and we measure the 24 hour change from venue history so it is a real delta. Venues report open interest differently. Some publish the combined long and short total while others publish one side only, so we normalize every venue to a single side US dollar figure before we sum it. That keeps each venue comparable and matches the convention used across the market.</p>
-    <h2>Frequently asked questions</h2>
-    <h3>What is open interest?</h3>
-    <p>It is the total value of open derivative positions in the market. It grows when new positions open and shrinks when they close.</p>
-    <h3>Is rising open interest bullish?</h3>
-    <p>Not on its own. Rising open interest shows conviction and new money, but whether that is bullish or bearish depends on price direction and funding. It is context, not a signal to act.</p>
-    <h3>How often does it update?</h3>
-    <p>Open interest refreshes every 15 minutes from live venue data.</p>
-    <p class="ol-final">CoinGyaan provides market intelligence and educational analysis. Nothing here is financial advice. Cryptocurrency is volatile and you can lose money. Make your own decisions.</p>
+  <section class="oix-box oix-sec">
+    <h2>Bitcoin open interest FAQ</h2>
+    <div class="oix-faq">
+      <div><h3>What is Bitcoin open interest?</h3><p>It is the value of Bitcoin derivative contracts that are still open. Every contract has a long side and a short side, so it is counted once.</p></div>
+      <div><h3>How is Bitcoin open interest calculated?</h3><p>Each venue reports the contracts open on its market. CoinGyaan converts each reading to single side US dollars and adds the exchanges that report. The exchanges and data source in use are named near the top of this page.</p></div>
+      <div><h3>What is the difference between open interest and trading volume?</h3><p>Volume counts every trade during a period. Open interest counts the positions still open at one moment, so heavy volume can leave it unchanged.</p></div>
+      <div><h3>What does rising Bitcoin open interest mean?</h3><p>More contracts are open than before. It shows that positions are building. It does not show whether longs or shorts started them.</p></div>
+      <div><h3>What does falling Bitcoin open interest mean?</h3><p>Contracts are being closed or liquidated. Exposure is shrinking, although the figures alone do not say which side acted first.</p></div>
+      <div><h3>How should open interest be read alongside Bitcoin price?</h3><p>Compare the direction of both over the same period. Rising or falling open interest during a rally or a decline shows whether positions are building or closing while price moves.</p></div>
+      <div><h3>What does open interest to market cap mean?</h3><p>It compares the value of open derivative positions with the market value of Bitcoin. It describes derivatives exposure relative to size. It is not a direct measure of leverage or a forecast.</p></div>
+      <div><h3>Does rising open interest mean more traders are bullish?</h3><p>No. Each contract has both a buyer and a seller, so a rise by itself says nothing about which view is stronger.</p></div>
+      <div><h3>Why can open interest differ between data providers?</h3><p>Providers cover different exchanges and contract types, count one side or both and take readings at different times.</p></div>
+      <div><h3>What are the limitations of exchange level open interest data?</h3><p>Readings can be missing or delayed, venues report in different ways and dollar values move with price even when the number of contracts does not. CoinGyaan tracks selected exchanges, not the whole market.</p></div>
+    </div>
+    <p class="oix-note" style="margin-top:18px">CoinGyaan provides market intelligence and educational analysis. Nothing here is financial advice. Cryptocurrency is volatile and you can lose money.</p>
   </section>
   <section class="ol-sec ol-related" aria-label="Related intelligence">
     <h2>Related intelligence</h2>
@@ -192,15 +219,12 @@
 </main>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What is open interest in crypto?","acceptedAnswer":{"@type":"Answer","text":"It is the total value of open derivative positions in the market. It grows when new positions open and shrinks when they close."}},
-{"@type":"Question","name":"Is rising open interest bullish?","acceptedAnswer":{"@type":"Answer","text":"Not on its own. Rising open interest shows conviction and new money, but whether that is bullish or bearish depends on price direction and funding."}},
-{"@type":"Question","name":"How often does open interest update?","acceptedAnswer":{"@type":"Answer","text":"Open interest refreshes every 15 minutes from live venue data."}}
-]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Bitcoin open interest?","acceptedAnswer":{"@type":"Answer","text":"It is the value of Bitcoin derivative contracts that are still open. Every contract has a long side and a short side, so it is counted once."}},{"@type":"Question","name":"How is Bitcoin open interest calculated?","acceptedAnswer":{"@type":"Answer","text":"Each venue reports the contracts open on its market. CoinGyaan converts each reading to single side US dollars and adds the exchanges that report. The exchanges and data source in use are named near the top of this page."}},{"@type":"Question","name":"What is the difference between open interest and trading volume?","acceptedAnswer":{"@type":"Answer","text":"Volume counts every trade during a period. Open interest counts the positions still open at one moment, so heavy volume can leave it unchanged."}},{"@type":"Question","name":"What does rising Bitcoin open interest mean?","acceptedAnswer":{"@type":"Answer","text":"More contracts are open than before. It shows that positions are building. It does not show whether longs or shorts started them."}},{"@type":"Question","name":"What does falling Bitcoin open interest mean?","acceptedAnswer":{"@type":"Answer","text":"Contracts are being closed or liquidated. Exposure is shrinking, although the figures alone do not say which side acted first."}},{"@type":"Question","name":"How should open interest be read alongside Bitcoin price?","acceptedAnswer":{"@type":"Answer","text":"Compare the direction of both over the same period. Rising or falling open interest during a rally or a decline shows whether positions are building or closing while price moves."}},{"@type":"Question","name":"What does open interest to market cap mean?","acceptedAnswer":{"@type":"Answer","text":"It compares the value of open derivative positions with the market value of Bitcoin. It describes derivatives exposure relative to size. It is not a direct measure of leverage or a forecast."}},{"@type":"Question","name":"Does rising open interest mean more traders are bullish?","acceptedAnswer":{"@type":"Answer","text":"No. Each contract has both a buyer and a seller, so a rise by itself says nothing about which view is stronger."}},{"@type":"Question","name":"Why can open interest differ between data providers?","acceptedAnswer":{"@type":"Answer","text":"Providers cover different exchanges and contract types, count one side or both and take readings at different times."}},{"@type":"Question","name":"What are the limitations of exchange level open interest data?","acceptedAnswer":{"@type":"Answer","text":"Readings can be missing or delayed, venues report in different ways and dollar values move with price even when the number of contracts does not. CoinGyaan tracks selected exchanges, not the whole market."}}]}
 </script>
 <div id="site-footer"></div>
 <script src="/assets/js/nav.js"></script>
 <script src="/assets/js/footer.js"></script>
-<script defer src="/assets/js/oi-page.js"></script>
+<script defer src="/assets/js/oi-view.js?v=1"></script>
+<script defer src="/assets/js/oi-page.js?v=2"></script>
 </body>
 </html>
