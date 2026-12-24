@@ -33,7 +33,9 @@
       { label: 'Creators',   href: '/guides/creators/' },
       { label: 'Airdrops',   href: '/guides/airdrops/' }
     ] },
-    { label: 'Tools', href: '/tools/calculators/' }
+    { label: 'Tools', key: 't', items: [
+      { label: 'Calculator', href: '/tools/calculators/' }
+    ] }
   ];
 
   var here = location.pathname.replace(/index\.html$/, '');
