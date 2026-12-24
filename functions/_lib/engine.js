@@ -152,7 +152,7 @@ export function computeOutlook(market) {
   if (direction === "Neutral") {
     summary = "Signals are split. No clear directional edge over the next 24 hours.";
   } else {
-    const top = reasons.slice(0, 2).map((r) => r.note.toLowerCase()).join(", and ");
+    const top = reasons.slice(0, 2).map((r) => r.note).join(". ");
     summary = `${stance.charAt(0).toUpperCase() + stance.slice(1)}. ${top}.`;
   }
 
@@ -220,17 +220,17 @@ function buildReasons({ raw, weights, rsiV, funding, oiChangePct, priceDir, fear
   }
   if (raw.oi != null && oiChangePct != null) {
     const up = priceDir >= 0, rising = oiChangePct >= 0;
-    const note = rising && up ? "Open interest is rising with price, new money is entering"
-      : rising && !up ? "Open interest is rising into weakness, shorts are pressing"
-      : !rising && up ? "Open interest is falling as price rises, short covering"
+    const note = rising && up ? "Open interest is rising with price, positions are building"
+      : rising && !up ? "Open interest is rising as price falls, positions are building into weakness"
+      : !rising && up ? "Open interest is falling as price rises, positions are being closed"
       : "Open interest is falling with price, positions are unwinding";
     add("oi", note, raw.oi > 0.05 ? 1 : raw.oi < -0.05 ? -1 : 0, "Open Interest");
   }
   if (raw.fng != null && fearGreed != null) {
     const note = fearGreed >= 55 ? `Sentiment sits in greed at ${fearGreed}`
-      : fearGreed <= 45 ? `Sentiment is fearful at ${fearGreed}`
+      : fearGreed <= 46 ? `Sentiment is fearful at ${fearGreed}`
       : `Sentiment is neutral at ${fearGreed}`;
-    add("fng", note, fearGreed >= 55 ? 1 : fearGreed <= 45 ? -1 : 0, "Sentiment");
+    add("fng", note, fearGreed >= 55 ? 1 : fearGreed <= 46 ? -1 : 0, "Sentiment");
   }
   return items.sort((a, b) => b.impact - a.impact).slice(0, PARAMS.reasonsMax).map(({ impact, ...r }) => r);
 }

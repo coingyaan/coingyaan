@@ -8,6 +8,8 @@ import { computeOutlook } from "./engine.js";
 import { computeShortTerm } from "./shortterm.js";
 import { readEtfNet } from "./etf-cache.js";
 import { REFRESH, ASSETS } from "./engine-config.js";
+import { read as readFundingMarket, weightedNow } from "./coinalyze-funding.js";
+import { read as readOiMarket, outlookInput } from "./coinalyze-oi.js";
 import { putIfChanged, staleEnough } from "./kv-write.js";
 
 function cfgFor(asset) {
@@ -29,6 +31,23 @@ export async function refreshOutlook(env, asset = "btc") {
   // redistributes weight exactly as before. Weights and etfScale are unchanged.
   if (asset === "btc") {
     try { const v = await readEtfNet(env); if (typeof v === "number") market.etfNet = v; } catch { /* leave null */ }
+  }
+
+  // BTC funding and open interest use the same stored feeds and definitions as the
+  // Funding Rate and Open Interest pages. A missing or old feed stays missing (no
+  // fallback to a simple average or one venue) and its weight is redistributed.
+  if (asset === "btc") {
+    market.funding = null;
+    market.oiChangePct = null;
+    market.oiUsd = null;
+    try { market.funding = weightedNow(await readFundingMarket(env)); } catch { /* leave null */ }
+    try {
+      const oi = outlookInput(await readOiMarket(env));
+      market.oiChangePct = oi.changePct;
+      market.oiUsd = oi.oiUsd;
+    } catch { /* leave null */ }
+    status.fundingOiWeighted = market.funding != null;
+    status.openInterest = market.oiChangePct != null;
   }
 
   const outlook = computeOutlook(market);

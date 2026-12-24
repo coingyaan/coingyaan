@@ -283,7 +283,15 @@ footer{background:#07101e;border-top:1px solid var(--border2);padding:48px 0 26p
 .f-social a:hover{border-color:var(--gold);color:var(--gold)}
 
 /* ── intelligence live preview cards (placeholder values now, live data + engine later) ── */
-.gintel{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gintel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.gintel .ipc{padding:16px 14px;min-width:0}
+.gintel .ipc-big{font-size:28px;white-space:nowrap}
+.gintel .ipc-row{gap:8px}
+.gintel .ipc-row .v{text-align:right;min-width:0}
+.gintel .ipc-hd{gap:6px}
+.ipc-sub{font-family:var(--mono);font-size:10px;line-height:1.5;color:var(--dim);margin-top:7px;min-height:30px}
+.ipc-live.is-wait{color:var(--muted)}
+@media (max-width:1150px){.gintel{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ipc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 18px 16px;transition:border-color .18s,transform .18s}
 .ipc:hover{border-color:var(--gold);transform:translateY(-2px)}
 .ipc-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}

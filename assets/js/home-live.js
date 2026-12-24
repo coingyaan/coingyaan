@@ -1,7 +1,6 @@
 /* CoinGyaan · homepage ticker + Live Market Snapshot hydration.
    Wires the fields we have live data for (prices, dominance, Fear and Greed,
-   Bitcoin Outlook direction). Funding and Open Interest stay static until their
-   engines exist. Static values remain on any fetch error. */
+   Bitcoin Outlook direction, funding and open interest). */
 (function () {
   "use strict";
   var toneColor = { up: "#16c784", down: "#ea3943", neutral: "#f59e0b", Bullish: "#16c784", Bearish: "#ea3943", Neutral: "#f59e0b" };
@@ -60,7 +59,7 @@
   }
 
   function fng(p) {
-    notePulse(p); setLive("ipc-live-fng", p);
+    notePulse(p);
     if (!p || !p.data) return;
     var d = p.data, color = toneColor[d.tone] || "#f59e0b";
     txt("tk-fng", d.value);
@@ -91,7 +90,7 @@
   }
 
   function funding(p) {
-    notePulse(p); setLive("ipc-live-funding", p);
+    notePulse(p);
     if (!p || !p.data) return;
     var d = p.data;
     var word = d.bias === "Long" ? "Positive" : d.bias === "Short" ? "Negative" : "Flat";
@@ -103,7 +102,7 @@
   }
 
   function oi(p) {
-    notePulse(p); setLive("ipc-live-oi", p);
+    notePulse(p);
     if (!p || !p.data) return;
     var d = p.data;
     var word = d.activityTone === "up" ? "Increasing" : d.activityTone === "down" ? "Decreasing" : "Steady";
@@ -115,7 +114,7 @@
 
   function pull(url, fn) {
     fetch(url, { headers: { accept: "application/json" } })
-      .then(function (r) { return r.json(); }).then(fn).catch(function () {});
+      .then(function (r) { return r.json(); }).then(fn).catch(function () { fn(null); });
   }
   function load() {
     pulseWorst = "up"; // recompute freshness fresh each cycle

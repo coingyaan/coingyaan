@@ -48,7 +48,7 @@
       ["Trend", sc.trend != null ? (sc.trend > 0 ? "Above moving averages" : sc.trend < 0 ? "Below moving averages" : "Flat") : "n/a", toneOfScore(sc.trend), sc.trend != null],
       ["Momentum (RSI)", s.rsi != null ? "RSI " + s.rsi : "n/a", toneOfScore(sc.momentum), s.rsi != null],
       ["MACD histogram", s.macdHist != null ? s.macdHist : "n/a", s.macdHist > 0 ? "up" : s.macdHist < 0 ? "down" : "neutral", s.macdHist != null],
-      ["Funding (8h)", s.funding != null ? (s.funding > 0 ? "+" : "") + s.funding + "%" : "n/a", toneOfScore(sc.funding), s.funding != null],
+      ["Funding (8h, OI weighted)", s.funding != null ? (s.funding > 0 ? "+" : "") + s.funding + "%" : "n/a", toneOfScore(sc.funding), s.funding != null],
       ["Open interest (24h)", s.oiChangePct != null ? (s.oiChangePct > 0 ? "+" : "") + s.oiChangePct + "%" : "n/a", toneOfScore(sc.oi), s.oiChangePct != null],
       ["Volatility (daily)", s.volatilityPct != null ? s.volatilityPct + "%" : "n/a", "neutral", s.volatilityPct != null],
       ["Sentiment (Fear and Greed)", s.fearGreed != null ? s.fearGreed : "n/a", toneOfScore(sc.fng), s.fearGreed != null],

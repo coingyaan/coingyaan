@@ -5,7 +5,7 @@
 // about once per trading day. Any failed source yields null, never fake data.
 
 import { computeEtf } from "./etf-engine.js";
-import { SOSO, REFRESH, ALTS } from "./etf-config.js";
+import { SOSO, REFRESH, ALTS, ETF_NET } from "./etf-config.js";
 import { putIfChanged } from "./kv-write.js";
 
 const UA = { "User-Agent": "CoinGyaan/1.0 (+https://coingyaan.com)" };
@@ -186,13 +186,26 @@ export async function readETF(env, ctx) {
   return { asOf: new Date().toISOString(), status: "error", source: "coingyaan-etf-v1", available: false, error: "no data available" };
 }
 
-// Small helper for the Bitcoin outlook: the latest etfNet ($m) or null.
+// 5 day average daily net flow ($m) from reported days only. A day with no figure
+// is left out, never counted as zero. Null when the latest day has no figure, fewer
+// than 4 of the 5 days are reported or the newest report is over 5 days old.
+export function etfNetFromDaily(daily, now = Date.now()) {
+  const last = Array.isArray(daily) ? daily.slice(-ETF_NET.smoothDays) : [];
+  const latest = last[last.length - 1];
+  if (!latest || !Number.isFinite(latest.netM)) return null;
+  if (!(now - Date.parse(latest.date + "T00:00:00Z") <= 6 * 86400000)) return null;
+  const got = last.filter((d) => Number.isFinite(d.netM));
+  if (got.length < ETF_NET.smoothDays - 1) return null;
+  return Math.round(got.reduce((a, d) => a + d.netM, 0) / got.length * 10) / 10;
+}
+
+// Small helper for the Bitcoin outlook: the current etfNet ($m) or null.
 export async function readEtfNet(env) {
   const cached = await readCached(env);
   if (!cached) return null;
   const age = (Date.now() - Date.parse(cached.asOf)) / 1000;
   if (age > REFRESH.staleSeconds) return null; // too old to trust
-  return typeof cached.etfNet === "number" ? cached.etfNet : null;
+  return etfNetFromDaily(cached.daily);
 }
 
 async function guarded(env) {

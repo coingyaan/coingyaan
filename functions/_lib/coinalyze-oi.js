@@ -3,6 +3,8 @@
 // Stored under its own KV key. Each refresh is either hourly or daily so it
 // stays inside the 40 calls a minute limit (one call per symbol).
 
+import "../../assets/js/oi-view.js"; // the Open Interest page's own calculations (globalThis.CGOi)
+
 const BASE = "https://api.coinalyze.net/v1";
 export const KV_KEY = "oi:cz:v1";
 const REFETCH = 1800; // seconds: at most 48 KV writes a day
@@ -124,4 +126,15 @@ export function view(s, now = Math.floor(Date.now() / 1000)) {
     hourly: s.hourly.filter((p) => p.t >= latest.t - 35 * D).map(iso),
     daily: daily.map(iso),
   };
+}
+
+// Total and 24h change exactly as the Open Interest page works them out, for the
+// Bitcoin Outlook. Both are null when missing or older than three hours.
+export function outlookInput(s, now = Math.floor(Date.now() / 1000)) {
+  const latest = s && s.hourly && s.hourly[s.hourly.length - 1];
+  if (!latest || now - s.hourlyAt > 3 * H) return { oiUsd: null, changePct: null };
+  const obs = s.hourly.slice(-30).map((p) => ({ t: new Date(p.t * 1000).toISOString(), venues: p.venues }));
+  const c = globalThis.CGOi.change(obs, 24);
+  const oiUsd = Object.values(latest.venues).reduce((a, v) => a + v, 0);
+  return { oiUsd: oiUsd > 0 ? oiUsd : null, changePct: c ? c.pct : null };
 }

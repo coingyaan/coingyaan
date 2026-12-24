@@ -5,9 +5,9 @@
 // Zones are checked low to high; the first band the value falls into wins.
 // tone drives colour: down = fear (red), neutral = middle (amber), up = greed (green).
 export const ZONES = [
-  { max: 24, label: "Extreme Fear", zone: "extreme-fear", tone: "down" },
-  { max: 44, label: "Fear", zone: "fear", tone: "down" },
-  { max: 55, label: "Neutral", zone: "neutral", tone: "neutral" },
+  { max: 25, label: "Extreme Fear", zone: "extreme-fear", tone: "down" },
+  { max: 46, label: "Fear", zone: "fear", tone: "down" },
+  { max: 54, label: "Neutral", zone: "neutral", tone: "neutral" },
   { max: 75, label: "Greed", zone: "greed", tone: "up" },
   { max: 100, label: "Extreme Greed", zone: "extreme-greed", tone: "up" },
 ];

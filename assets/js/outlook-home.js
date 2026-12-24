@@ -1,6 +1,6 @@
 /* CoinGyaan · homepage Bitcoin Outlook hydration
    Fetches /api/bitcoin-outlook and fills the hero card and the intelligence
-   mini card. If the API is unreachable, the static fallback values stay. */
+   mini card. If the API is unreachable, the card says so. */
 (function () {
   "use strict";
   var API = "/api/bitcoin-outlook";
@@ -11,18 +11,17 @@
   function txt(sel, val) { var el = q(sel); if (el && val != null) el.textContent = val; }
   function age(s) { if (s == null) return ""; if (s < 60) return "just now"; return Math.round(s / 60) + "m ago"; }
 
-  function pill(sel, val, tone) {
-    var el = q(sel); if (!el) return;
-    el.textContent = val; el.style.color = toneColor[tone] || "var(--gold)";
-  }
   function row(sel, val, tone) {
-    txt(sel, val);
-    var st = q(sel + "-st");
-    if (st) { st.className = "st " + (toneClass[tone] || "st-amber"); }
+    var el = q(sel); if (!el || val == null) return;
+    el.textContent = val; el.style.color = toneColor[tone] || "var(--gold)";
   }
 
   function apply(p) {
-    if (!p || !p.data) return;
+    if (!p || !p.data) {
+      var off = q("stamp"); if (off) off.innerHTML = '<i class="dot"></i>Unavailable';
+      txt("summary", "The outlook is not available right now.");
+      return;
+    }
     var d = p.data, t = d.tones || {};
 
     // hero: probability
@@ -30,24 +29,17 @@
     txt("summary", d.summary);
     var bar = q("bar"); if (bar) bar.style.width = d.upsideProbability + "%";
 
-    // hero: pills
-    pill("direction-pill", d.direction, t.direction);
-    pill("confidence-pill", d.confidenceLabel, t.confidence);
-
     // hero: table
     row("direction", d.direction, t.direction);
-    var ds = q("direction-st"); if (ds) ds.textContent = d.direction;
     row("confidence", d.confidenceLabel, t.confidence);
-    var cs = q("confidence-st"); if (cs) cs.textContent = d.confidenceLabel;
     row("condition", d.condition, t.condition);
-    var cd = q("condition-st"); if (cd) cd.textContent = d.condition;
     txt("range", d.expectedRange.display);
     var rs = q("range-st"); if (rs) { rs.textContent = "\u00b1" + d.expectedRange.pct + "%"; rs.className = "st " + (toneClass[t.range] || "st-green"); }
 
     // hero: bias
     var bd = q("bias-down"), bu = q("bias-up");
-    if (bd) { bd.style.width = d.bias.downside + "%"; bd.textContent = d.bias.downside + "%"; }
-    if (bu) { bu.style.width = d.bias.upside + "%"; bu.textContent = d.bias.upside + "%"; }
+    if (bd) bd.style.width = d.bias.downside + "%";
+    if (bu) bu.style.width = d.bias.upside + "%";
     txt("legend-down", "Downside " + d.bias.downside + "% \u2193");
     txt("legend-up", "\u2191 Upside " + d.bias.upside + "%");
 
@@ -86,7 +78,7 @@
     fetch(API, { headers: { accept: "application/json" } })
       .then(function (r) { return r.json(); })
       .then(apply)
-      .catch(function () { /* keep static fallback */ });
+      .catch(function () { apply(null); });
   }
 
   if (document.readyState !== "loading") load();

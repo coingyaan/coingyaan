@@ -153,16 +153,32 @@ function average(points, days, now) {
   return w.length >= days * 24 * 0.8 ? frac(w.reduce((a, p) => a + p.v, 0) / w.length) : null;
 }
 
+// Newest reading of one exchange from the last two hours.
+function latest(s, field, name) {
+  for (let i = s.hourly.length - 1; i >= 0 && s.hourly[i].t >= s.at - 2 * H; i--) {
+    const v = (s.hourly[i][field] || {})[name];
+    if (num(v)) return v;
+  }
+  return null;
+}
+
+// The page's current open interest weighted rate (fraction per 8 hours), for the
+// Bitcoin Outlook. Null when missing or older than the page calls "stale".
+export function weightedNow(s, now = Math.floor(Date.now() / 1000)) {
+  if (!s || !s.hourly || !s.hourly.length || now - s.at > 3 * H) return null;
+  const current = {}, oiNow = {};
+  for (const [, name, , hasOi] of LINEAR) {
+    const rate = latest(s, "r", name), oi = hasOi ? latest(s, "o", name) : null;
+    if (num(rate)) current[name] = rate;
+    if (num(oi)) oiNow[name] = oi;
+  }
+  return frac(combine(current, oiNow).w);
+}
+
 // Public shape. Rates are fractions per 8 hours.
 export function view(s, now = Math.floor(Date.now() / 1000)) {
   if (!s || !s.hourly || !s.hourly.length) return { status: "error", error: "no data available" };
-  const last = (field, name) => {
-    for (let i = s.hourly.length - 1; i >= 0 && s.hourly[i].t >= s.at - 2 * H; i--) {
-      const v = (s.hourly[i][field] || {})[name];
-      if (num(v)) return v;
-    }
-    return null;
-  };
+  const last = (field, name) => latest(s, field, name);
   const current = {}, oiNow = {};
   const exchanges = LINEAR.map(([, name, hours, hasOi]) => {
     const rate = last("r", name), oi = hasOi ? last("o", name) : null;
