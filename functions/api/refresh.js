@@ -73,8 +73,6 @@ export async function onRequest(context) {
     try { body.snapshot = await writeDailySnapshot(env); }
     catch (e) { body.snapshot = { ok: false, error: String(e) }; }
   }
-  // The derivatives history collector is not run here. The cron worker calls
-  // /api/collect as its own request.
   // Always 200 so the diagnostic body is visible; cron treats any 2xx as success.
   return json(body, 200);
 }
