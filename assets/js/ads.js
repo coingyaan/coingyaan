@@ -140,7 +140,7 @@
     [/^\/etf-flows\/$/, [".etfx-duo", "after"], ['[data-cg="product"] > section.ol-sec', "after"]],
     [/^\/funding-rate\/$/, ["main .ol-panel", "after"], ['main section[aria-label="Open interest weighted funding"]', "before"], ["main .ol-prose", "after"]],
     [/^\/fear-greed-index\/$/, ["main .fg-hero", "after"], ['main section[aria-label="Fear and Greed calendar"]', "after"], ["main .fgx-faq", "before"]],
-    [/^\/bitcoin-outlook\/$/, ["main .ol-panel", "after"], ["main .ol-chart", "after"]],
+    [/^\/bitcoin-outlook\/$/, ["main .ol-panel", "after"], ["main .ol-chart", "after"], ["main .bo-faq", "before"]],
     [/^\/markets\/[a-z]+\/$/, ["main .ol-panel", "after"], ["main .ol-prose", "before"]]
   ];
   function dataPage() {
