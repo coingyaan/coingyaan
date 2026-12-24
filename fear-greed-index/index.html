@@ -119,61 +119,118 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/coingyaan.css" />
+<link rel="stylesheet" href="/assets/css/fear-greed.css" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXY9ZZ543X"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DXY9ZZ543X');</script>
 <!-- IMAGE-TODO: dedicated Brand v1 hero illustration pending. Using Brand Hero v1 as fallback per Image & Brand Policy. -->
 </head>
 <body>
 <div id="site-nav"></div>
-<main class="wrap ol">
+<main class="wrap ol fgx">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/intelligence/">Intelligence</a><span>/</span><span>Fear &amp; Greed Index</span></nav>
   <span class="page-eyebrow">Intelligence</span>
   <h1>Crypto Fear and Greed Index <em class="gold-em">Today</em></h1>
   <p class="page-lead">A live read on market sentiment from 0 extreme fear to 100 extreme greed, with the CoinGyaan interpretation of what it means and how it is moving.</p>
 
-  <section class="fg-hero" aria-label="Current Fear and Greed reading">
-    <div>
-      <div class="ipc-k">Current reading</div>
-      <div class="fg-big" data-cg="fg-value">--<span> / 100</span></div>
-      <div class="fg-class" data-cg="fg-class">Loading</div>
-      <div class="fg-scale"><i class="fng-marker" data-cg="fg-marker" style="left:50%"></i></div>
-      <div class="fg-legend"><span>Extreme Fear</span><span>Neutral</span><span>Extreme Greed</span></div>
+  <section class="fg-hero fgx-over" aria-label="Current Fear and Greed reading">
+    <div class="fgx-now">
+      <div class="fgx-k">Today's reading</div>
+      <div class="fgx-gauge" data-cg="gauge"></div>
+      <div class="fgx-score" data-cg="score">--<small> / 100</small></div>
+      <div class="fgx-class" data-cg="class">Loading</div>
     </div>
-    <div class="fg-deltas">
-      <div class="fg-drow"><span class="m">Trend</span><span class="v" data-cg="fg-trend">--</span></div>
-      <div class="fg-drow"><span class="m">Yesterday</span><span class="v" data-cg="fg-yesterday">--</span></div>
-      <div class="fg-drow"><span class="m">Change vs last week</span><span class="v" data-cg="fg-d7">--</span></div>
-      <div class="fg-drow"><span class="m">Change vs last month</span><span class="v" data-cg="fg-d30">--</span></div>
-      <svg class="fg-spark" data-cg="fg-spark" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="fgx-side">
+      <p class="fgx-say" data-cg="say">Loading the latest reading.</p>
+      <div class="fgx-past">
+        <div><span class="fgx-k">Yesterday</span><b data-cg="d1">--</b><em data-cg="d1c"></em></div>
+        <div><span class="fgx-k">Last week</span><b data-cg="d7">--</b><em data-cg="d7c"></em></div>
+        <div><span class="fgx-k">Last month</span><b data-cg="d30">--</b><em data-cg="d30c"></em></div>
+        <div><span class="fgx-k">Days in Extreme Fear</span><b data-cg="streak">--</b><em data-cg="streakc"></em></div>
+      </div>
+      <div class="fgx-meta"><span data-cg="status">Checking data</span><span>Sentiment: <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">Alternative.me</a></span></div>
     </div>
   </section>
 
-  <section class="ol-sec">
-    <h2>What the market is feeling</h2>
-    <p class="ol-sub" data-cg="fg-interp">Loading the current interpretation.</p>
-    <div class="ol-reasons" data-cg="fg-contrarian-wrap" style="display:none">
-      <div class="ol-reason ol-neutral"><span class="ol-rtag">CoinGyaan view</span><span data-cg="fg-contrarian"></span></div>
+  <section class="fgx-box" aria-label="Fear and Greed historical chart">
+    <div class="fgx-head">
+      <h2>Fear &amp; Greed Index Historical Chart</h2>
+      <div class="fgx-seg" data-cg="ranges"></div>
     </div>
+    <div class="fgx-legend"><span><i style="background:#e2e8f0"></i>Fear &amp; Greed score (left)</span><span><i style="background:#f59e0b"></i>Bitcoin price (right)</span></div>
+    <div class="fgx-tip" data-cg="tip">Hover or touch the chart to read a day.</div>
+    <div class="fgx-chart" data-cg="chart"><div class="fgx-empty">Loading history</div></div>
+    <p class="fgx-note">Daily readings in UTC. Gaps are days with no published reading. Sentiment: <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">Alternative.me</a>. Bitcoin price: Binance daily close.</p>
+  </section>
+
+  <section class="fgx-box" aria-label="Fear and Greed calendar">
+    <div class="fgx-head">
+      <h2>Fear &amp; Greed Calendar</h2>
+      <div class="fgx-seg fgx-years" data-cg="years"></div>
+    </div>
+    <p class="fgx-note" data-cg="cal-sum"></p>
+    <div class="fgx-calwrap" data-cg="calwrap"><div data-cg="cal" tabindex="0" role="application" aria-label="Daily sentiment calendar. Use arrow keys to move between days."><div class="fgx-empty">Loading calendar</div></div></div>
+    <div class="fgx-tip" data-cg="cal-tip" aria-live="polite">Hover or tap a day to see its score.</div>
+    <div class="fgx-legend fgx-zones"><span><i class="z0"></i>Extreme Fear</span><span><i class="z1"></i>Fear</span><span><i class="z2"></i>Neutral</span><span><i class="z3"></i>Greed</span><span><i class="z4"></i>Extreme Greed</span><span><i class="zx"></i>No data</span></div>
+  </section>
+
+  <section class="fgx-box" aria-label="Bitcoin performance after each sentiment zone">
+    <h2>What Bitcoin Did Next</h2>
+    <p class="fgx-note">Median Bitcoin return after a day in each sentiment zone. n is the number of days with a complete price window.</p>
+    <div class="fgx-tablewrap"><table class="fgx-table">
+      <thead><tr><th scope="col">After a day of</th><th scope="col">Days</th><th scope="col">1 day</th><th scope="col">7 days</th><th scope="col">30 days</th><th scope="col">90 days</th><th scope="col">Higher after 30 days</th></tr></thead>
+      <tbody data-cg="next"><tr><td colspan="7">Loading history</td></tr></tbody>
+    </table></div>
+    <p class="fgx-note" data-cg="next-all"></p>
+    <p class="fgx-note"><strong>Historical outcomes are descriptive, not predictive.</strong> Returns run from the Binance daily close on the reading date to the close 1, 7, 30 or 90 days later. Neighbouring days overlap, so the samples are not independent. A pattern here does not mean sentiment caused the price move.</p>
+  </section>
+
+  <section class="ol-sec ol-prose">
+    <h2>What Is the Crypto Fear and Greed Index?</h2>
+    <p>The Crypto Fear and Greed Index is a daily score that sums up the mood of the market in one number. It looks at how Bitcoin is behaving and how people are talking about it, then places the result on a scale from 0 to 100. A fixed scale makes very different conditions easy to compare: a reading during a crash and a reading during a rally sit on the same line.</p>
+    <p>Low scores mean fear. Traders are cautious, rallies attract sellers and risk is being reduced. High scores mean greed. Buyers are confident and many are worried about missing out. Extreme fear and extreme greed are the two ends where crowd behaviour is most one sided, while neutral means neither side clearly dominates.</p>
+    <p>Sentiment matters because crypto trades around the clock and reacts quickly to emotion. A nervous market can sell off faster than the news justifies and an excited one can bid prices up on little more than momentum. The index helps you notice that backdrop. It cannot tell you what Bitcoin is worth, where the price will go or when a trend will end.</p>
+
+    <h2>How to Read the Crypto Fear and Greed Index</h2>
+    <p>Start with the zone, then check the direction. A score of 30 that has climbed from 10 describes a different market from a score of 30 that has fallen from 70.</p>
+    <div class="fgx-tablewrap"><table class="fgx-table fgx-guide">
+      <thead><tr><th scope="col">Sentiment zone</th><th scope="col">Score range</th><th scope="col">What it generally indicates</th><th scope="col">How to interpret it carefully</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><i class="z0"></i>Extreme Fear</th><td>0 to 25</td><td>Panic, heavy selling or exhaustion after a long fall</td><td>Prices can keep falling and the zone can last for weeks</td></tr>
+        <tr><th scope="row"><i class="z1"></i>Fear</th><td>26 to 46</td><td>Caution and weak demand, often after a pullback</td><td>Check whether the score is recovering or still sliding</td></tr>
+        <tr><th scope="row"><i class="z2"></i>Neutral</th><td>47 to 54</td><td>No strong lean, often a market in a range</td><td>It says little alone, so watch price levels and volume</td></tr>
+        <tr><th scope="row"><i class="z3"></i>Greed</th><td>55 to 75</td><td>Confidence and rising demand, often in an uptrend</td><td>Strong trends can stay greedy, though leverage deserves attention</td></tr>
+        <tr><th scope="row"><i class="z4"></i>Extreme Greed</th><td>76 to 100</td><td>Euphoria and crowded buying</td><td>Risk of a sharp reversal rises but the timing is unknown</td></tr>
+      </tbody>
+    </table></div>
+    <p>Extreme fear does not automatically mean Bitcoin is undervalued. Extreme greed does not automatically mean a market top is imminent. Both describe how people feel, which is only one part of the picture.</p>
+
+    <h2>How Does the Fear and Greed Index Affect Bitcoin?</h2>
+    <p>The index mostly reflects the market rather than steering it. Falling prices raise volatility and weaken momentum, which pushes the score down. Rising prices with strong volume push it up. So the two often move together, as the chart above shows.</p>
+    <p>Sentiment can still play a part. When risk appetite is low, buyers wait and forced selling has more impact. When it is high, traders add leverage and small shocks can trigger large liquidations. Neither effect is guaranteed. Moving together is correlation and it does not prove that one caused the other. Interest rates, ETF flows, regulation and liquidity can move both at once.</p>
+
+    <h2>Is the Crypto Fear and Greed Index a Reliable Indicator?</h2>
+    <p>It is reliable as a summary of mood and unreliable as a standalone trading signal. The score depends on one provider's choice of inputs and weights, one of which (surveys) is paused. It leans heavily on Bitcoin and much of it is derived from price, so it can lag sharp turns.</p>
+    <p>History also needs care. The record since 2018 covers only a few full market cycles and the market has changed a lot in that time. Use the index alongside <a href="/funding-rate/">funding rates</a>, <a href="/open-interest/">open interest</a>, <a href="/etf-flows/">ETF flows</a> and price structure.</p>
+  </section>
+
+  <section class="ol-sec fgx-faq" aria-label="Frequently asked questions">
+    <h2>Crypto Fear and Greed Index FAQ</h2>
+    <details open><summary><h3>What is the Crypto Fear and Greed Index today?</h3></summary><p>The score at the top of this page is today's reading. It is published once a day by Alternative.me and shown with its zone, so you can compare it with yesterday, last week and last month. <span data-cg="faq-today"></span></p></details>
+    <details><summary><h3>What does a score of 0 to 100 mean in the Fear and Greed Index?</h3></summary><p>0 is the most fearful reading and 100 is the most greedy. On this page 0 to 25 is Extreme Fear, 26 to 46 is Fear, 47 to 54 is Neutral, 55 to 75 is Greed and 76 to 100 is Extreme Greed.</p></details>
+    <details><summary><h3>What is considered extreme fear in crypto?</h3></summary><p>A score of 25 or lower. It usually appears after sharp price falls, high volatility or a long decline, when traders are reluctant to take risk.</p></details>
+    <details><summary><h3>What does extreme greed mean for Bitcoin?</h3></summary><p>A score of 76 or higher shows strong risk appetite, often after a fast rally. It can mean positions are crowded, but greed can last for weeks and it does not mark a top by itself.</p></details>
+    <details><summary><h3>How often is the Crypto Fear and Greed Index updated?</h3></summary><p>Once a day. Each reading is dated in UTC and this page shows the date of the latest one along with its status.</p></details>
+    <details><summary><h3>How is the Bitcoin Fear and Greed Index calculated?</h3></summary><p>Alternative.me blends volatility (25%), market momentum and volume (25%), social media (15%), surveys (15%), Bitcoin dominance (10%) and search trends (10%). Surveys are currently paused. The exact formula behind each part is not fully published.</p></details>
+    <details><summary><h3>Is the Fear and Greed Index only for Bitcoin or the entire crypto market?</h3></summary><p>It is built mainly from Bitcoin data. Many people read it as a guide to the wider crypto mood because Bitcoin leads the market, but individual altcoins can behave very differently.</p></details>
+    <details><summary><h3>Is extreme fear a good time to buy Bitcoin?</h3></summary><p>Not automatically. Some extreme fear periods came close to lows and others were followed by further falls. The table on this page shows how Bitcoin moved afterwards in the past, including the share of cases where it was higher 30 days later.</p></details>
+    <details><summary><h3>Does the Fear and Greed Index predict Bitcoin's price?</h3></summary><p>No. It describes current sentiment, much of it shaped by recent price action. Historical returns after each zone are a record of what happened and do not forecast what comes next.</p></details>
+    <details><summary><h3>What is the difference between fear and extreme fear?</h3></summary><p>Both show caution. Fear covers 26 to 46 and often reflects hesitation after a pullback. Extreme fear covers 0 to 25 and reflects a much stronger aversion to risk, often with heavy selling or high volatility.</p></details>
+    <details><summary><h3>Where can I see historical Crypto Fear and Greed Index data?</h3></summary><p>The chart and calendar on this page show every daily reading available since 1 February 2018, next to the Bitcoin price. Days with no published reading are left blank.</p></details>
+    <details><summary><h3>How many days has Bitcoin been in extreme fear?</h3></summary><p>The Days in Extreme Fear figure at the top counts consecutive daily readings of 25 or lower, including today. It returns to zero as soon as a reading moves above 25. <span data-cg="faq-streak"></span></p></details>
   </section>
 
     <section class="ol-sec" style="text-align:center;padding-top:8px">
     <a class="btn btn-ghost btn-lg" href="/news/">Explore CoinGyaan News &#8594;</a>
-  </section>
-
-  <section class="ol-sec ol-prose">
-    <h2>How to read the Fear and Greed Index</h2>
-    <p>The index compresses market sentiment into a single number from 0 to 100. Low readings mean fear, when traders are nervous and selling pressure builds. High readings mean greed, when buyers are confident and chasing price. The scale breaks into five bands: extreme fear from 0 to 24, fear from 25 to 44, neutral from 45 to 55, greed from 56 to 75 and extreme greed from 76 to 100.</p>
-    <h3>Why sentiment matters</h3>
-    <p>Sentiment does not predict price on its own, but it frames risk. Markets tend to overshoot in both directions. When everyone is fearful the easy selling may already be done, and when everyone is greedy the market can be fragile. That is why many investors treat the index as a contrarian tool rather than a signal to follow the crowd.</p>
-    <h3>The CoinGyaan approach</h3>
-    <p>We show the live value, the direction it is travelling and how far it has moved over a day, a week and a month, so you see momentum in sentiment and not just a snapshot. Extreme readings get a contrarian note because that is where crowd behaviour and opportunity most often diverge. The underlying value comes from a public sentiment index and the interpretation is ours.</p>
-    <h2>Frequently asked questions</h2>
-    <h3>What does the Fear and Greed Index measure?</h3>
-    <p>It blends signals such as volatility, market momentum, volume and social sentiment into one score from 0 to 100 that summarises whether the market is fearful or greedy.</p>
-    <h3>Is extreme fear a buy signal?</h3>
-    <p>Not on its own. Extreme fear is where contrarians start researching because downside may already be priced in, but it is context for your own analysis and not financial advice.</p>
-    <h3>How often does it update?</h3>
-    <p>The reading refreshes every 5 minutes on this page and the source value updates through the day. The last updated time is shown on the homepage card.</p>
   </section>
   <section class="ol-sec ol-related" aria-label="Related intelligence">
     <h2>Related intelligence</h2>
@@ -190,14 +247,23 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What does the Fear and Greed Index measure?","acceptedAnswer":{"@type":"Answer","text":"It blends signals such as volatility, market momentum, volume and social sentiment into one score from 0 to 100 that summarises whether the market is fearful or greedy."}},
-{"@type":"Question","name":"Is extreme fear a buy signal?","acceptedAnswer":{"@type":"Answer","text":"Not on its own. Extreme fear is where contrarians start researching because downside may already be priced in, but it is context and not financial advice."}},
-{"@type":"Question","name":"How often does the Fear and Greed Index update?","acceptedAnswer":{"@type":"Answer","text":"The reading refreshes every 5 minutes and the source value updates through the day."}}
+{"@type":"Question","name":"What is the Crypto Fear and Greed Index today?","acceptedAnswer":{"@type":"Answer","text":"The score at the top of this page is today's reading. It is published once a day by Alternative.me and shown with its zone, so you can compare it with yesterday, last week and last month."}},
+{"@type":"Question","name":"What does a score of 0 to 100 mean in the Fear and Greed Index?","acceptedAnswer":{"@type":"Answer","text":"0 is the most fearful reading and 100 is the most greedy. On this page 0 to 25 is Extreme Fear, 26 to 46 is Fear, 47 to 54 is Neutral, 55 to 75 is Greed and 76 to 100 is Extreme Greed."}},
+{"@type":"Question","name":"What is considered extreme fear in crypto?","acceptedAnswer":{"@type":"Answer","text":"A score of 25 or lower. It usually appears after sharp price falls, high volatility or a long decline, when traders are reluctant to take risk."}},
+{"@type":"Question","name":"What does extreme greed mean for Bitcoin?","acceptedAnswer":{"@type":"Answer","text":"A score of 76 or higher shows strong risk appetite, often after a fast rally. It can mean positions are crowded, but greed can last for weeks and it does not mark a top by itself."}},
+{"@type":"Question","name":"How often is the Crypto Fear and Greed Index updated?","acceptedAnswer":{"@type":"Answer","text":"Once a day. Each reading is dated in UTC and this page shows the date of the latest one along with its status."}},
+{"@type":"Question","name":"How is the Bitcoin Fear and Greed Index calculated?","acceptedAnswer":{"@type":"Answer","text":"Alternative.me blends volatility (25%), market momentum and volume (25%), social media (15%), surveys (15%), Bitcoin dominance (10%) and search trends (10%). Surveys are currently paused. The exact formula behind each part is not fully published."}},
+{"@type":"Question","name":"Is the Fear and Greed Index only for Bitcoin or the entire crypto market?","acceptedAnswer":{"@type":"Answer","text":"It is built mainly from Bitcoin data. Many people read it as a guide to the wider crypto mood because Bitcoin leads the market, but individual altcoins can behave very differently."}},
+{"@type":"Question","name":"Is extreme fear a good time to buy Bitcoin?","acceptedAnswer":{"@type":"Answer","text":"Not automatically. Some extreme fear periods came close to lows and others were followed by further falls. The table on this page shows how Bitcoin moved afterwards in the past, including the share of cases where it was higher 30 days later."}},
+{"@type":"Question","name":"Does the Fear and Greed Index predict Bitcoin's price?","acceptedAnswer":{"@type":"Answer","text":"No. It describes current sentiment, much of it shaped by recent price action. Historical returns after each zone are a record of what happened and do not forecast what comes next."}},
+{"@type":"Question","name":"What is the difference between fear and extreme fear?","acceptedAnswer":{"@type":"Answer","text":"Both show caution. Fear covers 26 to 46 and often reflects hesitation after a pullback. Extreme fear covers 0 to 25 and reflects a much stronger aversion to risk, often with heavy selling or high volatility."}},
+{"@type":"Question","name":"Where can I see historical Crypto Fear and Greed Index data?","acceptedAnswer":{"@type":"Answer","text":"The chart and calendar on this page show every daily reading available since 1 February 2018, next to the Bitcoin price. Days with no published reading are left blank."}},
+{"@type":"Question","name":"How many days has Bitcoin been in extreme fear?","acceptedAnswer":{"@type":"Answer","text":"The Days in Extreme Fear figure at the top counts consecutive daily readings of 25 or lower, including today. It returns to zero as soon as a reading moves above 25."}}
 ]}
 </script>
 <div id="site-footer"></div>
 <script src="/assets/js/nav.js"></script>
 <script src="/assets/js/footer.js"></script>
-<script defer src="/assets/js/fng-page.js"></script>
+<script defer src="/assets/js/fng-page.js?v=2"></script>
 </body>
 </html>

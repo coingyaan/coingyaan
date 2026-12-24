@@ -139,7 +139,7 @@
     [/^\/open-interest\/$/, [".oix-main", "after"], ['[data-cg="who-sec"]', "after"]],
     [/^\/etf-flows\/$/, [".etfx-duo", "after"], ['[data-cg="product"] > section.ol-sec', "after"]],
     [/^\/funding-rate\/$/, ["main .ol-panel", "after"], ['main section[aria-label="Open interest weighted funding"]', "before"], ["main .ol-prose", "after"]],
-    [/^\/fear-greed-index\/$/, ["main .fg-hero", "after"], ["main .ol-prose", "before"]],
+    [/^\/fear-greed-index\/$/, ["main .fg-hero", "after"], ['main section[aria-label="Fear and Greed calendar"]', "after"], ["main .fgx-faq", "before"]],
     [/^\/bitcoin-outlook\/$/, ["main .ol-panel", "after"], ["main .ol-chart", "after"]],
     [/^\/markets\/[a-z]+\/$/, ["main .ol-panel", "after"], ["main .ol-prose", "before"]]
   ];
