@@ -836,6 +836,7 @@ main.etf-page{padding-left:20px;padding-right:20px}
 .cg-ad-host{margin:0 auto}
 .cg-ad{display:block;margin:30px auto;max-width:100%;text-align:center;min-height:116px;overflow:hidden}
 .cg-ad--inline{margin:34px auto;min-height:132px}
+.cg-ad:has(ins[data-ad-status="unfilled"]){display:none}
 .cg-ad__label{display:block;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
 .cg-ad .adsbygoogle{display:block;min-height:90px}
 .cg-ad[data-cg-pending]{border:1px dashed var(--border);border-radius:10px;padding:14px}

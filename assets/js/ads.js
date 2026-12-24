@@ -134,20 +134,32 @@
     place(document.querySelector('[data-cg-ad="home-outlook"]'), "fill", SLOTS.homeOutlook, "home");
   }
 
+  /* ---------- Data pages: one unit below the main block, one further down ---------- */
+  var DATA_PAGES = [
+    [/^\/open-interest\/$/, [".oix-main", "after"], ['[data-cg="who-sec"]', "after"]],
+    [/^\/etf-flows\/$/, [".etfx-duo", "after"], ['[data-cg="product"] > section.ol-sec', "after"]],
+    [/^\/funding-rate\/$/, ["main .ol-panel", "after"], ["main .ol-prose", "before"]],
+    [/^\/fear-greed-index\/$/, ["main .fg-hero", "after"], ["main .ol-prose", "before"]],
+    [/^\/bitcoin-outlook\/$/, ["main .ol-panel", "after"], ["main .ol-chart", "after"]],
+    [/^\/markets\/[a-z]+\/$/, ["main .ol-panel", "after"], ["main .ol-prose", "before"]]
+  ];
+  function dataPage() {
+    DATA_PAGES.forEach(function (d) {
+      if (!d[0].test(path)) return;
+      place(document.querySelector(d[1][0]), d[1][1], SLOTS.homeTop, "home");
+      place(document.querySelector(d[2][0]), d[2][1], SLOTS.homeOutlook, "home");
+    });
+  }
+
   /* ---------- In-article (News + Guides) ---------- */
   /* Ad count by article length (words). */
   function adCount(words) {
-    if (words < 1000) return 1;
-    if (words <= 1800) return 2;
-    if (words <= 2500) return 3;
-    return 4;
+    return words < 1000 ? 1 : 2;
   }
   /* Even target positions (as a fraction of the article) per ad count. */
   var TARGETS = {
     1: [0.45],
-    2: [0.33, 0.68],
-    3: [0.25, 0.52, 0.76],
-    4: [0.20, 0.42, 0.63, 0.83]
+    2: [0.33, 0.68]
   };
 
   function inArticle() {
@@ -207,6 +219,7 @@
     if (excluded()) return;
     ensureLoader();
     if (path === "/") homepage();
+    dataPage();
     inArticle();  // no-op when there is no .art-content
   }
 

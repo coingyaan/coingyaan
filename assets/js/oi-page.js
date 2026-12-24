@@ -63,6 +63,11 @@
     var el = q("k-" + key); if (!el) return;
     el.className = "oix-kv " + (cls || ""); el.textContent = value; set("n-" + key, note);
   }
+  // Coins issued: 19,687,500 at the April 2024 halving, then about 450 a day (225 after the 2028 halving).
+  function supply(ms) {
+    var days = (ms - Date.UTC(2024, 3, 20)) / (24 * H);
+    return 19687500 + 450 * Math.min(days, 1458) + 225 * Math.max(0, days - 1458);
+  }
   function renderKpis() {
     var t = total(), p = refPrice(), n = venues().length;
     kpi("total", usd(t), has(t) ? (S.market ? n + " exchanges" : n + " of 3 venues reporting") + (has(p) ? " · about " + btc(t / p) : "") : "No venue is reporting", t == null ? "na" : "");
@@ -70,8 +75,12 @@
       var m = oiMove(x[0]);
       kpi(x[1], m ? pct(m.pct) : "Building history", m ? m.note : HISTORY ? "Needs " + x[0] + " of readings" : "No published history yet", m ? tone(m.pct) : "na");
     });
-    kpi("mcap", "Not available", "No market cap source connected", "na");
-    set("ratio-now", "Not available");
+    // OI / market cap equals open BTC / BTC in circulation, so no market data provider is needed.
+    var ratio = has(t) && has(p) && p > 0 ? pct(t / p / supply(Date.now()) * 100).replace("+", "") : null;
+    kpi("mcap", ratio || "Not available", ratio ? "Open BTC against about " + (supply(Date.now()) / 1e6).toFixed(2) + "M BTC in circulation" : "Needs open interest and price", ratio ? "" : "na");
+    set("ratio-now", ratio || "Not available");
+    var rn = document.querySelector(".oix-ratio .oix-kn");
+    if (rn && ratio) rn.textContent = "Estimated from the Bitcoin issuance schedule. No history of this ratio yet.";
     var st = q("oi-stamp");
     if (st) {
       var age = S.oi && has(S.oi.ageSeconds) ? S.oi.ageSeconds : null, late = S.oi && (S.oi.status === "stale" || age > 2700);
@@ -153,7 +162,7 @@
       if (!waiting) return V.covered(S.market && usesDaily(r) ? S.daily : S.obs, r);
       return r !== "All" && !!candlesFor(V.HOURS[r]);
     }
-    if (!S.range || !ok(S.range)) S.range = waiting ? (["90D", "30D", "7D"].filter(ok)[0] || "24H") : "All";
+    if (!S.range || !ok(S.range)) S.range = waiting ? (["90D", "30D", "7D"].filter(ok)[0] || "24H") : ok("All") ? "All" : "24H";
     document.querySelectorAll("[data-range]").forEach(function (b) {
       var r = b.getAttribute("data-range"); b.disabled = !ok(r); b.classList.toggle("on", r === S.range);
       b.title = b.disabled ? "Not enough readings yet" : "";

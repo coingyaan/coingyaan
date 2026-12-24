@@ -84,4 +84,11 @@
 
   var slot = document.getElementById('site-footer');
   if (slot) { slot.outerHTML = FOOTER; }
+
+  // Ad placements live in ads.js. Loaded here so every page gets the same layout.
+  if (!window.__cgAds && !document.querySelector('script[src^="/assets/js/ads.js"]')) {
+    var ads = document.createElement('script');
+    ads.src = '/assets/js/ads.js';
+    document.body.appendChild(ads);
+  }
 })();
