@@ -130,6 +130,13 @@
 
   /* ---------- Homepage ---------- */
   function homepage() {
+    var news = document.querySelector('section[aria-labelledby="feed-h"]');
+    if (news) {
+      var host = document.createElement("div");
+      host.className = "wrap cg-ad-host";
+      news.parentNode.insertBefore(host, news);
+      place(host, "fill", SLOTS.homeOutlook, "home");
+    }
     place(document.querySelector('[data-cg-ad="home-top"]'), "fill", SLOTS.homeTop, "home");
     place(document.querySelector('[data-cg-ad="home-outlook"]'), "fill", SLOTS.homeOutlook, "home");
   }
@@ -153,67 +160,90 @@
     });
   }
 
-  /* ---------- In-article (News + Guides) ---------- */
-  /* Ad count by article length (words). */
-  function adCount(words) {
-    return words < 1000 ? 1 : 2;
+  /* ---------- Article lists: one unit after every six cards ---------- */
+  var EVERY = 6;
+  function feedAds(grid, cardSel) {
+    function fill() {
+      var cards = Array.prototype.filter.call(grid.children, function (el) { return el.matches(cardSel); });
+      for (var i = EVERY - 1; i < cards.length; i += EVERY) {
+        if (cards[i].getAttribute("data-cg-after")) continue;   // already has its ad
+        cards[i].setAttribute("data-cg-after", "1");
+        var wrap = place(cards[i], "after", SLOTS.homeTop, "home");
+        wrap.style.gridColumn = "1 / -1";
+        wrap.style.margin = "4px 0";
+        wrap.style.minWidth = "0";
+      }
+    }
+    fill();
+    // Cards loaded later (infinite scroll) get their ads too.
+    if ("MutationObserver" in window) new MutationObserver(fill).observe(grid, { childList: true });
   }
-  /* Even target positions (as a fraction of the article) per ad count. */
-  var TARGETS = {
-    1: [0.45],
-    2: [0.33, 0.68]
-  };
+  function lists() {
+    Array.prototype.forEach.call(document.querySelectorAll(".efeed"), function (g) { feedAds(g, ".ecard"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".nl-grid"), function (g) { feedAds(g, ".nl-card"); });
+  }
+
+  /* ---------- In-article (News + Guides) ----------
+     First unit after the second paragraph, the rest spread evenly by word count
+     through the body (FAQ, glossary and references stay clear). */
+  function adCount(words) {
+    if (words < 500) return 1;
+    if (words < 900) return 2;
+    return words < 2000 ? 3 : 4;
+  }
+  function wordsIn(el) { return (el.textContent || "").trim().split(/\s+/).filter(Boolean).length; }
 
   function inArticle() {
     if (path === "/tools/calculators/") return; // placed by DATA_PAGES
     var content = document.querySelector(".art-content");
     if (!content) return;
 
-    var words = (content.textContent || "").trim().split(/\s+/).filter(Boolean).length;
-    var n = adCount(words);
+    // Top level blocks, looking inside plain wrappers so long sections can be split.
+    var blocks = [];
+    (function walk(el) {
+      Array.prototype.forEach.call(el.children, function (k) {
+        var plain = (k.tagName === "SECTION" || (k.tagName === "DIV" && !k.className)) && k.querySelector("p, h2");
+        if (plain) walk(k); else blocks.push(k);
+      });
+    })(content);
 
-    var kids = Array.prototype.slice.call(content.children);
-    if (!kids.length) return;
-
-    /* Candidate break points, in document order:
-       - after the intro lead paragraph (first ad reads "after the introduction")
-       - before every <h2> (a natural section break; never splits a heading from its
-         following paragraph, because the ad sits ABOVE the heading)
-       Each candidate keeps its DOM index for spacing + spread math. */
-    var candidates = [];
-    var lead = content.querySelector("p.art-lead");
-    if (!lead) { for (var i = 0; i < kids.length; i++) { if (kids[i].tagName === "P") { lead = kids[i]; break; } } }
-    if (lead) candidates.push({ el: lead, where: "after", idx: kids.indexOf(lead) });
-    for (var j = 0; j < kids.length; j++) {
-      if (kids[j].tagName === "H2") candidates.push({ el: kids[j], where: "before", idx: j });
-    }
-    if (!candidates.length) return;
-
-    /* Minimum gap (in block elements) between two ads, so reading space stays comfortable. */
-    var MIN_GAP = 4;
-    var total = kids.length;
-    var targets = TARGETS[n] || TARGETS[1];
-    var chosen = [];
-    var usedIdx = [];
-
-    targets.forEach(function (frac) {
-      var want = Math.round(frac * total);
-      var best = null, bestDist = Infinity;
-      for (var c = 0; c < candidates.length; c++) {
-        var cand = candidates[c];
-        if (usedIdx.indexOf(cand.idx) !== -1) continue;
-        // enforce spacing against already-chosen anchors
-        var tooClose = false;
-        for (var u = 0; u < usedIdx.length; u++) { if (Math.abs(cand.idx - usedIdx[u]) < MIN_GAP) { tooClose = true; break; } }
-        if (tooClose) continue;
-        var d = Math.abs(cand.idx - want);
-        if (d < bestDist) { bestDist = d; best = cand; }
-      }
-      if (best) { chosen.push(best); usedIdx.push(best.idx); }
+    var total = 0, end = null, paras = 0, first = -1;
+    var before = blocks.map(function (el) {
+      var at = total;
+      if (end === null && el.tagName === "H2" && /frequently asked|^faq|glossary|references|continue your/i.test(el.textContent)) end = at;
+      total += wordsIn(el);
+      return at;
     });
+    if (end === null) end = total;
 
-    /* Keep document order so insertion is stable. */
-    chosen.sort(function (a, b) { return a.idx - b.idx; });
+    // Candidate gaps: after a paragraph or list, or before a subheading.
+    var spots = [];
+    blocks.forEach(function (el, i) {
+      var tag = el.tagName, next = blocks[i + 1];
+      if (tag === "P" && ++paras === 2) first = i;
+      if ((tag === "H2" || tag === "H3") && i > 0 && !/^H[23]$/.test(blocks[i - 1].tagName))
+        spots.push({ el: el, where: "before", at: before[i], head: true });
+      else if ((tag === "P" || tag === "UL" || tag === "OL" || tag === "FIGURE" || tag === "TABLE") &&
+               next && !/:\s*$/.test(el.textContent) && !/^H[23]$/.test(next.tagName))
+        spots.push({ el: el, where: "after", at: before[i] + wordsIn(el) });
+    });
+    if (first < 0) return;
+
+    var n = adCount(total);
+    var start = before[first] + wordsIn(blocks[first]);
+    var chosen = [{ el: blocks[first], where: "after", at: start }];
+    var step = (end - start) / n;
+
+    for (var k = 1; k < n; k++) {
+      var want = start + k * step, best = null, bestScore = Infinity;
+      for (var c = 0; c < spots.length; c++) {
+        var s = spots[c];
+        if (s.at > end || s.at - chosen[chosen.length - 1].at < 150) continue;
+        var score = Math.abs(s.at - want) - (s.head ? 80 : 0);  // prefer section breaks
+        if (score < bestScore) { bestScore = score; best = s; }
+      }
+      if (best) chosen.push(best);
+    }
     chosen.forEach(function (c) { place(c.el, c.where, SLOTS.articleInline, "inline"); });
   }
 
@@ -223,6 +253,7 @@
     ensureLoader();
     if (path === "/") homepage();
     dataPage();
+    lists();
     inArticle();  // no-op when there is no .art-content
   }
 
