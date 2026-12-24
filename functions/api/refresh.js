@@ -14,6 +14,7 @@ import { refreshCandles } from "../_lib/candles-cache.js";
 import { refreshMacro } from "../_lib/macro-cache.js";
 import { refreshNetwork } from "../_lib/network-cache.js";
 import { writeDailySnapshot } from "../_lib/snapshot.js";
+import { refreshCoinalyze } from "../_lib/coinalyze-cron.js";
 
 const ENGINES = {
   outlook: (env) => refreshOutlook(env),
@@ -31,13 +32,14 @@ const ENGINES = {
   candles: refreshCandles,
   macro: refreshMacro,
   network: refreshNetwork,
+  coinalyze: (env) => refreshCoinalyze(env),
 };
 
 // Sized by worst-case external requests, each group well under 50.
 export const GROUPS = {
   btc: ["outlook", "etf"],
   alts: ["ethOutlook", "solOutlook", "markets"],
-  market: ["funding", "oi", "movement", "candles", "fng"],
+  market: ["funding", "oi", "movement", "candles", "fng", "coinalyze"],
   context: ["altcoins", "stablecoins", "ethMetrics", "network", "macro"],
 };
 
