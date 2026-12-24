@@ -314,11 +314,24 @@ footer{background:#07101e;border-top:1px solid var(--border2);padding:48px 0 26p
 .ipc-cta{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--gold);margin-top:13px}
 .ipc-gauge{display:block;margin:4px auto 8px}
 
-/* ── header coming-soon product pill (Layeron) ── */
-.pill-soon{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;padding:5px 6px 5px 12px;border:1px solid var(--border);border-radius:999px;background:var(--card2);color:var(--text);white-space:nowrap;transition:border-color .18s}
-.pill-soon:hover{border-color:var(--gold)}
-.pill-soon-n{font-weight:700;letter-spacing:.02em}
-.pill-soon-b{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.28);border-radius:999px;padding:3px 8px}
+/* ── header Bitcoin halving countdown pill ── */
+.halv{position:relative;display:inline-flex;align-items:center;gap:8px;overflow:hidden;font-family:var(--mono);font-size:11px;line-height:1;padding:4px 13px 4px 8px;border:1px solid rgba(245,158,11,.3);border-radius:999px;background:var(--card2);color:var(--text);white-space:nowrap;text-transform:uppercase}
+/* The coin walks from the start of the track to today's progress, toward the halving mark. */
+.halv-track{--w:58px;position:relative;flex:none;width:var(--w);height:24px}
+.halv-track::before,.halv-fill{content:"";position:absolute;left:0;bottom:2px;height:2px;border-radius:2px}
+.halv-track::before{right:0;background:rgba(245,158,11,.2)}
+.halv-fill{width:calc(var(--p,0) * 100%);background:var(--gold)}
+.halv-coin{position:absolute;left:max(0px, calc(var(--p,0) * var(--w) - 9px));bottom:4px;width:18px;height:18px;animation:halvWalk 4s linear infinite}
+.halv-coin img{display:block;width:18px;height:18px;border-radius:50%;animation:halvHop .5s ease-in-out infinite}
+.halv-txt{display:flex;align-items:center;gap:12px}
+.halv-label{font-size:9px;letter-spacing:.12em;color:var(--text)}
+.halv-val{font-weight:700;letter-spacing:.04em;color:var(--gold)}
+.halv:not(.live) .halv-label{display:none}
+.halv-note{display:block;margin-top:7px;font-size:10.5px;color:var(--dim)}
+@keyframes halvWalk{0%{left:0}75%,100%{left:max(0px, calc(var(--p,0) * var(--w) - 9px))}}
+@keyframes halvHop{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-4px) rotate(14deg)}}
+@media (max-width:1150px){.hright .halv-txt{flex-direction:column;align-items:flex-start;gap:4px}}
+@media (prefers-reduced-motion:reduce){.halv-coin,.halv-coin img{animation:none}}
 
 @media (max-width:900px){
   .hero-grid,.outlook,.g2,.news-feat,.tci,.bmo-body{grid-template-columns:1fr}
@@ -382,7 +395,8 @@ html.mnav-open{overflow:hidden}
   .nav-burger{display:inline-flex}
   .hbar{gap:14px}
   .hright{gap:10px}
-  .hright .pill-soon{display:none}
+  .hright .halv{gap:6px;padding-right:10px;font-size:10.5px}
+  .hright .halv-track{--w:36px}
   .ticker{height:auto}
   .ticker-in{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:7px 16px}
   .ticker-in::-webkit-scrollbar{display:none}

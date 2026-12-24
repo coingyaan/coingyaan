@@ -71,6 +71,19 @@
     }).join('');
   }
 
+  // Bitcoin halving pill. Shows "Next halving" until a real block height arrives.
+  var HALVING =
+    '<span class="halv" title="Next Bitcoin halving at block 1,050,000">' +
+      '<span class="halv-track" aria-hidden="true">' +
+        '<i class="halv-fill"></i>' +
+        '<span class="halv-coin"><img src="/assets/logos/bitcoin.svg" alt="" width="18" height="18" /></span>' +
+      '</span>' +
+      '<span class="halv-txt">' +
+        '<span class="halv-label">BTC Halving</span>' +
+        '<strong class="halv-val">Next Halving</strong>' +
+      '</span>' +
+    '</span>';
+
   var HEADER =
     '<header>' +
       '<div class="wrap hbar">' +
@@ -81,7 +94,7 @@
         '<nav class="nav" aria-label="Primary">' + desktopNav() + '</nav>' +
         '<div class="hright">' +
           '<div class="search"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input placeholder="Search" aria-label="Search" /></div>' +
-          '<span class="pill-soon" title="Layeron coming soon"><span class="pill-soon-n">Layeron</span><span class="pill-soon-b">Coming Soon</span></span>' +
+          HALVING +
           '<button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>' +
         '</div>' +
       '</div>' +
@@ -96,7 +109,7 @@
       '</div>' +
       '<div class="mnav-search"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input placeholder="Search CoinGyaan" aria-label="Search" /></div>' +
       '<nav class="mnav-links" aria-label="Mobile">' + mobileGroups() + '</nav>' +
-      '<div class="mnav-foot"><span class="pill-soon" title="Layeron coming soon"><span class="pill-soon-n">Layeron</span><span class="pill-soon-b">Coming Soon</span></span></div>' +
+      '<div class="mnav-foot">' + HALVING + '<small class="halv-note">Estimate based on 10 minutes per block</small></div>' +
     '</aside>';
 
   var slot = document.getElementById('site-nav');
@@ -195,4 +208,40 @@
       closeMenu();
     }
   });
+
+  /* Halving countdown. Block height comes from mempool.space, kept for 10 minutes
+     in the browser. Days = blocks left x 10 minutes, so it is an estimate. */
+  var TARGET = 1050000, EPOCH = 210000, KEY = 'cg-btc-height';
+  function paintHalving(height) {
+    var left = TARGET - height;
+    var days = Math.round(left * 10 / 1440);
+    var text = '\u2248 ' + days + (days === 1 ? ' Day' : ' Days');
+    var tip = 'Estimate: about ' + days + ' days. ' + left.toLocaleString('en-US') + ' blocks left to block 1,050,000 at 10 minutes per block.';
+    Array.prototype.forEach.call(document.querySelectorAll('.halv'), function (el) {
+      el.classList.add('live');
+      el.title = tip;
+      el.setAttribute('aria-label', 'Bitcoin halving. ' + tip);
+      el.querySelector('.halv-val').textContent = text;
+      el.style.setProperty('--p', ((EPOCH - left) / EPOCH).toFixed(3));   // how far the coin walks
+    });
+  }
+  // Ignore anything that is not a believable height before the next halving.
+  function okHeight(h) { return h === Math.floor(h) && h > 975000 && h < TARGET; }
+  function loadHeight() {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    var age = saved ? Date.now() - saved.t : Infinity;
+    if (saved && okHeight(saved.h) && age < 6 * 3600e3) paintHalving(saved.h);
+    if (age < 600e3 || !window.fetch) return;
+    fetch('https://mempool.space/api/blocks/tip/height')
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (t) {
+        var h = Number(t);
+        if (!t || !okHeight(h)) return;
+        paintHalving(h);
+        try { localStorage.setItem(KEY, JSON.stringify({ h: h, t: Date.now() })); } catch (e) {}
+      })
+      .catch(function () {});
+  }
+  loadHeight();
 })();
