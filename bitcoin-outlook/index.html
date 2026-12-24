@@ -118,14 +118,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/coingyaan.css?v=bo3" />
+<link rel="stylesheet" href="/assets/css/coingyaan.css?v=bo4" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXY9ZZ543X"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DXY9ZZ543X');</script>
 <!-- IMAGE-TODO: dedicated Brand v1 hero illustration pending. Using Brand Hero v1 as fallback per Image & Brand Policy. -->
 </head>
 <body>
 <div id="site-nav"></div>
-<main class="wrap ol">
+<main class="wrap ol bo">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/intelligence/">Intelligence</a><span>/</span><span>Bitcoin Outlook</span></nav>
   <span class="page-eyebrow">Intelligence</span>
   <h1>Bitcoin Market Outlook <em class="gold-em">Today</em></h1>
@@ -159,28 +159,11 @@
     </div>
   </section>
 
-  <section class="ol-sec ol-chart" aria-label="Bitcoin price action and short term signals">
-    <div class="bc-head">
-      <div class="bc-title">
-        <h2>Bitcoin price action &amp; short-term signals</h2>
-        <p class="ol-sub">Real BTC price from the CoinGyaan primary market source. Switch the timeframe to see the exact period each CoinGyaan reading refers to. The chart shows price action and CoinGyaan intelligence interprets it.</p>
-      </div>
-      <div class="bc-controls">
-        <div class="bc-tz" data-cg="bc-tz" role="group" aria-label="Timezone"><button data-mode="local">Local</button><button data-mode="utc">UTC</button></div>
-        <button class="bc-reset" data-cg="bc-reset" type="button">Reset</button>
-        <span class="bc-ref">Daily reference &#183; 06:00 UTC</span>
-      </div>
-    </div>
-    <div class="bc-tabs" data-cg="bc-tabs">
-      <button data-tf="15m">15m</button><button data-tf="1h" class="on">1h</button><button data-tf="4h">4h</button><button data-tf="24h">24h</button>
-    </div>
-    <div class="bc-intel" data-cg="bc-intel"></div>
-    <div class="bc-chart-wrap"><div class="bc-chart" data-cg="bc-chart"></div><div class="bc-tip" data-cg="bc-tip" hidden></div></div>
-    <div class="ol-short">
-    <p class="ol-sub" style="margin-top:28px">A faster read across three intraday timeframes. Each one is computed on its own live candles with the same CoinGyaan trend and momentum method used above, independent of the 24 hour outlook. Shorter timeframes react quicker and carry more noise, so treat them as a tactical layer under the primary 24 hour view.</p>
+  <section class="ol-sec ol-chart ol-short" aria-label="Short term Bitcoin signals">
+    <h2>Short Term Signals</h2>
+    <p class="ol-sub">A faster read across three intraday timeframes, each computed on its own candles. Shorter timeframes carry more noise than the 24 hour view.</p>
     <div class="stf-grid" data-cg="p-short">
       <div class="ol-empty">Loading short term signals</div>
-    </div>
     </div>
   </section>
 
@@ -199,13 +182,13 @@
     <p>We pull free public market data from major exchanges then run it through our own engine. Trend comes from moving average structure. Momentum comes from RSI and MACD. Funding and open interest describe how leveraged traders are positioned. Volatility sets the expected range and shapes risk. Sentiment adds context. Each signal is scored and weighted, and the weights are transparent and shown above. The data providers can change over time but the interpretation is ours.</p>
     <h3>Why confidence matters as much as direction</h3>
     <p>A direction on its own can mislead. Confidence is earned here, not typed. It rises when the signals agree and are strong, and it falls when volatility is high or the signals conflict. That is why the outlook can read bullish with low confidence on a choppy day. Reading both together is the point.</p>
+  </section>
+
+  <section class="ol-sec bo-faq" aria-label="Frequently asked questions">
     <h2>Frequently asked questions</h2>
-    <h3>Is this financial advice?</h3>
-    <p>No. The Bitcoin Market Outlook is market analysis. It helps you assess the most probable short term direction. Some people may use it alongside prediction markets such as Polymarket or Kalshi but it remains analysis and not betting advice or financial advice. Always do your own research.</p>
-    <h3>How often does it update?</h3>
-    <p>The outlook refreshes every 5 minutes from live market data. The last updated time is shown at the top of the panel so you always know how fresh the reading is.</p>
-    <h3>What data does it use?</h3>
-    <p>Version 1 uses free public data including price, candles, volume, funding and open interest from major exchanges plus market dominance and a sentiment index. The architecture is built so premium data can be added later without changing what you see.</p>
+    <details><summary><h3>Is this financial advice?</h3></summary><p>No. The Bitcoin Market Outlook is market analysis. It helps you assess the most probable short term direction. Some people may use it alongside prediction markets such as Polymarket or Kalshi but it remains analysis and not betting advice or financial advice. Always do your own research.</p></details>
+    <details><summary><h3>How often does it update?</h3></summary><p>The outlook refreshes every 5 minutes from live market data. The last updated time is shown at the top of the panel so you always know how fresh the reading is.</p></details>
+    <details><summary><h3>What data does it use?</h3></summary><p>Version 1 uses free public data including price, candles, volume, funding and open interest from major exchanges plus market dominance and a sentiment index. The architecture is built so premium data can be added later without changing what you see.</p></details>
   </section>
   <section class="ol-sec ol-related" aria-label="Related intelligence">
     <h2>Related intelligence</h2>
@@ -235,7 +218,5 @@
 <script src="/assets/js/footer.js"></script>
 <script defer src="/assets/js/cg-time.js"></script>
 <script defer src="/assets/js/outlook-page.js?v=3"></script>
-<script defer src="/assets/js/vendor/lightweight-charts.standalone.js"></script>
-<script defer src="/assets/js/btc-chart.js?v=2"></script>
 </body>
 </html>

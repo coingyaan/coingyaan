@@ -17,6 +17,16 @@ function cfgFor(asset) {
   return { ...REFRESH, ...a }; // shared timings/kline from REFRESH, symbols/keys from asset
 }
 
+// Closes from the stored BTC candle series, only if saved in the last 30 minutes.
+async function storedCloses(env, tf) {
+  try {
+    const c = JSON.parse(await env.OUTLOOK_KV.get("candles:btc:v1"));
+    if (!((Date.now() - Date.parse(c.asOf)) / 1000 <= 1800)) return null;
+    const rows = c.tf[tf].candles;
+    return rows.length ? rows.map((r) => r[4]) : null;
+  } catch { return null; }
+}
+
 export async function refreshOutlook(env, asset = "btc") {
   const cfg = cfgFor(asset);
   if (!(await staleEnough(env, cfg.kvKey, cfg.refetchSeconds))) return { ok: true, skipped: true };
@@ -59,10 +69,13 @@ export async function refreshOutlook(env, asset = "btc") {
   // market; only 15m and 4h are fetched. Any failure leaves shortTerm null.
   if (asset === "btc") {
     try {
-      const [closes15m, closes4h] = await Promise.all([
+      let [closes15m, closes4h] = await Promise.all([
         getIntervalCloses(cfg.symbol, "15m", 150),
         getIntervalCloses(cfg.symbol, "4h", 150),
       ]);
+      // If a fresh fetch fails, use the candles already stored for this timeframe.
+      if (!closes15m) closes15m = await storedCloses(env, "15m");
+      if (!closes4h) closes4h = await storedCloses(env, "4h");
       outlook.shortTerm = computeShortTerm({
         closes15m,
         closes1h: market.closes1h,
