@@ -344,7 +344,7 @@ function articleHtml(article) {
     </header>
     <figure class="art-cover">${
       article.heroImage
-        ? `<img src="${esc(article.heroImage)}" alt="${esc(article.title)}" width="1200" height="630" />`
+        ? `<img src="${esc(article.heroImage)}" alt="${esc(article.heroAlt || article.title)}" width="1200" height="${article.heroHeight || 630}" />`
         : (cover.auto ? cover.heroSvg : `<img src="${esc(article.cover)}" alt="${esc(article.title)}" width="1200" height="630" />`)
     }</figure>
     <div class="art-content">
