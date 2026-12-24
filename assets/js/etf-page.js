@@ -74,6 +74,13 @@
   function tone(v) { return !has(v) || v === 0 ? "" : v > 0 ? "up" : "dn"; }
   function span(v, text) { return '<span class="' + tone(v) + '">' + text + "</span>"; }
   function flow(sel, m) { var el = q(sel); if (el) { el.textContent = money(m); el.className = (el.className.replace(/ ?\b(up|dn)\b/g, "") + " " + tone(m)).trim(); } }
+  // Longer windows say why they are empty and fill in once the records exist.
+  function longFlow(sel, m) {
+    var el = q(sel); if (!el) return;
+    el.classList.toggle("etfx-building", !has(m));
+    flow(sel, m);
+    if (!has(m)) el.textContent = "Building history";
+  }
   function shortDate(d) { return new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); }
   function longDate(d) { return new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); }
   function snapDay(v) { if (v == null) return null; var d = new Date(typeof v === "number" || /^\d+$/.test(v) ? Number(v) : v); return isNaN(d) ? null : d.toISOString().slice(0, 10); }
@@ -95,17 +102,18 @@
     // Latest net flow card
     flow("m-latest", m.latestNetFlowM);
     txt("m-latest-date", longDate(m.lastDate));
-    ["1d", "7d", "30d", "90d", "200d"].forEach(function (k) { flow("m-" + k, w["d" + k.replace("d", "")]); });
-    txt("m-cum", money(m.cumNetInflowM));
+    ["1d", "7d", "30d"].forEach(function (k) { flow("m-" + k, w["d" + k.replace("d", "")]); });
+    ["90d", "200d"].forEach(function (k) { longFlow("m-" + k, w["d" + k.replace("d", "")]); });
+    flow("m-cum", m.cumNetInflowM);
     txt("m-aum", size(m.totalNetAssetsM));
     var held = daily.length + " trading days of history, " + shortDate(daily[0].date) + " to " + longDate(m.lastDate);
-    txt("flow-foot", (w.d90 == null || w.d200 == null ? DASH + " means not enough history: " + held + ". " : "") +
+    txt("flow-foot", (w.d90 == null || w.d200 == null ? "Building history means there are not yet enough daily records: " + held + ". " : "") +
       "Fetched " + new Date(p.asOf).toISOString().slice(0, 16).replace("T", " ") + " UTC.");
 
     // Institutional demand card
     var dr = q("dem-read");
     if (dr) { dr.textContent = reading; dr.className = "etfx-r-" + reading.split(" ")[0].toLowerCase(); }
-    txt("dem-cum", money(m.cumNetInflowM));
+    flow("dem-cum", m.cumNetInflowM);
     txt("dem-aum", size(m.totalNetAssetsM));
     txt("dem-top", top && has(top.aumSharePct) ? top.ticker + " \u00b7 " + top.aumSharePct + "% of assets" : DASH);
     var obs = [];
@@ -240,7 +248,9 @@
       if (odd.length) parts.push("Different report date: " + odd.map(function (f) { return f.ticker + " (" + f.date + ")"; }).join(", ") + ".");
     });
     if (gone.length) parts.push("No verified records yet for " + joined(gone) + ".");
-    if (rows.length && !rows.some(function (r) { return has(r.price) || has(r.volume); })) parts.push("ETF price and daily volume are not in the stored data yet.");
+    var bare = assets.filter(function (a) { return a.funds.length && !a.funds.some(function (f) { return has(f.price) || has(f.volume); }); })
+      .map(function (a) { return a.sym; });
+    if (bare.length) parts.push("ETF price and daily volume for " + joined(bare) + " funds are not in the stored data yet.");
     if (note) note.textContent = parts.join(" ");
     txt("scope", "US spot " + joined(assets.map(function (a) { return NAMES[a.sym]; })) + " ETFs.");
     draw();
@@ -256,6 +266,12 @@
   };
   var WHY = { asset: "This chart shows Bitcoin only", cum: "No cumulative series", aum: "Daily asset values are not in the stored data yet" };
 
+  var SPAN = { "1M": "1 month", "3M": "3 months", "6M": "6 months", "1Y": "1 year" };
+  function whyOff(k, daily) {
+    return (k === "All" ? "Needs records back to the ETF launch." : "Needs " + SPAN[k] + " of daily records.") +
+      " Records held start " + longDate(daily[0].date) + ".";
+  }
+
   function renderChart(daily) {
     chartDaily = daily;
     var vw = q("views"), rg = q("ranges");
@@ -266,7 +282,7 @@
       });
       [].forEach.call(rg.children, function (b) {
         var k = b.getAttribute("data-range"), ok = E.rangeAvailable(daily, k);
-        b.disabled = !ok; b.title = ok ? "" : "Not enough history"; b.classList.toggle("on", ok && k === range);
+        b.disabled = !ok; b.title = ok ? "" : whyOff(k, daily); b.classList.toggle("on", ok && k === range);
       });
       drawMain();
     }
@@ -274,9 +290,10 @@
     rg.onclick = function (e) { var b = e.target.closest("button"); if (!b || b.disabled) return; range = b.getAttribute("data-range"); sync(); };
     var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(drawMain, 150); });
     sync();
-    var off = ["3M", "6M", "1Y", "All"].filter(function (k) { return !E.rangeAvailable(daily, k); });
+    var off = ["1M", "3M", "6M", "1Y"].filter(function (k) { return !E.rangeAvailable(daily, k); });
     txt("coverage", "History available: " + daily.length + " trading days, " + longDate(daily[0].date) + " to " + longDate(daily[daily.length - 1].date) + "." +
-      (off.length ? " " + off.join(", ") + " stay off because the source does not provide enough history. Nothing is filled in." : ""));
+      (off.length ? " Greyed periods (" + off.join(", ") + ") switch on once enough daily records have built up." : "") +
+      (E.rangeAvailable(daily, "All") ? "" : " All stays off until records reach back to the ETF launch.") + " Nothing is filled in.");
   }
 
   function nice(max) { var p = Math.pow(10, Math.floor(Math.log(max) / Math.LN10)), n = max / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 4 ? 4 : 10) * p; }
@@ -298,7 +315,7 @@
       lo = min - pad; hi = max + pad; ticks = [0, 1, 2, 3, 4].map(function (i) { return lo + (hi - lo) * i / 4; });
     }
     function y(v) { return T + (hi - v) / (hi - lo) * ph; }
-    var slot = pw / rows.length, bw = Math.max(2, Math.min(28, slot * 0.66));
+    var slot = pw / rows.length, bw = Math.max(1, Math.min(28, slot * 0.66));
     var out = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Bitcoin ETF ' + (view === "daily" ? "daily net flows" : view === "cum" ? "cumulative net flows" : "total net assets") + '">';
     ticks.forEach(function (v) {
       out += '<line x1="' + L + '" x2="' + (L + pw) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" class="' + (view === "daily" && v === 0 ? "etfx-zero" : "etfx-grid") + '"/>' +

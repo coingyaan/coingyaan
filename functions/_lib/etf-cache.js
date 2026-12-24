@@ -85,6 +85,21 @@ async function fetchDailyPrice() {
   })).filter((p) => Number.isFinite(p.close));
 }
 
+// The provider returns only about one month of daily history per call, so older
+// days already held are kept and new ones are added. Fresh values win. Old days
+// are kept only while the two ranges overlap, so the series never has a hole.
+const MAX_DAYS = 800;
+export function mergeHistory(fresh, held) {
+  const dates = fresh.map((r) => String(r.date)).sort();
+  if (!Array.isArray(held) || !held.length || !dates.length) return fresh;
+  if (dates[0] > held[held.length - 1].date) return fresh;
+  const usd = (m) => (typeof m === "number" ? Math.round(m * 1e6) : null);
+  const older = held.filter((d) => d.date < dates[0]).map((d) => ({
+    date: d.date, total_net_inflow: usd(d.netM), cum_net_inflow: usd(d.cumM), total_net_assets: usd(d.aumM),
+  }));
+  return older.concat(fresh).sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, MAX_DAYS);
+}
+
 async function readCached(env) {
   try { const s = await env.OUTLOOK_KV.get(REFRESH.kvKey); if (s) return JSON.parse(s); } catch { /* ignore */ }
   return null;
@@ -135,10 +150,16 @@ export async function refreshETF(env, opts) {
   const history = await fetchSummaryHistory(env);
   if (!history) return { ok: false, reason: "no ETF summary history" };
 
+  // If the stored record cannot be read, stop rather than overwrite its history.
+  let raw;
+  try { raw = await env.OUTLOOK_KV.get(REFRESH.kvKey); } catch { return { ok: false, reason: "cache read failed" }; }
+  let held = null;
+  try { held = raw ? JSON.parse(raw).daily : null; } catch { /* unreadable record: start again */ }
+
   const [list, price] = await Promise.all([fetchList(env), fetchDailyPrice()]);
   const funds = await fetchFunds(env, list || []);
 
-  const computed = computeEtf(history, funds, price);
+  const computed = computeEtf(mergeHistory(history, held), funds, price);
   if (!computed.available) return { ok: false, reason: computed.reason || "compute failed" };
 
   const payload = {
