@@ -121,7 +121,6 @@ var NEWS_TAGS = [
   { slug: "irs", name: "IRS" },
   { slug: "crypto-taxes", name: "Crypto Taxes" },
   { slug: "form-1099-da", name: "Form 1099-DA" },
-  { slug: "digital-assets", name: "Digital Assets" },
   { slug: "hmrc", name: "HMRC" },
   { slug: "carf", name: "CARF" },
   { slug: "dac8", name: "DAC8" },

@@ -22,7 +22,7 @@
           '<div class="f-about">' +
             '<a href="/" class="brand">' +
               '<img src="' + LOGO + '" alt="CoinGyaan" width="30" height="30" loading="lazy" decoding="async" />' +
-              '<span class="brand-txt"><strong>Coin<span>Gyaan</span></strong><span class="brand-tag">Crypto Intelligence</span></span>' +
+              '<span class="brand-txt"><strong>Coin<span>Gyaan</span></strong><span class="brand-tag">Bitcoin Intelligence</span></span>' +
             '</a>' +
             '<p>Helping investors make smarter crypto decisions through real time intelligence, data driven insights and original market analysis.</p>' +
           '</div>' +

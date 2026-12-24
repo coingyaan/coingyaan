@@ -103,7 +103,7 @@
     set("venue-note", "Share of tracked open interest." + (S.obs.length > 1 ? " 24h change needs a reading from both times." : " 24h change by exchange shows n/a until history is published."));
     var o = oiMove("24H"), p = priceMove("24H"), r = V.reading(o && o.pct, p);
     set("read-title", r || "Not enough data for a reading");
-    set("read-body", r ? "24h open interest " + pct(o.pct) + " and Bitcoin price " + pct(p) + ". " + o.note + ". This does not show which side opened or closed."
+    set("read-body", r ? "24h open interest " + pct(o.pct) + " and Bitcoin price " + pct(p) + ". " + o.note + "."
       : "A reading needs both a 24h open interest change and a 24h price change.");
   }
 

@@ -39,12 +39,12 @@ export function computeOpenInterest({ venues, change24hPct, history }) {
   }
 
   let note;
-  if (activity === "Building" || activity === "Rising") note = "New capital is entering derivatives. Rising interest often signals a building move.";
+  if (activity === "Building" || activity === "Rising") note = "Rising open interest means more contracts remain open. It can accompany increased market activity, but it does not reveal market direction or whether new capital is entering.";
   else if (activity === "Unwinding" || activity === "Falling") note = "Open interest is falling. Positions are being closed and leverage is leaving the market.";
   else note = "Open interest is steady. Positioning is holding without a clear build or unwind.";
 
   let interpretation;
-  if (activityTone === "up") interpretation = "Open interest is rising, which means new positions are being opened and fresh money is flowing into perpetual futures. Rising open interest confirms conviction behind the current move, though rising leverage also raises the risk of a sharp move if it reverses.";
+  if (activityTone === "up") interpretation = "Rising open interest means more contracts remain open. It can accompany increased market activity, but it does not reveal market direction or whether new capital is entering.";
   else if (activityTone === "down") interpretation = "Open interest is falling, which means positions are being closed and leverage is leaving the market. Falling open interest often accompanies the end of a move as traders take profit or cut risk.";
   else interpretation = "Open interest is roughly flat. Traders are neither piling in nor stepping out in size, which lines up with a market waiting for a catalyst.";
 

@@ -279,15 +279,17 @@ for (const cat of CATS) {
 }
 
 /* sitemap-guides.xml: hub once mature + published guides */
-const now = new Date().toISOString().slice(0, 10);
+/* lastmod is the newest guide date behind each URL, not the build date */
+const latest = (list) => list.map((g) => g.updated || g.date).sort().pop();
+const listed = (url, list) => ({ url, mod: latest(list) });
 const smUrls = [
-  ...(published.length >= MATURITY ? [SITE + "/guides/"] : []),
-  ...CATS.filter((c) => published.filter((g) => (g.category || "") === c.slug).length >= MATURITY).map((c) => `${SITE}/guides/${c.slug}/`),
-  ...published.map((g) => `${SITE}/guides/${g.slug}/`),
+  ...(published.length >= MATURITY ? [listed(SITE + "/guides/", published)] : []),
+  ...CATS.map((c) => [c, published.filter((g) => (g.category || "") === c.slug)]).filter(([, l]) => l.length >= MATURITY).map(([c, l]) => listed(`${SITE}/guides/${c.slug}/`, l)),
+  ...published.map((g) => listed(`${SITE}/guides/${g.slug}/`, [g])),
 ];
 fs.writeFileSync(path.join(ROOT, "sitemap-guides.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  smUrls.map((u) => `  <url><loc>${u}</loc><lastmod>${now}</lastmod></url>`).join("\n") +
+  smUrls.map((u) => `  <url><loc>${u.url}</loc><lastmod>${u.mod}</lastmod></url>`).join("\n") +
   `\n</urlset>\n`);
 console.log("sitemap-guides.xml (" + smUrls.length + " urls)");
 console.log(n + " guide page(s), " + published.length + " published, " + (n - published.length) + " draft");

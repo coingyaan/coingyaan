@@ -394,7 +394,7 @@ for (const t of NEWS_TAGS) {
     title: `${t.name} | CoinGyaan News & Intelligence`, desc: `All CoinGyaan analysis and headlines tagged ${t.name}.`,
     url: `${SITE}/news/tag/${t.slug}/`, heading: t.name, sub: `Every CoinGyaan Intelligence article and headline tagged ${t.name}.`,
     articles: published.filter((a) => a.tags.includes(t.slug)), crumbLabel: t.name,
-    robots: matureRobots(published.filter((a) => a.tags.includes(t.slug)).length),
+    robots: "noindex, follow",
   }));
 }
 /* author profile pages at /authors/{slug}/ */
@@ -442,17 +442,18 @@ for (const key of Object.keys(NEWS_AUTHORS)) {
 console.log(Object.keys(NEWS_AUTHORS).length + " author profile pages at /authors/");
 
 /* sitemap-news.xml */
-const now = new Date().toISOString().slice(0, 10);
+/* lastmod is the newest article date behind each URL, not the build date */
+const latest = (list) => list.map((a) => a.updated || a.date).sort().pop();
+const listed = (url, list) => ({ url, mod: latest(list) });
 const smUrls = [
-  `${SITE}/news/`,
-  ...NEWS_CATEGORIES.filter((c) => published.filter((a) => a.category === c.slug).length >= MATURITY).map((c) => `${SITE}/news/${c.slug}/`),
-  ...NEWS_TAGS.filter((t) => published.filter((a) => a.tags.includes(t.slug)).length >= MATURITY).map((t) => `${SITE}/news/tag/${t.slug}/`),
-  ...Object.keys(NEWS_AUTHORS).filter((k) => (authorArticles[k] || []).length >= MATURITY).map((k) => `${SITE}/authors/${NEWS_AUTHORS[k].slug}/`),
-  ...published.map((a) => `${SITE}/news/${a.slug}/`),
+  listed(`${SITE}/news/`, published),
+  ...NEWS_CATEGORIES.map((c) => [c, published.filter((a) => a.category === c.slug)]).filter(([, l]) => l.length >= MATURITY).map(([c, l]) => listed(`${SITE}/news/${c.slug}/`, l)),
+  ...Object.keys(NEWS_AUTHORS).filter((k) => (authorArticles[k] || []).length >= MATURITY).map((k) => listed(`${SITE}/authors/${NEWS_AUTHORS[k].slug}/`, authorArticles[k])),
+  ...published.map((a) => listed(`${SITE}/news/${a.slug}/`, [a])),
 ];
 fs.writeFileSync(path.join(ROOT, "sitemap-news.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  smUrls.map((u) => `  <url><loc>${u}</loc><lastmod>${now}</lastmod></url>`).join("\n") +
+  smUrls.map((u) => `  <url><loc>${u.url}</loc><lastmod>${u.mod}</lastmod></url>`).join("\n") +
   `\n</urlset>\n`);
 console.log("sitemap-news.xml (" + smUrls.length + " urls)");
 

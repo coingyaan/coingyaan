@@ -89,7 +89,7 @@
       '<div class="wrap hbar">' +
         '<a href="/" class="brand">' +
           '<img src="' + LOGO + '" alt="CoinGyaan" width="30" height="30" />' +
-          '<span class="brand-txt"><strong>Coin<span>Gyaan</span></strong><span class="brand-tag">Crypto Intelligence</span></span>' +
+          '<span class="brand-txt"><strong>Coin<span>Gyaan</span></strong><span class="brand-tag">Bitcoin Intelligence</span></span>' +
         '</a>' +
         '<nav class="nav" aria-label="Primary">' + desktopNav() + '</nav>' +
         '<div class="hright">' +
