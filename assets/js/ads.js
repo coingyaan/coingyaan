@@ -134,11 +134,11 @@
     place(document.querySelector('[data-cg-ad="home-outlook"]'), "fill", SLOTS.homeOutlook, "home");
   }
 
-  /* ---------- Data pages: one unit below the main block, one further down ---------- */
+  /* ---------- Data pages: one unit below the main block, one or two further down ---------- */
   var DATA_PAGES = [
     [/^\/open-interest\/$/, [".oix-main", "after"], ['[data-cg="who-sec"]', "after"]],
     [/^\/etf-flows\/$/, [".etfx-duo", "after"], ['[data-cg="product"] > section.ol-sec', "after"]],
-    [/^\/funding-rate\/$/, ["main .ol-panel", "after"], ["main .ol-prose", "before"]],
+    [/^\/funding-rate\/$/, ["main .ol-panel", "after"], ['main section[aria-label="Open interest weighted funding"]', "before"], ["main .ol-prose", "after"]],
     [/^\/fear-greed-index\/$/, ["main .fg-hero", "after"], ["main .ol-prose", "before"]],
     [/^\/bitcoin-outlook\/$/, ["main .ol-panel", "after"], ["main .ol-chart", "after"]],
     [/^\/markets\/[a-z]+\/$/, ["main .ol-panel", "after"], ["main .ol-prose", "before"]]
@@ -148,6 +148,7 @@
       if (!d[0].test(path)) return;
       place(document.querySelector(d[1][0]), d[1][1], SLOTS.homeTop, "home");
       place(document.querySelector(d[2][0]), d[2][1], SLOTS.homeOutlook, "home");
+      if (d[3]) place(document.querySelector(d[3][0]), d[3][1], SLOTS.articleInline, "inline");
     });
   }
 

@@ -21,14 +21,14 @@
     var val = m.value != null ? esc(m.value) : '<span class="mc-flat">Unavailable</span>';
     var change = m.change != null ? '<span class="' + dirClass(m.dir) + '">' + esc(m.change) + '</span>' : '<span class="mc-flat">--</span>';
     var fresh = '<span class="mc-fresh ' + (m.fresh || "unavailable") + '">' + (m.fresh === "current" ? "current" : m.fresh === "delayed" ? "delayed" : "n/a") + '</span>';
-    return "<tr><td>" + esc(m.label) + "</td><td>" + val + "</td><td>" + change + "</td><td>" + esc(m.obs || "--") + " " + fresh + '</td><td class="mc-src">' + esc(m.source || "") + "</td></tr>";
+    return "<tr><td>" + esc(m.label) + "</td><td>" + val + "</td><td>" + change + "</td><td>" + esc(m.obs || "--") + " " + fresh + "</td></tr>";
   }
 
   function apply(p) {
     stamp(p);
     var tb = q("macro-rows");
     if (!p || !p.data || !Array.isArray(p.data.metrics)) {
-      if (tb) tb.innerHTML = '<tr><td colspan="5" class="ol-empty">Macroeconomic data is unavailable right now.</td></tr>';
+      if (tb) tb.innerHTML = '<tr><td colspan="4" class="ol-empty">Macroeconomic data is unavailable right now.</td></tr>';
       return;
     }
     var rows = p.data.metrics.slice();
@@ -48,7 +48,7 @@
   function load() {
     fetch("/api/macro", { headers: { accept: "application/json" } })
       .then(function (r) { return r.json(); }).then(apply)
-      .catch(function () { stamp(null); var tb = q("macro-rows"); if (tb) tb.innerHTML = '<tr><td colspan="5" class="ol-empty">Macroeconomic data is unavailable right now.</td></tr>'; });
+      .catch(function () { stamp(null); var tb = q("macro-rows"); if (tb) tb.innerHTML = '<tr><td colspan="4" class="ol-empty">Macroeconomic data is unavailable right now.</td></tr>'; });
   }
   if (document.readyState !== "loading") load();
   else document.addEventListener("DOMContentLoaded", load);

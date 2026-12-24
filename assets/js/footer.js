@@ -62,7 +62,7 @@
         '<div class="f-bot">' +
           '<div>' +
             '<p>&copy; ' + YEAR + ' CoinGyaan. All Rights Reserved.</p>' +
-            '<p style="margin-top:5px">Real time market data provided by CoinGecko and Binance.</p>' +
+            '<p style="margin-top:5px">Real time market data provided by CoinGecko and <a href="https://coinalyze.net" target="_blank" rel="noopener">Coinalyze</a>.</p>' +
           '</div>' +
           '<div style="display:flex;gap:20px;align-items:center">' +
             '<div style="display:flex;gap:14px;flex-wrap:wrap">' +

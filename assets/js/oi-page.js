@@ -237,15 +237,14 @@
       times.forEach(function (t) { if (Math.abs(X(t) - px) < Math.abs(X(best) - px)) best = t; });
       el.querySelector(".oix-cross").setAttribute("d", "M" + X(best) + " " + T + "V" + (Ht - B)); show(best);
     });
-    set("chart-foot", d.priceOnly ? "Price source: CoinGyaan BTC candles. Open interest is never estimated to fill the chart."
+    set("chart-foot", d.priceOnly ? "Open interest is never estimated to fill the chart."
       : (S.unit === "BTC" ? "BTC figures are the dollar value divided by the Bitcoin price recorded in the same hourly reading. " : "") +
-        "History starts " + when(Date.parse(d.first.t)) + (S.market ? ". Open interest and price data: Coinalyze." : ". Price and venue values in a reading are not captured at the same instant."));
+        "History starts " + when(Date.parse(d.first.t)) + (S.market ? "." : ". Price and venue values in a reading are not captured at the same instant."));
   }
 
   function renderSource() {
     var el = document.querySelector(".oix-scope"); if (!el || !S.market) return;
-    el.innerHTML = "Tracked means BTC futures on " + esc(names().join(", ")) + ". It is not market wide open interest. CME, Bitget, Gate, MEXC and other exchanges are not included. " +
-      'Data: <a href="https://coinalyze.net" target="_blank" rel="noopener">Coinalyze</a>.';
+    el.innerHTML = "Tracked means BTC futures on " + esc(names().join(", ")) + ". It is not market wide open interest. CME, Bitget, Gate, MEXC and other exchanges are not included.";
   }
   function render() { renderSource(); renderKpis(); renderSide(); renderVersus(); renderWho(); draw(); }
 

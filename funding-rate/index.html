@@ -119,67 +119,108 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/coingyaan.css" />
+<link rel="stylesheet" href="/assets/css/funding-rate.css?v=2" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXY9ZZ543X"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DXY9ZZ543X');</script>
 <!-- IMAGE-TODO: dedicated Brand v1 hero illustration pending. Using Brand Hero v1 as fallback per Image & Brand Policy. -->
 </head>
 <body>
 <div id="site-nav"></div>
-<main class="wrap ol">
+<main class="wrap ol frx">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/intelligence/">Intelligence</a><span>/</span><span>Funding Rate</span></nav>
   <span class="page-eyebrow">Intelligence</span>
   <h1>Bitcoin Funding Rate <em class="gold-em">Today</em></h1>
-  <p class="page-lead">Live perpetual funding across major venues, with the CoinGyaan read on how leverage is positioned and what it implies. This is market analysis, not financial advice.</p>
+  <p class="page-lead">Live perpetual funding across major venues, with the CoinGyaan read on how leverage is positioned and what it implies.</p>
 
-  <section class="ol-panel" aria-label="Current funding">
-    <div class="ol-phd">
-      <span class="ol-phd-t"><i class="dot"></i>CoinGyaan Funding · BTC</span>
-      <span class="bmo-live" data-cg="fr-stamp"><i class="dot"></i>Loading live data</span>
-    </div>
-    <div class="ol-verdict">
-      <div class="ol-vmain">
-        <div class="ol-big" data-cg="fr-rate">--<b>%</b></div>
-        <div class="bmo-cap">Average funding rate, next 8 hours</div>
-        <div class="ol-dir" data-cg="fr-bias">Reading the market</div>
-        <p class="bmo-note" data-cg="fr-interp">Fetching funding across venues.</p>
-        <div class="ipc-split" style="margin-top:18px"><i data-cg="fr-split-long" style="width:50%;background:var(--green)"></i><i data-cg="fr-split-short" style="width:50%;background:var(--red)"></i></div>
-        <div class="bias-legend"><span class="up" data-cg="fr-leg-long">Long 50%</span><span class="down" data-cg="fr-leg-short">Short 50%</span></div>
-      </div>
-      <div class="ol-vmeta">
-        <div class="ol-metric"><span class="m">Market bias</span><span class="v"><i class="st st-amber" data-cg="fr-bias-st">--</i></span></div>
-        <div class="ol-metric"><span class="m">Positioning</span><span class="v" data-cg="fr-positioning">--</span></div>
-        <div class="ol-metric"><span class="m">Crowding</span><span class="v"><i class="st st-amber" data-cg="fr-crowding">--</i></span></div>
-        <div class="ol-metric"><span class="m">Annualized</span><span class="v" data-cg="fr-annual">--</span></div>
-      </div>
-    </div>
-    <p class="bmo-disc">Funding is a positioning signal, not a price prediction. Not financial advice.</p>
+  <span class="frx-live" data-cg="stamp">Loading live data</span>
+  <section class="frx-kpis" aria-label="Bitcoin funding overview">
+    <div><div class="frx-kk">Current funding rate</div><div class="frx-kv na" data-cg="k-now">--</div><div class="frx-kn" data-cg="n-now"></div></div>
+    <div><div class="frx-kk">Annualized funding rate</div><div class="frx-kv na" data-cg="k-apr">--</div><div class="frx-kn" data-cg="n-apr"></div></div>
+    <div><div class="frx-kk">7 day average</div><div class="frx-kv na" data-cg="k-d7">--</div><div class="frx-kn" data-cg="n-d7"></div></div>
+    <div><div class="frx-kk">30 day average</div><div class="frx-kv na" data-cg="k-d30">--</div><div class="frx-kn" data-cg="n-d30"></div></div>
   </section>
 
-  <section class="ol-sec">
-    <h2>Funding by venue</h2>
-    <p class="ol-sub">The 8 hour rate on each exchange and its annualized equivalent. We average the venues that respond, so one exchange being down does not skew the read.</p>
-    <div class="ol-tablewrap"><table class="ol-table"><thead><tr><th>Venue</th><th>Funding (8h)</th><th>Annualized</th><th>Lean</th></tr></thead><tbody data-cg="fr-venues"><tr><td colspan="4" class="ol-empty">Loading venues</td></tr></tbody></table></div>
+  <div class="frx-main ol-panel">
+      <section class="frx-box" aria-label="Bitcoin funding rate history">
+        <h2>Bitcoin Funding Rate History</h2>
+        <p class="frx-note">Simple average of the exchanges reporting, per 8 hours.</p>
+        <div class="frx-ctl" data-chart="main"><div class="frx-seg"><button type="button" data-range="24H">24H</button><button type="button" data-range="7D">7D</button><button type="button" data-range="30D">30D</button><button type="button" data-range="90D">90D</button><button type="button" data-range="1Y">1Y</button><button type="button" data-range="3Y">3Y</button><button type="button" data-range="All">All</button></div><div class="frx-seg"><button type="button" class="on" data-price>BTC price</button></div><div class="frx-seg"><button type="button" class="on" data-unit="8h">Per 8h</button><button type="button" data-unit="year">A year</button></div></div>
+        <div class="frx-legend"><span><i style="background:var(--green)"></i>Positive funding</span><span><i style="background:var(--red)"></i>Negative funding</span><span><i style="background:#f5c542"></i>Bitcoin price (right axis)</span></div>
+        <div class="frx-hover" data-cg="hover-main"></div>
+        <div data-cg="chart-main"><div class="frx-empty">Loading history</div></div>
+        <div class="frx-stats" data-cg="stats"></div>
+        <p class="frx-note" data-cg="foot-main"></p>
+      </section>
+      <section class="frx-box" aria-label="Funding by exchange">
+        <h2>Funding by Exchange</h2>
+        <p class="frx-note">Current BTC perpetual funding, highest first.</p>
+        <div class="frx-th"><span>Exchange</span><span>Per 8h</span><span>A year</span></div>
+        <ul class="frx-list" data-cg="venues"><li class="off"><span>Loading exchanges</span></li></ul>
+        <p class="frx-note" data-cg="venue-note"></p>
+      </section>
+  </div>
+
+  <div class="frx-pair">
+    <section class="frx-box" aria-label="Highest Bitcoin funding"><h2>Highest Funding</h2><div data-cg="hi"><div class="frx-kv na">--</div></div></section>
+    <section class="frx-box" aria-label="Lowest Bitcoin funding"><h2>Lowest Funding</h2><div data-cg="lo"><div class="frx-kv na">--</div></div></section>
+  </div>
+  <p class="frx-note frx-gap" data-cg="spread"></p>
+
+  <section class="frx-box frx-sec" aria-label="Exchange funding details">
+    <div class="frx-head"><h2>Exchange Details</h2><div class="frx-seg"><button type="button" class="on" data-book="exchanges">USDT and USD margined</button><button type="button" data-book="coin">Coin margined</button></div></div>
+    <p class="frx-note" data-cg="next"></p>
+    <div class="frx-scroll"><table class="frx-table" data-cg="table"></table></div>
+    <p class="frx-note" data-cg="table-note"></p>
   </section>
 
-    <section class="ol-sec" style="text-align:center;padding-top:8px">
-    <a class="btn btn-ghost btn-lg" href="/news/">Explore CoinGyaan News &#8594;</a>
+  <section class="frx-box frx-sec" aria-label="Open interest weighted funding">
+    <h2>BTC Open Interest-Weighted Funding Rate</h2>
+    <p class="frx-note">Each venue counts in proportion to its Bitcoin open interest, so larger markets have more influence on this figure. It is separate from the simple average above and only uses exchanges with both readings. Gate.io, Aster and Lighter have no open interest figure here.</p>
+    <div style="margin-top:12px"><div class="frx-kv na" data-cg="oiw-now">--</div><div class="frx-kn" data-cg="oiw-note"></div></div>
+    <div class="frx-ctl" data-chart="oiw"><div class="frx-seg"><button type="button" data-range="24H">24H</button><button type="button" data-range="7D">7D</button><button type="button" data-range="30D">30D</button><button type="button" data-range="90D">90D</button><button type="button" data-range="1Y">1Y</button><button type="button" data-range="3Y">3Y</button><button type="button" data-range="All">All</button></div><div class="frx-seg"><button type="button" class="on" data-price>BTC price</button></div><div class="frx-seg"><button type="button" class="on" data-unit="8h">Per 8h</button><button type="button" data-unit="year">A year</button></div></div>
+        <div class="frx-legend"><span><i style="background:var(--green)"></i>Positive funding</span><span><i style="background:var(--red)"></i>Negative funding</span><span><i style="background:#f5c542"></i>Bitcoin price (right axis)</span></div>
+    <div class="frx-hover" data-cg="hover-oiw"></div>
+    <div data-cg="chart-oiw"><div class="frx-empty">Loading history</div></div>
+    <p class="frx-note" data-cg="foot-oiw"></p>
   </section>
 
   <section class="ol-sec ol-prose">
-    <h2>How to read the funding rate</h2>
-    <p>Perpetual futures use funding to keep their price tied to spot. When funding is positive, longs pay shorts, which tells you traders are leaning long and are willing to pay to hold that exposure. When funding is negative, shorts pay longs, so the lean is bearish. The size of the rate tells you how strong the lean is.</p>
-    <h3>Why crowding matters</h3>
-    <p>Funding is most useful at the extremes. Very high positive funding means the long side is crowded and paying a lot to stay in, which often precedes a sharp unwind if price stalls. Very negative funding means shorts are crowded, which can set up a squeeze higher. Balanced funding near zero suggests no strong positioning either way.</p>
-    <h3>The CoinGyaan approach</h3>
-    <p>We pull funding from several venues, average the ones that respond and translate the number into a plain read: the bias, who is paying whom, and whether leverage looks crowded. The annualized figure shows what the current rate would cost or pay over a year if it held. The venues can change and the interpretation is ours.</p>
-    <h2>Frequently asked questions</h2>
-    <h3>What is a funding rate?</h3>
-    <p>It is a periodic payment between long and short holders of a perpetual future that keeps the contract price close to spot. Positive means longs pay shorts, negative means shorts pay longs.</p>
-    <h3>Is positive funding bullish?</h3>
-    <p>It reflects bullish positioning, but very high positive funding can be a caution sign because crowded longs are prone to sharp unwinds. Read it together with price and open interest.</p>
-    <h3>How often does it update?</h3>
-    <p>This page refreshes every 5 minutes. Venues typically settle funding every 8 hours.</p>
-    <p class="ol-final">CoinGyaan provides market intelligence and educational analysis. Nothing here is financial advice. Cryptocurrency is volatile and you can lose money. Make your own decisions.</p>
+    <h2>What Is Funding Rate?</h2>
+    <p>A perpetual future is a futures contract with no expiry date. Because it never settles against the spot price on a set day, exchanges use funding to keep the two close.</p>
+    <p>Funding is a payment that passes between traders who hold long positions and traders who hold short positions. It is charged on the size of the position at each settlement time. Many large venues settle every 8 hours and some settle every hour.</p>
+    <p>A positive rate means the perpetual has been trading above spot and longs pay shorts. A negative rate means it has been trading below spot and shorts pay longs.</p>
+    <p>Most venues build the rate from two parts: the premium of the perpetual over spot and a small fixed interest component. Each exchange also sets its own limits on how high or low it can go.</p>
+    <h2>How to Read the Funding Rate?</h2>
+    <ul class="frx-note" style="font-size:14px;line-height:1.9;max-width:720px;padding-left:18px">
+      <li><strong>Positive funding:</strong> longs pay shorts.</li>
+      <li><strong>Negative funding:</strong> shorts pay longs.</li>
+      <li><strong>Rising positive funding</strong> can point to growing demand for leveraged long exposure.</li>
+      <li><strong>Extremely positive funding</strong> can point to crowded long positioning.</li>
+      <li><strong>Deeply negative funding</strong> can point to crowded short positioning.</li>
+      <li>Funding alone does not set market direction or guarantee a reversal.</li>
+      <li>Read it next to Bitcoin price and <a href="/open-interest/">open interest</a>.</li>
+    </ul>
+  </section>
+
+  <section class="ol-sec" style="text-align:center;padding-top:8px">
+    <a class="btn btn-ghost btn-lg" href="/news/">Explore CoinGyaan News &#8594;</a>
+  </section>
+
+  <section class="frx-box frx-sec" aria-label="Frequently asked questions">
+    <h2>Bitcoin funding rate FAQ</h2>
+    <div class="frx-faq">
+      <div><h3>What is the Bitcoin funding rate?</h3><p>It is a periodic payment between long and short holders of a perpetual future that keeps the contract price close to spot. Positive means longs pay shorts, negative means shorts pay longs.</p></div>
+      <div><h3>What is a normal Bitcoin funding rate?</h3><p>Around 0.01% per 8 hours is a common baseline on large venues because of the built in interest component. That is about 10.95% a year. Readings far above or below it show stronger demand on one side.</p></div>
+      <div><h3>Why do longs pay shorts?</h3><p>When the perpetual trades above spot, demand to be long is stronger. Positive funding makes holding a long cost more and rewards the short side, which pulls the contract back toward spot.</p></div>
+      <div><h3>What does negative Bitcoin funding mean?</h3><p>Shorts are paying longs. It usually means the perpetual is trading below spot and demand for leveraged short exposure is stronger.</p></div>
+      <div><h3>How often is Bitcoin funding settled?</h3><p>Binance, Bybit, OKX and most large exchanges settle BTC perpetual funding every 8 hours in normal conditions. Hyperliquid, dYdX, Kraken and Lighter settle every hour. This page shows every rate on an 8 hour basis.</p></div>
+      <div><h3>How is the annualized funding rate calculated?</h3><p>The 8 hour rate is multiplied by 3 periods a day and by 365 days. It is not compounded and it assumes the current rate stays the same, which it rarely does.</p></div>
+      <div><h3>What is OI-weighted funding?</h3><p>It is an average of venue funding rates where each venue counts in proportion to its open interest, so larger markets have more influence.</p></div>
+      <div><h3>Does high positive funding mean Bitcoin will fall?</h3><p>No. High positive funding can show that long positions are crowded, which raises the risk of a sharp unwind. Price can still keep rising. Funding alone does not set direction.</p></div>
+      <div><h3>Why can funding rates differ between exchanges?</h3><p>Each exchange has its own traders, price index, formula, limits and settlement times, so the gap between the perpetual and spot is not the same everywhere.</p></div>
+      <div><h3>Is positive funding bullish?</h3><p>It reflects bullish positioning, but very high positive funding can be a caution sign because crowded longs are prone to sharp unwinds. Read it together with price and open interest.</p></div>
+      <div><h3>How often does the funding rate update?</h3><p>This page refreshes every 5 minutes and venues typically settle funding every 8 hours.</p></div>
+    </div>
   </section>
   <section class="ol-sec ol-related" aria-label="Related intelligence">
     <h2>Related intelligence</h2>
@@ -204,6 +245,6 @@
 <div id="site-footer"></div>
 <script src="/assets/js/nav.js"></script>
 <script src="/assets/js/footer.js"></script>
-<script defer src="/assets/js/funding-page.js"></script>
+<script defer src="/assets/js/funding-page.js?v=4"></script>
 </body>
 </html>

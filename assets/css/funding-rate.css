@@ -1,0 +1,81 @@
+/* CoinGyaan · Funding Rate page only. Everything is scoped under .frx. */
+.frx{max-width:1180px;padding-left:20px;padding-right:20px}
+.frx .up{color:var(--green)} .frx .down{color:var(--red)} .frx .na{color:var(--dim)}
+.frx-live{display:block;text-align:right;font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:6px} .frx-live.late{color:var(--amber)}
+.frx-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.frx .frx-kpis{padding:0;margin:0}
+.frx-kpis>div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+.frx-kk{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.frx-kv{font-family:var(--mono);font-size:26px;font-weight:800;line-height:1.2}
+.frx-kv.na{font-size:15px;font-weight:600;padding:5px 0}
+.frx-kn{font-size:11.5px;color:var(--dim);line-height:1.5;margin-top:8px}
+/* .ol-panel is kept on the chart row so the existing ad placement still finds it. */
+.frx .frx-main.ol-panel{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start;background:none;border:0;border-radius:0;overflow:visible;margin:14px 0 0}
+.frx .frx-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;min-width:0;margin:0}
+.frx .frx-sec{margin-top:14px}
+.frx-box h2{font-size:16px;font-weight:700;margin:0 0 4px}
+.frx-note{font-size:12px;color:var(--dim);line-height:1.6;margin:0}
+.frx-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.frx-ctl{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 8px}
+.frx-seg{display:inline-flex;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:3px}
+.frx-seg button{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted);background:none;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
+.frx-seg button.on{background:var(--border);color:var(--text)}
+.frx-seg button:disabled{color:var(--dimmer);cursor:not-allowed;opacity:.55}
+.frx-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.frx-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.frx-hover{font-family:var(--mono);font-size:11px;color:var(--muted);margin:8px 0;min-height:17px}
+.frx svg{display:block;max-width:100%;touch-action:pan-y}
+.frx svg text{font-family:var(--mono);font-size:10px;fill:var(--dim)}
+.frx-grid{stroke:var(--border2);stroke-width:1;fill:none}
+.frx-zero{stroke:var(--muted);stroke-width:1;fill:none}
+.frx-cross{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.frx-empty{display:grid;place-items:center;height:220px;color:var(--dim);font-size:13px}
+.frx-list{list-style:none;margin:10px 0 10px;padding:0}
+.frx-list li{display:grid;grid-template-columns:minmax(0,1fr) 78px 70px;gap:8px;align-items:center;padding:10px 6px 0;font-size:13px;border-radius:8px}
+.frx-list li.mark{background:var(--card2)}
+.frx-list small{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-left:8px}
+.frx-list b,.frx-list em{font-family:var(--mono);font-style:normal;text-align:right;font-size:12px}
+.frx-list u{grid-column:1/-1;display:block;height:3px;text-decoration:none;border-radius:2px}
+.frx-list u u{height:3px;background:var(--muted)} .frx-list u u.up{background:var(--green)} .frx-list u u.down{background:var(--red)}
+.frx-list li.off{grid-template-columns:auto 1fr;color:var(--dim);padding-bottom:8px}
+.frx-list li.off em{font-family:inherit}
+
+.frx-th{display:grid;grid-template-columns:minmax(0,1fr) 78px 70px;gap:8px;padding:0 6px;margin-top:12px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+.frx-th span+span{text-align:right}
+.frx .ol-prose h2{margin-top:28px}
+.frx-faq{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.frx-faq h3{margin:16px 0 6px;font-size:14px}
+.frx-faq p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+@media(max-width:1040px){.frx-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.frx .frx-main.ol-panel{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  .frx{padding-left:14px;padding-right:14px}
+  .frx-kpis{gap:8px}
+  .frx-kpis>div{padding:12px}
+  .frx-kv{font-size:20px} .frx-kv.na{font-size:13px}
+  .frx .frx-box{padding:13px}
+  .frx-faq{grid-template-columns:minmax(0,1fr)}
+}
+.frx-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}
+.frx-stats:empty{display:none}
+.frx-stats div{background:var(--card2);border-radius:8px;padding:9px}
+.frx-stats span,.frx-stats em{display:block;font-style:normal;font-size:10px;color:var(--dim);line-height:1.5}
+.frx-stats b{display:block;font-family:var(--mono);font-size:13px;margin:3px 0}
+.frx-list i{display:block;font-style:normal;font-size:10px;color:var(--dim)}
+.frx .frx-extra{margin-bottom:8px}
+@media(max-width:640px){.frx-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.frx-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.frx .frx-pair section{padding:16px}
+.frx-who{font-size:15px;font-weight:700;margin-top:6px}
+.frx-pair ol{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--border)}
+.frx-pair li{display:flex;justify-content:space-between;font-size:12px;padding:7px 0 0;color:var(--muted)}
+.frx-pair li b{font-family:var(--mono)}
+.frx .frx-gap{margin:10px 0 0}
+.frx-scroll{overflow-x:auto;margin:10px 0}
+.frx-table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+.frx-table th,.frx-table td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--border)}
+.frx-table thead th{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.frx-table tr>*:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+.frx-table td{font-family:var(--mono)}
+.frx .frx-list li{padding-top:7px}
+.frx .frx-list li.off{padding-bottom:4px}
+@media(max-width:640px){.frx-pair{grid-template-columns:minmax(0,1fr)}}
