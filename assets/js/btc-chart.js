@@ -123,7 +123,8 @@
     var host = q("bc-intel"); if (!host) return;
     var o = state.outlook, tf = state.tf, dir, upside, confLabel, ok = true;
     if (tf === "24h") {
-      if (!o || o.upsideProbability == null) ok = false; else { dir = o.direction; upside = o.upsideProbability; confLabel = o.confidenceLabel; }
+      var od = o && o.data;
+      if (!od || od.upsideProbability == null) ok = false; else { dir = od.direction; upside = od.upsideProbability; confLabel = od.confidenceLabel; }
     } else {
       var fr = o && o.shortTerm && o.shortTerm.frames ? o.shortTerm.frames.filter(function (f) { return f.tf === tf; })[0] : null;
       if (!fr || !fr.available) ok = false; else { dir = fr.direction; upside = fr.upside; confLabel = fr.confidenceLabel; }

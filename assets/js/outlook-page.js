@@ -1,12 +1,11 @@
 /* CoinGyaan · /bitcoin-outlook/ full page hydration.
-   Fills the verdict panel, signals table, drivers and live weights from
+   Fills the verdict panel, signals table and drivers from
    /api/bitcoin-outlook. Static editorial below stays regardless. */
 (function () {
   "use strict";
   var API = "/api/bitcoin-outlook";
   var toneClass = { up: "st-green", down: "st-red", neutral: "st-amber", info: "st-blue" };
   var leanText = { up: "Bullish", down: "Bearish", neutral: "Neutral" };
-  var wLabel = { trend: "Trend", momentum: "Momentum", funding: "Funding", oi: "Open Interest", fng: "Sentiment", etf: "ETF" };
 
   function q(sel) { return document.querySelector('[data-cg="' + sel + '"]'); }
   function txt(sel, val) { var el = q(sel); if (el && val != null) el.textContent = val; }
@@ -43,24 +42,51 @@
     txt("p-legend-down", "Downside " + d.bias.downside + "% \u2193");
     txt("p-legend-up", "\u2191 Upside " + d.bias.upside + "%");
 
-    // signals table
+    // how the number is built: 50 plus each signal's score x weight x spread
+    var SPREAD = 35; // probSpread in functions/_lib/engine-config.js
+    var has = function (v) { return v != null; };
+    var signed = function (v) { return (v > 0 ? "+" : "") + v; };
     var rows = [
-      ["Trend", sc.trend != null ? (sc.trend > 0 ? "Above moving averages" : sc.trend < 0 ? "Below moving averages" : "Flat") : "n/a", toneOfScore(sc.trend), sc.trend != null],
-      ["Momentum (RSI)", s.rsi != null ? "RSI " + s.rsi : "n/a", toneOfScore(sc.momentum), s.rsi != null],
-      ["MACD histogram", s.macdHist != null ? s.macdHist : "n/a", s.macdHist > 0 ? "up" : s.macdHist < 0 ? "down" : "neutral", s.macdHist != null],
-      ["Funding (8h, OI weighted)", s.funding != null ? (s.funding > 0 ? "+" : "") + s.funding + "%" : "n/a", toneOfScore(sc.funding), s.funding != null],
-      ["Open interest (24h)", s.oiChangePct != null ? (s.oiChangePct > 0 ? "+" : "") + s.oiChangePct + "%" : "n/a", toneOfScore(sc.oi), s.oiChangePct != null],
-      ["Volatility (daily)", s.volatilityPct != null ? s.volatilityPct + "%" : "n/a", "neutral", s.volatilityPct != null],
-      ["Sentiment (Fear and Greed)", s.fearGreed != null ? s.fearGreed : "n/a", toneOfScore(sc.fng), s.fearGreed != null],
-      ["BTC dominance", s.dominance != null ? s.dominance + "%" : "n/a", "neutral", s.dominance != null],
-    ];
+      ["trend", "Trend", has(sc.trend) ? (sc.trend > 0 ? "Above moving averages" : sc.trend < 0 ? "Below moving averages" : "Flat") : "n/a"],
+      ["momentum", "Momentum (RSI and MACD)", has(s.rsi) ? "RSI " + s.rsi + (has(s.macdHist) ? ", MACD " + signed(s.macdHist) : "") : "n/a"],
+      ["funding", "Funding (8h, OI weighted)", has(s.funding) ? signed(s.funding) + "%" : "n/a"],
+      ["oi", "Open interest (24h)", has(s.oiChangePct) ? signed(s.oiChangePct) + "%" : "n/a"],
+      ["etf", "ETF flows (5 day average)", has(sc.etf) ? (sc.etf > 0 ? "Net inflows" : sc.etf < 0 ? "Net outflows" : "Flat") : "n/a"],
+      ["fng", "Sentiment (Fear and Greed)", has(s.fearGreed) ? s.fearGreed : "n/a"],
+    ].map(function (r) {
+      var ok = has(sc[r[0]]) && has(w[r[0]]);
+      return { name: r[1], read: r[2], ok: ok, weight: ok ? w[r[0]] : null, pts: ok ? sc[r[0]] * w[r[0]] * SPREAD : null, tone: toneOfScore(sc[r[0]]) };
+    });
+    var total = rows.reduce(function (t, r) { return t + (r.pts || 0); }, 50);
+    // round to tenths so the rows add up exactly to the engine's composite
+    var live = rows.filter(function (r) { return r.ok; });
+    if (has(p.composite) && live.length) {
+      var gap = (50 + p.composite * SPREAD - total) / live.length;
+      var tenths = live.map(function (r) { return (r.pts + gap) * 10; });
+      var left = Math.round(p.composite * SPREAD * 10) - tenths.reduce(function (t, v) { return t + Math.floor(v); }, 0);
+      var up = tenths.map(function (v, i) { return [v - Math.floor(v), i]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, left).map(function (x) { return x[1]; });
+      live.forEach(function (r, i) { r.pts = (Math.floor(tenths[i]) + (up.indexOf(i) >= 0 ? 1 : 0)) / 10; });
+      total = live.reduce(function (t, r) { return t + r.pts; }, 50);
+    }
+    // hide the points if they no longer add up to the published number
+    var addsUp = Math.abs(total - d.upsideProbability) <= 1;
     var tb = q("p-signals");
     if (tb) {
-      tb.innerHTML = rows.map(function (r) {
-        var lean = r[3] ? '<i class="st ' + toneClass[r[2]] + '">' + (leanText[r[2]] || "Neutral") + "</i>" : '<i class="st st-muted">Not available</i>';
-        return "<tr><td>" + esc(r[0]) + '</td><td class="ol-read">' + esc(r[1]) + "</td><td>" + lean + "</td></tr>";
+      var cell = function (cls, val) { return '<td class="' + cls + '">' + val + "</td>"; };
+      var body = rows.map(function (r) {
+        var pts = r.ok && addsUp ? r.pts.toFixed(1) : null;
+        var ptsText = pts == null ? "--" : (pts > 0 ? "+" : "") + (pts === "-0.0" ? "0.0" : pts);
+        var lean = r.ok ? '<i class="st ' + toneClass[r.tone] + '">' + leanText[r.tone] + "</i>" : '<i class="st st-muted">Not available</i>';
+        return "<tr>" + cell("ol-sname", esc(r.name)) + cell("ol-read", esc(r.read)) + cell("ol-num", r.ok ? Math.round(r.weight * 100) + "%" : "--") +
+          cell("ol-num ol-pts " + (pts > 0 ? "mc-up" : pts < 0 ? "mc-down" : ""), ptsText) + cell("ol-lean", lean) + "</tr>";
       }).join("");
+      if (addsUp) {
+        var sum = function (label, val, cls) { return '<tr class="' + cls + '"><td class="ol-sname" colspan="3">' + label + '</td><td class="ol-num ol-pts">' + val + '</td><td class="ol-lean"></td></tr>'; };
+        body = sum("Starting point, an even chance", "50.0", "ol-base") + body + sum("Upside probability", d.upsideProbability + "%", "ol-total");
+      }
+      tb.innerHTML = body;
     }
+    txt("p-how", "How we got to " + d.upsideProbability + "%");
 
     // reasons
     var rc = q("p-reasons");
@@ -70,16 +96,6 @@
           return '<div class="ol-reason ol-' + (x.tone || "neutral") + '"><span class="ol-rtag">' + esc(x.signal) + "</span><span>" + esc(x.note) + "</span></div>";
         }).join("");
       } else { rc.innerHTML = '<p class="ol-empty">No standout drivers right now. Signals are balanced.</p>'; }
-    }
-
-    // weights
-    var wc = q("p-weights");
-    if (wc) {
-      var entries = Object.keys(w).map(function (k) { return [k, w[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
-      wc.innerHTML = entries.map(function (e) {
-        var pct = Math.round(e[1] * 100);
-        return '<div class="ol-wrow"><span class="ol-wlabel">' + esc(wLabel[e[0]] || e[0]) + '</span><span class="ol-wbar"><i style="width:' + pct + '%"></i></span><span class="ol-wpct">' + pct + "%</span></div>";
-      }).join("");
     }
 
     var stamp = q("p-stamp");

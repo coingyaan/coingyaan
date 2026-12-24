@@ -819,7 +819,7 @@ main.etf-page{padding-left:20px;padding-right:20px}
 /* short term card timing */
 .stf-when{display:flex;flex-direction:column;gap:1px;margin:2px 0 2px;font-family:var(--mono);font-size:10.5px;line-height:1.5}
 .stf-asof{color:var(--dim)} .stf-win{color:var(--muted)}
-@media(max-width:600px){.ol-chart .bc-head{flex-direction:column;gap:8px}}
+@media(max-width:600px){.ol-chart .bc-head{flex-direction:column;gap:8px}.ol-chart .bc-title{flex:0 0 auto;min-width:0}}
 
 /* ---- price action chart engine (Lightweight Charts) + controls ---- */
 .bc-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -909,3 +909,13 @@ main.etf-page{padding-left:20px;padding-right:20px}
 .prompt-copy:focus-visible,.prompt-box:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .prompt-status{margin-left:10px;color:#16c784;font-size:14px}
 .prompt-box{margin-top:12px;max-height:520px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1626;border:1px solid #1e3048;border-radius:12px;padding:16px;font:13.5px/1.65 'JetBrains Mono',monospace;color:#e6ebf5;user-select:text}
+
+/* bitcoin outlook: how the number is built */
+.ol-how .ol-num{font-family:var(--mono);white-space:nowrap}
+.ol-how .ol-pts{font-weight:700}
+.ol-how .ol-base td{color:var(--muted)}
+.ol-how .ol-total td{font-weight:800;font-size:15px;border-top:2px solid var(--border)}
+.ol-how .ol-total .ol-pts{color:var(--gold)}
+@media(max-width:600px){.ol-how .ol-table th,.ol-how .ol-table td{padding-left:4px;padding-right:4px;font-size:11.5px}.ol-how .ol-table .st{font-size:9.5px}}
+.ol-how .mc-up{color:#16c784}
+.ol-how .mc-down{color:#ea3943}
