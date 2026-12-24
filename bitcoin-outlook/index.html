@@ -118,7 +118,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/coingyaan.css?v=bo4" />
+<link rel="stylesheet" href="/assets/css/coingyaan.css?v=bo5" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXY9ZZ543X"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DXY9ZZ543X');</script>
 <!-- IMAGE-TODO: dedicated Brand v1 hero illustration pending. Using Brand Hero v1 as fallback per Image & Brand Policy. -->
@@ -175,20 +175,36 @@
 
   <section class="ol-sec ol-prose">
     <h2>How to read the Bitcoin Market Outlook</h2>
-    <p>The Bitcoin Market Outlook answers one question. Based on current market data what is the most probable direction of Bitcoin over the next 24 hours. It is a probability estimate built from live signals, not a call on where price will be at any exact moment. A reading of 58 percent upside means the balance of signals leans higher. It does not mean Bitcoin cannot fall.</p>
-    <h3>What the outlook gives you</h3>
-    <p>The expected 24 hour direction, an upside and downside probability, the expected trading range, the current market condition, a confidence level and the strongest signals shaping today's view. Direction tells you the lean. Confidence tells you how much the signals agree. A strong lean with low confidence means the signals point one way but do not agree, so the edge is thin.</p>
-    <h3>How CoinGyaan calculates it</h3>
-    <p>We pull free public market data from major exchanges then run it through our own engine. Trend comes from moving average structure. Momentum comes from RSI and MACD. Funding and open interest describe how leveraged traders are positioned. Volatility sets the expected range and shapes risk. Sentiment adds context. Each signal is scored and weighted, and the weights are transparent and shown above. The data providers can change over time but the interpretation is ours.</p>
-    <h3>Why confidence matters as much as direction</h3>
-    <p>A direction on its own can mislead. Confidence is earned here, not typed. It rises when the signals agree and are strong, and it falls when volatility is high or the signals conflict. That is why the outlook can read bullish with low confidence on a choppy day. Reading both together is the point.</p>
+    <p>The Bitcoin Market Outlook brings together multiple market indicators to assess Bitcoin's most probable direction over the next 24 hours. It combines price behaviour, derivatives activity, institutional flows and market sentiment into one probability-based reading.</p>
+    <h3>Understanding the probabilities</h3>
+    <p>Upside and downside probabilities show how the model currently weighs the possibility of Bitcoin moving in either direction. For example, a 65% upside probability means the available signals currently favour an upward move. It does not mean Bitcoin is guaranteed to rise or that there is a 65% chance of reaching a particular price.</p>
+    <h3>Understanding confidence</h3>
+    <p>Direction tells you which way the signals lean. Confidence tells you how strongly the available evidence supports that reading. A bullish outlook with low confidence means the signals lean upward but do not provide strong agreement. Both readings matter when interpreting market conditions.</p>
+    <h3>What drives the Outlook?</h3>
+    <p>The model evaluates six key inputs:</p>
+    <ul>
+      <li><strong>Trend:</strong> The broader direction of Bitcoin's price movement.</li>
+      <li><strong>Momentum:</strong> The strength and speed of recent price action.</li>
+      <li><strong>Funding:</strong> The cost of holding perpetual futures positions and the balance of derivatives positioning.</li>
+      <li><strong>Open interest:</strong> The amount of capital committed to outstanding derivatives contracts.</li>
+      <li><strong>ETF flows:</strong> Institutional demand reflected in Bitcoin ETF inflows and outflows.</li>
+      <li><strong>Market sentiment:</strong> Broader investor sentiment measured through the Fear &amp; Greed Index.</li>
+    </ul>
+    <p>Each input contributes according to its assigned weight. CoinGyaan's methodology combines these signals into the overall market reading.</p>
   </section>
 
   <section class="ol-sec bo-faq" aria-label="Frequently asked questions">
     <h2>Frequently asked questions</h2>
-    <details><summary><h3>Is this financial advice?</h3></summary><p>No. The Bitcoin Market Outlook is market analysis. It helps you assess the most probable short term direction. Some people may use it alongside prediction markets such as Polymarket or Kalshi but it remains analysis and not betting advice or financial advice. Always do your own research.</p></details>
-    <details><summary><h3>How often does it update?</h3></summary><p>The outlook refreshes every 5 minutes from live market data. The last updated time is shown at the top of the panel so you always know how fresh the reading is.</p></details>
-    <details><summary><h3>What data does it use?</h3></summary><p>Version 1 uses free public data including price, candles, volume, funding and open interest from major exchanges plus market dominance and a sentiment index. The architecture is built so premium data can be added later without changing what you see.</p></details>
+    <details><summary><h3>What does the Bitcoin Market Outlook actually tell me?</h3></summary><p>The Outlook provides a data-driven assessment of Bitcoin's most probable direction over the next 24 hours. It combines price trends, momentum, derivatives activity, ETF flows and market sentiment to help you understand whether current conditions favour an upward or downward move. It is a snapshot of market conditions, not a guarantee of future performance.</p></details>
+    <details><summary><h3>What does a 65% upside probability mean?</h3></summary><p>It means the model's current signals favour an upward direction over a downward one, with an upside probability of 65%. It does not mean Bitcoin will definitely rise, nor does it predict a specific price target. The reading can change as market conditions and incoming data change.</p></details>
+    <details><summary><h3>What is the difference between direction and confidence?</h3></summary><p>Direction indicates whether the model currently leans bullish or bearish. Confidence reflects how strongly and consistently the available indicators support that assessment. For example, a bullish direction with low confidence means the signals lean upward but are not sufficiently aligned to support a strong reading.</p></details>
+    <details><summary><h3>Which indicators influence the Bitcoin Outlook?</h3></summary><p>The model evaluates six inputs: trend, momentum, funding rates, open interest, Bitcoin ETF flows and market sentiment. Together, they provide different perspectives on price behaviour, derivatives positioning, institutional demand and investor sentiment. Their individual contributions are reflected in the model's displayed weights.</p></details>
+    <details><summary><h3>How often is the Bitcoin Market Outlook updated?</h3></summary><p>The Outlook is designed to refresh every five minutes using available market data. The latest update timestamp is displayed on the page so you can check when the reading was last refreshed. Individual data sources may have different reporting delays.</p></details>
+    <details><summary><h3>Why can the Outlook change even when Bitcoin's price barely moves?</h3></summary><p>Bitcoin's market conditions involve more than spot price. Funding rates, open interest, ETF flows, momentum and sentiment can change even during relatively stable price action. As these indicators evolve, their combined contribution can shift the Outlook.</p></details>
+    <details><summary><h3>Can the Bitcoin Outlook predict Bitcoin's exact price?</h3></summary><p>No. The Outlook assesses probable market direction rather than predicting an exact future price. It is designed to provide market intelligence and help interpret current conditions, not to forecast a guaranteed price target.</p></details>
+    <details><summary><h3>Does rising open interest mean Bitcoin will go up?</h3></summary><p>Not necessarily. Rising open interest means more derivatives contracts are outstanding. It can accompany either upward or downward price movements and does not independently reveal whether the market is becoming bullish or bearish. It is more useful when interpreted alongside price action and funding rates.</p></details>
+    <details><summary><h3>What should I do when the Outlook shows low confidence?</h3></summary><p>Treat the reading cautiously. Low confidence means the available indicators provide limited agreement or a less convincing directional signal. It may be more useful to monitor how market conditions develop than to rely heavily on the directional probability alone.</p></details>
+    <details><summary><h3>Is the Bitcoin Market Outlook financial advice?</h3></summary><p>No. The Bitcoin Market Outlook is a market intelligence and research tool that provides informational analysis. It does not offer personalised investment advice or tell you whether to buy or sell Bitcoin. Always assess the risks and make decisions based on your own circumstances.</p></details>
   </section>
   <section class="ol-sec ol-related" aria-label="Related intelligence">
     <h2>Related intelligence</h2>
@@ -207,11 +223,92 @@
 </main>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is the Bitcoin Market Outlook financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. It is market analysis that estimates the most probable short term direction of Bitcoin. It is not betting advice or financial advice."}},
-{"@type":"Question","name":"How often does the Bitcoin Market Outlook update?","acceptedAnswer":{"@type":"Answer","text":"It refreshes every 5 minutes from live market data and shows the last updated time."}},
-{"@type":"Question","name":"What data does the Bitcoin Market Outlook use?","acceptedAnswer":{"@type":"Answer","text":"Free public market data including price, candles, volume, funding and open interest from major exchanges plus market dominance and a sentiment index."}}
-]}
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What does the Bitcoin Market Outlook actually tell me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The Outlook provides a data-driven assessment of Bitcoin's most probable direction over the next 24 hours. It combines price trends, momentum, derivatives activity, ETF flows and market sentiment to help you understand whether current conditions favour an upward or downward move. It is a snapshot of market conditions, not a guarantee of future performance."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does a 65% upside probability mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It means the model's current signals favour an upward direction over a downward one, with an upside probability of 65%. It does not mean Bitcoin will definitely rise, nor does it predict a specific price target. The reading can change as market conditions and incoming data change."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between direction and confidence?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Direction indicates whether the model currently leans bullish or bearish. Confidence reflects how strongly and consistently the available indicators support that assessment. For example, a bullish direction with low confidence means the signals lean upward but are not sufficiently aligned to support a strong reading."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which indicators influence the Bitcoin Outlook?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The model evaluates six inputs: trend, momentum, funding rates, open interest, Bitcoin ETF flows and market sentiment. Together, they provide different perspectives on price behaviour, derivatives positioning, institutional demand and investor sentiment. Their individual contributions are reflected in the model's displayed weights."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often is the Bitcoin Market Outlook updated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The Outlook is designed to refresh every five minutes using available market data. The latest update timestamp is displayed on the page so you can check when the reading was last refreshed. Individual data sources may have different reporting delays."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why can the Outlook change even when Bitcoin's price barely moves?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bitcoin's market conditions involve more than spot price. Funding rates, open interest, ETF flows, momentum and sentiment can change even during relatively stable price action. As these indicators evolve, their combined contribution can shift the Outlook."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can the Bitcoin Outlook predict Bitcoin's exact price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The Outlook assesses probable market direction rather than predicting an exact future price. It is designed to provide market intelligence and help interpret current conditions, not to forecast a guaranteed price target."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does rising open interest mean Bitcoin will go up?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not necessarily. Rising open interest means more derivatives contracts are outstanding. It can accompany either upward or downward price movements and does not independently reveal whether the market is becoming bullish or bearish. It is more useful when interpreted alongside price action and funding rates."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What should I do when the Outlook shows low confidence?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Treat the reading cautiously. Low confidence means the available indicators provide limited agreement or a less convincing directional signal. It may be more useful to monitor how market conditions develop than to rely heavily on the directional probability alone."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the Bitcoin Market Outlook financial advice?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The Bitcoin Market Outlook is a market intelligence and research tool that provides informational analysis. It does not offer personalised investment advice or tell you whether to buy or sell Bitcoin. Always assess the risks and make decisions based on your own circumstances."
+   }
+  }
+ ]
+}
 </script>
 <div id="site-footer"></div>
 <script src="/assets/js/nav.js"></script>

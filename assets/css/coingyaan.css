@@ -931,3 +931,5 @@ main.wrap.bo{padding-left:20px;padding-right:20px}
 .bo-faq details[open] summary::after{content:"\2212"}
 .bo-faq summary h3{font-size:14.5px;font-weight:600;margin:0}
 .bo-faq p{color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 16px;max-width:780px}
+.ol.bo .ol-prose ul{margin:0 0 14px;padding-left:20px;max-width:720px;color:var(--muted);font-size:14.5px;line-height:1.8}
+.ol.bo .ol-prose li strong{color:var(--text)}
