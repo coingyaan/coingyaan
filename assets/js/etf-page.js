@@ -133,8 +133,27 @@
     var sec = q("cmp-sec");
     if (sec && p.price && p.price.length) {
       sec.hidden = false;
-      initRange("range-cmp", "chart-cmp", 90, function (n) { dualChart(q("chart-cmp"), sliceN(daily, n), sliceN(p.price, n)); });
+      // The overlay is optional, so a fault here must never blank the page.
+      try { initRange("range-cmp", "chart-cmp", 90, function (n) { dualChart(q("chart-cmp"), sliceN(daily, n), sliceN(p.price, n)); }); }
+      catch (e) { sec.hidden = true; }
     }
+  }
+
+  function sliceN(arr, n) { if (!arr || !arr.length) return []; if (n === "all" || n >= arr.length) return arr.slice(); return arr.slice(arr.length - n); }
+
+  function initRange(rangeSel, chartSel, def, draw) {
+    var wrap = q(rangeSel); if (!wrap) { draw(def); return; }
+    function pick(n, btn) {
+      var kids = wrap.querySelectorAll("button");
+      for (var i = 0; i < kids.length; i++) kids[i].classList.remove("on");
+      if (btn) btn.classList.add("on");
+      draw(n === "all" ? "all" : parseInt(n, 10));
+    }
+    wrap.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      pick(b.getAttribute("data-range"), b);
+    });
+    draw(def);
   }
 
   function bar(v, max) {
@@ -400,6 +419,8 @@
       block("Concentration", conc[0], conc[1]) + block("What the data suggests", big[0], big[1]) +
       '<p class="etf-note etfx-wide">Bitcoin ETF flows only. They do not on their own determine where the price goes.</p>';
   }
+
+  function svgEl(w, h) { return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" role="img">'; }
 
   function dualChart(host, daily, price) {
     if (!host) return;
