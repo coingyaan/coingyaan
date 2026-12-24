@@ -50,5 +50,19 @@
 /news/defi              /news/   301
 /news/defi/*            /news/   301
 
+# ── Calculators consolidated into one page ──
+/tools                              /tools/calculators/                    301
+/tools/                             /tools/calculators/                    301
+/tools/position-size-calculator     /tools/calculators/?size=risk             301
+/tools/position-size-calculator/    /tools/calculators/?size=risk             301
+/tools/liquidation-calculator       /tools/calculators/#liquidation           301
+/tools/liquidation-calculator/      /tools/calculators/#liquidation           301
+/tools/funding-fee-calculator       /tools/calculators/#fees-funding          301
+/tools/funding-fee-calculator/      /tools/calculators/#fees-funding          301
+/tools/average-entry-calculator     /tools/calculators/#average-entry         301
+/tools/average-entry-calculator/    /tools/calculators/#average-entry         301
+/tools/profit-loss-calculator       /tools/calculators/                       301
+/tools/profit-loss-calculator/      /tools/calculators/                       301
+
 # Any remaining .html serves normally.
 /*.html    200!

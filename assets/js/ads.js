@@ -141,6 +141,7 @@
     [/^\/funding-rate\/$/, ["main .ol-panel", "after"], ['main section[aria-label="Open interest weighted funding"]', "before"], ["main .ol-prose", "after"]],
     [/^\/fear-greed-index\/$/, ["main .fg-hero", "after"], ['main section[aria-label="Fear and Greed calendar"]', "after"], ["main .fgx-faq", "before"]],
     [/^\/bitcoin-outlook\/$/, ["main .ol-panel", "after"], ["main .ol-chart", "after"], ["main .bo-faq", "before"]],
+    [/^\/tools\/calculators\/$/, ["#calc", "after"], ["#fees-guide", "before"], ["main .bo-faq", "before"]],
     [/^\/markets\/[a-z]+\/$/, ["main .ol-panel", "after"], ["main .ol-prose", "before"]]
   ];
   function dataPage() {
@@ -164,6 +165,7 @@
   };
 
   function inArticle() {
+    if (path === "/tools/calculators/") return; // placed by DATA_PAGES
     var content = document.querySelector(".art-content");
     if (!content) return;
 

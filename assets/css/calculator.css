@@ -1,0 +1,69 @@
+/* CoinGyaan · /tools/calculators/ */
+.fc-page{max-width:1180px;margin:0 auto;padding:18px 20px 56px}
+.fc-page h1{font-size:28px;letter-spacing:-.02em;margin:8px 0 4px}
+.fc-lead{color:var(--muted);font-size:14px;margin:0 0 16px}
+.fc{display:grid;grid-template-columns:380px minmax(0,1fr);gap:14px;align-items:start}
+.fc-results{padding:0;margin:0;min-width:0}
+.fc-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;min-width:0}
+.fc-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.fc-f{display:block;margin-bottom:10px;min-width:0}
+.fc-row .fc-f{margin-bottom:0}
+.fc-f>span,.fc-lbl{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.fc-f input,.fc-f select,.fc-fill input{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:9px;color:var(--text);font:600 14px var(--mono);padding:10px 11px;min-width:0}
+.fc-f input:focus,.fc-f select:focus,.fc-fill input:focus{outline:2px solid var(--gold);outline-offset:0}
+.fc-f input:disabled{opacity:.6}
+.fc [hidden],.fc-err:empty,.fc-warn:empty{display:none}
+.fc-note{font-size:11.5px;color:var(--dim);line-height:1.5;margin:-4px 0 10px}
+.fc-seg{display:flex;gap:4px;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:4px;margin-bottom:10px}
+.fc-seg button{flex:1;border:0;background:none;color:var(--muted);font:600 13px inherit;font-family:inherit;padding:8px;border-radius:7px;cursor:pointer}
+.fc-seg button[aria-pressed="true"]{background:var(--gold);color:#0b1120}
+#side button[data-v="long"][aria-pressed="true"]{background:var(--green)}
+#side button[data-v="short"][aria-pressed="true"]{background:var(--red);color:#fff}
+.fc-price{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.fc-price b{font:800 20px var(--mono)}
+.fc-price small{flex:1 1 100%;font-size:11px;color:var(--dim)}
+.fc-btn{background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--gold);font-size:12px;font-weight:600;padding:6px 11px;cursor:pointer}
+.fc-btn:disabled{opacity:.45;cursor:default}
+#lev-range{width:100%;accent-color:var(--gold)}
+.fc-presets{display:flex;gap:6px;margin:6px 0 12px}
+.fc-presets button{flex:1;padding:6px 0}
+.fc-h{font-size:13px;font-weight:700;margin:14px 0 8px;padding-top:12px;border-top:1px solid var(--border2)}
+.fc-err{color:var(--red);font-size:13px;margin:0 0 8px}
+.fc-warn{list-style:none;margin:0;padding:0}
+.fc-warn li{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.4);border-radius:10px;color:var(--gold);font-size:13px;padding:9px 12px;margin-bottom:10px}
+.fc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.fc-card span{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fc-big{display:block;font:800 21px var(--mono);margin:6px 0 3px;overflow-wrap:anywhere}
+.fc-card small{font-size:11.5px;color:var(--dim)}
+.fc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--border2);padding:0;overflow:hidden;margin-bottom:10px}
+.fc-stats div{background:var(--card);padding:11px 12px}
+.fc-stats span{display:block;font-size:11px;color:var(--muted)}
+.fc-stats b{font:700 14px var(--mono);overflow-wrap:anywhere}
+.fc-box h2{font-size:14px;margin:0 0 10px}
+.fc-results>.fc-box{margin-bottom:10px}
+.fc-results>.fc-cards,.fc-results>.fc-stats{margin-bottom:10px}
+.fc-bar{position:relative;height:10px;border-radius:5px;background:var(--border);margin:14px 6px 16px}
+.fc-zone{position:absolute;top:0;bottom:0}
+.fc-zone.sl{background:rgba(239,68,68,.55)}.fc-zone.tp{background:rgba(34,197,94,.55)}
+.fc-mark{position:absolute;top:-6px;width:3px;height:22px;margin-left:-1px;border-radius:2px;background:var(--text)}
+.fc-mark.lq{background:var(--gold)}.fc-mark.sl{background:var(--red)}.fc-mark.tp{background:var(--green)}
+.fc-keys{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+.fc-keys li{border-left:3px solid var(--text);padding-left:8px}
+.fc-keys li.lq{border-color:var(--gold)}.fc-keys li.sl{border-color:var(--red)}.fc-keys li.tp{border-color:var(--green)}
+.fc-keys span{display:block;font-size:11px;color:var(--muted)}.fc-keys b{font:700 13px var(--mono)}
+.fc-scroll{overflow-x:auto}
+.fc-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px}
+.fc-table th,.fc-table td{padding:9px 6px;border-bottom:1px solid var(--border2);text-align:right;white-space:nowrap;font-family:var(--mono)}
+.fc-table th:first-child{text-align:left;font-family:inherit}
+.fc-table thead th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.fc .up{color:var(--green)}.fc .down{color:var(--red)}
+.fc-costs{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border2);font-size:13px}
+.fc-costs b{font-family:var(--mono);text-align:right}
+.fc-assume{margin:0;padding-left:18px;color:var(--muted);font-size:12.5px;line-height:1.7}
+.fc-avg summary{cursor:pointer;font-weight:600;font-size:13px}
+.fc-fill{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.fc-guide{max-width:780px;margin:44px 0 0}
+.fc-guide .bo-faq{margin-top:36px;padding:0}
+@media(max-width:1080px){.fc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.fc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fc-cards .fc-card:last-child{grid-column:1/-1}.fc-table{min-width:0;font-size:11.5px}.fc-table th:nth-child(3),.fc-table td:nth-child(3):not([colspan]),.fc-table th:nth-child(4),.fc-table td:nth-child(4):not([colspan]){display:none}.fc-table th,.fc-table td{padding:9px 4px}.fc-page{padding:14px 14px 40px}.fc-page h1{font-size:23px}.fc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fc-big{font-size:18px}}
