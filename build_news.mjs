@@ -340,7 +340,7 @@ function articleHtml(article) {
     <header class="art-head">
       <a class="art-cat" href="/news/${cat.slug}/" style="color:${cat.accent}">${esc(cat.name)}</a>
       <h1>${esc(article.title)}</h1>
-      <div class="art-byline"><a class="art-author" href="/authors/${au.slug}/">${esc(au.name)}</a><span class="art-dot">&#183;</span><time datetime="${article.date}">${fmtDate(article.date)}</time><span class="art-dot">&#183;</span><span>${article.readMins || 4} min read</span></div>
+      <div class="art-byline"><a class="art-author" href="/authors/${au.slug}/">${esc(au.name)}</a><span class="art-dot">&#183;</span>${article.updated && article.updated !== article.date ? `<span>Published <time datetime="${article.date}">${fmtDate(article.date)}</time></span><span class="art-dot">&#183;</span><span>Updated <time datetime="${article.updated}">${fmtDate(article.updated)}</time></span>` : `<time datetime="${article.date}">${fmtDate(article.date)}</time>`}<span class="art-dot">&#183;</span><span>${article.readMins || 4} min read</span></div>
     </header>
     <figure class="art-cover">${
       article.heroImage
