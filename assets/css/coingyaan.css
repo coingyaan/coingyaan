@@ -640,6 +640,7 @@ main.page h1{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.
 .ethumb--brand img[src$="bitcoin-etf-inflows-blackrock-ibit-institutional-demand-hero-v2.jpg"],.nl-cover img[src$="bitcoin-etf-inflows-blackrock-ibit-institutional-demand-hero-v2.jpg"],
 .ethumb--brand img[src$="how-to-read-crypto-fear-and-greed-index-hero-v2.jpg"],.nl-cover img[src$="how-to-read-crypto-fear-and-greed-index-hero-v2.jpg"]{aspect-ratio:16/9;object-fit:contain;background:#fdedd6}
 .ethumb--brand img[src$="bitcoin-open-interest-thumbnail.jpg"],.nl-cover img[src$="bitcoin-open-interest-thumbnail.jpg"]{aspect-ratio:16/9;object-fit:contain;background:#fdf2e2}
+.ethumb--brand img[src$="bitcoin-trend-reversal-signals-thumbnail.jpg"],.nl-cover img[src$="bitcoin-trend-reversal-signals-thumbnail.jpg"]{aspect-ratio:16/9;object-fit:contain;background:#fbefdc}
 
 /* Article table, FAQ, sources, continue-learning */
 .art-tablewrap{overflow-x:auto;margin:20px 0}
