@@ -123,7 +123,7 @@
   <li>A reading closer to 100 represents extreme greed.</li>
 </ul>
 <p>Low readings indicate defensive sentiment and weak risk appetite. High readings indicate stronger optimism and a greater willingness to take risk.</p>
-<p>One widely referenced version is published by Alternative.me. Its methodology combines several inputs, including volatility, market momentum and volume, social media activity, Bitcoin dominance and Google search trends. Its survey component is currently paused.</p>
+<p>Different providers build their own versions of this index, using their own inputs and calculation methods.</p>
 <p>The index is useful because it compresses several different signals into one reading. However, it does not reveal every detail behind market sentiment and it should not be treated as a standalone measure of Bitcoin's direction.</p>
 <h2>The Five Bitcoin Fear and Greed Zones</h2>
 <p>The index is divided into five broad sentiment zones. Each zone describes a different market environment.</p>
@@ -168,52 +168,27 @@
   <figcaption>The five zones as CoinGyaan displays them. They describe sentiment and are not fixed market turning points.</figcaption>
 </figure>
 
-<h2>How Is the Bitcoin Fear and Greed Index Calculated?</h2>
-<p>The index is not based only on whether Bitcoin's price is rising or falling.</p>
-<p>Alternative.me publishes a methodology that combines several categories of market and sentiment data. Its stated weights are:</p>
+<h2>How CoinGyaan Reads the Bitcoin Fear and Greed Score</h2>
+<p>CoinGyaan does not calculate the daily 0 to 100 score itself. It comes from a third party sentiment provider, which is credited on our <a href="/fear-greed-index/">live Fear and Greed Index</a> page. What CoinGyaan adds is a consistent way to read it.</p>
 <div class="art-tablewrap"><table class="art-table">
-<thead><tr><th>Component</th><th>Published weight</th></tr></thead>
+<thead><tr><th>What CoinGyaan adds</th><th>How it works</th></tr></thead>
 <tbody>
-<tr><td>Volatility</td><td>25%</td></tr>
-<tr><td>Market momentum and volume</td><td>25%</td></tr>
-<tr><td>Social media</td><td>15%</td></tr>
-<tr><td>Surveys</td><td>15%</td></tr>
-<tr><td>Bitcoin dominance</td><td>10%</td></tr>
-<tr><td>Google Trends</td><td>10%</td></tr>
+<tr><td>Zone</td><td>The score is placed in one of the five sentiment bands shown above</td></tr>
+<tr><td>Direction</td><td>Rising or falling when the score is more than 2 points above or below its 7 day average, otherwise steady</td></tr>
+<tr><td>Change</td><td>The score is compared with yesterday, last week and last month</td></tr>
+<tr><td>Interpretation</td><td>A plain English note on what the zone usually says about risk appetite</td></tr>
 </tbody>
 </table></div>
-<p>Alternative.me currently marks its survey component as paused. The published weights describe its methodology, but readers should not assume that every component is actively contributing to the live reading in the same way at all times.</p>
-<h3>1. Volatility</h3>
-<p>Volatility measures how significantly Bitcoin's price moves over time.</p>
-<p>Alternative.me describes comparing current volatility and maximum drawdowns with historical averages over the last 30 and 90 days.</p>
-<p>Unusually high volatility can indicate fear because sharp price movements often make investors more defensive.</p>
-<p>However, volatility alone does not establish market direction. A large upward move and a large downward move can both produce elevated volatility.</p>
-<h3>2. Market Momentum and Volume</h3>
-<p>This component examines Bitcoin's price momentum and trading volume relative to historical averages.</p>
-<p>Strong buying activity during positive market conditions can indicate increasing optimism. Weak momentum or declining participation can suggest that confidence is fading.</p>
-<p>Volume provides useful context because a price move supported by substantial market activity can describe a different environment from a move occurring with limited participation.</p>
-<h3>3. Social Media Activity</h3>
-<p>Social media activity can help capture changes in public attention and engagement around Bitcoin.</p>
-<p>Alternative.me describes monitoring interactions with Bitcoin related hashtags and changes in engagement rates.</p>
-<p>An unusual increase in activity may indicate growing interest. But social media is noisy. A surge in discussion can result from a major announcement, controversy or brief event rather than sustained buying demand.</p>
-<h3>4. Surveys</h3>
-<p>Alternative.me's published methodology includes surveys as a 15% component. It describes using public polls to understand how participants view the market.</p>
-<p>However, this component is currently marked as paused.</p>
-<p>That distinction matters. The methodology page describes the survey component, but it should not be assumed that active survey responses are contributing to every current reading.</p>
-<h3>5. Bitcoin Dominance</h3>
-<p>Bitcoin dominance measures Bitcoin's share of the total cryptocurrency market capitalization.</p>
-<p>Alternative.me interprets rising Bitcoin dominance as potentially reflecting investors moving away from more speculative altcoins toward Bitcoin.</p>
-<p>Falling dominance can indicate greater interest in alternative cryptocurrencies.</p>
-<p>Dominance is not a direct measure of fear or greed. It provides context about how capital is distributed across the crypto market.</p>
-<h3>6. Google Trends</h3>
-<p>The Trends component uses changes in Google search activity around Bitcoin related queries.</p>
-<p>Alternative.me describes looking at Bitcoin related search queries and changes in their volume. One example it gives is "bitcoin price manipulation".</p>
-<p>A sudden increase in searches associated with a market crash can reflect growing public concern. Increasing interest in buying Bitcoin may indicate greater curiosity or optimism.</p>
-<p>Search activity measures attention, not actual purchases. It should therefore be interpreted alongside price and market data.</p>
+<p>Price, open interest, funding rates and Bitcoin ETF flows are context we compare alongside the score. They are not inputs that CoinGyaan adds into it.</p>
 <figure class="art-figure">
-  <img src="/assets/images/articles/fear-greed-components-v2.jpg" alt="Bar chart of the six Alternative.me index components and their weights with surveys marked as currently paused." width="1200" height="800" loading="lazy" />
-  <figcaption>Published weights from Alternative.me. The survey component is currently paused.</figcaption>
+  <img src="/assets/images/articles/fear-greed-coingyaan-reading.jpg" alt="How CoinGyaan reads the Fear and Greed score by zone, direction and change, with price, open interest, funding rates and ETF flows kept separate as context." width="1200" height="800" loading="lazy" />
+  <figcaption>The score is one input to the reading. The other indicators stay separate from it.</figcaption>
 </figure>
+
+<h2>What Comes Next: CoinGyaan's Own Score</h2>
+<p>We are working towards our own Bitcoin Fear and Greed score using a weighted method:</p>
+<p style="text-align:center"><strong>Final Score = Σ (Component Score × Component Weight)</strong></p>
+<p>Each component will be scored from 0 to 100 and given a weight, with all weights adding up to 100%. This method does not power the current reading. We will publish the components and weights when it goes live.</p>
 
 <h2>Why the Same Fear and Greed Reading Can Mean Different Things</h2>
 <p>A sentiment score is a snapshot. It does not explain the entire market environment.</p>
@@ -296,11 +271,8 @@
 <p>Look at recent US spot Bitcoin ETF flows.</p>
 <p>Compare the broader flow trend with sentiment and price rather than relying on one day's figures.</p>
 <p>The goal is not to find five indicators that all say the same thing. It is to understand why they agree or disagree.</p>
-<h2>Alternative.me vs CoinMarketCap: Why Readings Can Differ</h2>
+<h2>Why Fear and Greed Readings Can Differ</h2>
 <p>Not every website displaying a Crypto Fear and Greed Index is using the same calculation.</p>
-<p>Alternative.me publishes a sentiment methodology that covers Bitcoin only and includes volatility, market momentum and volume, social media, surveys, Bitcoin dominance and Google Trends.</p>
-<p>CoinMarketCap publishes its own Fear and Greed Index with a different set of inputs. Its methodology describes five components: price momentum, volatility, derivatives market data, market composition and proprietary data.</p>
-<p>These approaches are not interchangeable.</p>
 <p>Two providers can show different readings on the same day because they use different data sources, inputs, weights and calculation methods.</p>
 <p>When comparing readings, check the provider and methodology first. Do not assume that two values represent the same underlying measurement simply because both use a scale from 0 to 100.</p>
 <h2>How CoinGyaan Uses the Fear and Greed Index</h2>
@@ -333,15 +305,15 @@
 <p>A low reading indicates defensive sentiment and significant pessimism. It can occur during market stress, but it does not guarantee that Bitcoin has reached a price bottom.</p>
 <h3>What are the five Fear and Greed zones?</h3>
 <p>CoinGyaan classifies the zones as Extreme Fear (0 to 25), Fear (26 to 46), Neutral (47 to 54), Greed (55 to 75) and Extreme Greed (76 to 100).</p>
-<h3>How is the Bitcoin Fear and Greed Index calculated?</h3>
-<p>Alternative.me publishes a methodology combining volatility, market momentum and volume, social media, surveys, Bitcoin dominance and Google Trends. Its survey component is currently paused.</p>
+<h3>How does CoinGyaan read the Bitcoin Fear and Greed score?</h3>
+<p>The daily score comes from a third party sentiment provider credited on our live index page. CoinGyaan places it in one of five zones, shows its direction against the 7 day average and compares it with yesterday, last week and last month.</p>
 <h3>Does the Fear and Greed Index predict Bitcoin's price?</h3>
 <p>No. It measures market sentiment. It can help identify changes in risk appetite and unusual emotional conditions, but it cannot reliably predict future price movements.</p>
 <h3>Is extreme fear a good time to buy Bitcoin?</h3>
 <p>Extreme fear can indicate unusually negative sentiment, but it is not a standalone buying signal. Price trends, market structure, liquidity and personal risk tolerance still matter.</p>
 <h3>Is extreme greed a good time to sell Bitcoin?</h3>
 <p>Not automatically. Extreme greed can indicate elevated optimism, but strong market trends can remain in that zone for extended periods. It is better treated as a prompt to examine risk.</p>
-<h3>Why do Alternative.me and CoinMarketCap show different readings?</h3>
+<h3>Why do different providers show different readings?</h3>
 <p>They use different data inputs and methodologies. Their scores are separate measurements, not two versions of an identical calculation.</p>
 <h2>Final Takeaway</h2>
 <p>The Bitcoin Fear and Greed Index is most useful when you stop treating it as a prediction.</p>
@@ -350,8 +322,6 @@
 <h2>Sources and Further Reading</h2>
 <div class="art-sources">
 <ul>
-  <li><a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">Alternative.me: Crypto Fear and Greed Index and methodology</a></li>
-  <li><a href="https://coinmarketcap.com/charts/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">CoinMarketCap: Crypto Fear and Greed Index</a></li>
   <li><a href="/fear-greed-index/">CoinGyaan: Live Bitcoin Fear and Greed Index</a></li>
   <li><a href="/bitcoin-outlook/">CoinGyaan: Bitcoin Market Outlook</a></li>
 </ul>
@@ -397,10 +367,10 @@
   },
   {
    "@type": "Question",
-   "name": "How is the Bitcoin Fear and Greed Index calculated?",
+   "name": "How does CoinGyaan read the Bitcoin Fear and Greed score?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Alternative.me publishes a methodology combining volatility, market momentum and volume, social media, surveys, Bitcoin dominance and Google Trends. Its survey component is currently paused."
+    "text": "The daily score comes from a third party sentiment provider credited on our live index page. CoinGyaan places it in one of five zones, shows its direction against the 7 day average and compares it with yesterday, last week and last month."
    }
   },
   {
@@ -429,7 +399,7 @@
   },
   {
    "@type": "Question",
-   "name": "Why do Alternative.me and CoinMarketCap show different readings?",
+   "name": "Why do different providers show different readings?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "They use different data inputs and methodologies. Their scores are separate measurements, not two versions of an identical calculation."
