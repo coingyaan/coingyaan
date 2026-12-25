@@ -195,7 +195,8 @@ function relatedIntel(article) {
 }
 
 /* ---------- shared head + chrome ---------- */
-function head({ title, desc, url, ogImage, extraLd, robots }) {
+const RSS_LINK = `<link rel="alternate" type="application/rss+xml" title="CoinGyaan News" href="${SITE}/news/rss.xml" />`;
+function head({ title, desc, url, ogImage, extraLd, robots, rss }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -206,7 +207,7 @@ function head({ title, desc, url, ogImage, extraLd, robots }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}" />
 <meta name="robots" content="${robots || "index, follow"}" />
-<link rel="canonical" href="${url}" />
+<link rel="canonical" href="${url}" />${rss ? "\n" + RSS_LINK : ""}
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="CoinGyaan" />
 <meta property="og:title" content="${esc(title)}" />
@@ -264,7 +265,7 @@ function listCard(a) {
     </span>
   </a>`;
 }
-function listPage({ title, desc, url, heading, sub, articles, crumbLabel, robots }) {
+function listPage({ title, desc, url, heading, sub, articles, crumbLabel, robots, rss }) {
   const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
     { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
     { "@type": "ListItem", position: 2, name: "News", item: SITE + "/news/" },
@@ -273,7 +274,7 @@ function listPage({ title, desc, url, heading, sub, articles, crumbLabel, robots
   const grid = articles.length
     ? `<div class="nl-grid">${articles.map(listCard).join("")}</div>`
     : `<div class="nl-empty"><p>No articles yet.</p><p class="nl-empty-sub">CoinGyaan Intelligence on this topic is coming soon. In the meantime, explore our live market intelligence.</p><a class="nl-empty-cta" href="/intelligence/">Explore Intelligence &#8594;</a></div>`;
-  return head({ title, desc, url, extraLd: ld, robots }) + `
+  return head({ title, desc, url, extraLd: ld, robots, rss }) + `
 <main class="wrap nl">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/news/">News</a>${crumbLabel ? `<span>/</span><span>${esc(crumbLabel)}</span>` : ""}</nav>
   <span class="page-eyebrow">News</span>
@@ -330,9 +331,9 @@ function articleHtml(article) {
     ] },
   ] };
 
-  return head({ title: article.seoTitle ? article.seoTitle : `${article.title} | CoinGyaan`, desc: article.excerpt, url, ogImage, extraLd: null })
+  return head({ title: article.seoTitle ? article.seoTitle : `${article.title} | CoinGyaan`, desc: article.excerpt, url, ogImage, extraLd: null, rss: true })
     .replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />')
-    .replace('<meta name="robots" content="index, follow" />', article.draft ? '<meta name="robots" content="noindex, nofollow" />' : '<meta name="robots" content="index, follow" />')
+    .replace('<meta name="robots" content="index, follow" />', article.draft ? '<meta name="robots" content="noindex, nofollow" />' : '<meta name="robots" content="index, follow, max-image-preview:large" />')
     + `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>` + `
 <main class="wrap art">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/news/">News</a><span>/</span><a href="/news/${cat.slug}/">${esc(cat.name)}</a></nav>
@@ -373,7 +374,7 @@ fs.mkdirSync(path.join(ROOT, "news"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "news", "index.html"), listPage({
   title: "News & Intelligence | CoinGyaan", desc: "Original CoinGyaan Intelligence and the latest crypto analysis. We explain why the market moved.",
   url: SITE + "/news/", heading: "News & Intelligence", sub: "Original analysis from the CoinGyaan desk. We explain why the market moved, our live Intelligence explains what it is doing now.",
-  articles: published, crumbLabel: null,
+  articles: published, crumbLabel: null, rss: true, robots: "index, follow, max-image-preview:large",
 }));
 console.log("index    /news/");
 /* categories */
