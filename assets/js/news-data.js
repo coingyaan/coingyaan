@@ -405,7 +405,7 @@ var NEWS_ARTICLES = [
     cover: "/assets/images/articles/bitcoin-etf-inflows-blackrock-ibit-institutional-demand-hero.jpg",
     heroImage: "/assets/images/articles/bitcoin-etf-inflows-blackrock-ibit-institutional-demand-hero.jpg",
     heroAlt: "Hand-drawn Bitcoin ETF inflows and outflows illustration with the CoinGyaan mascot.",
-    heroHeight: 675,
+    heroHeight: 800,
     coverTag: "bitcoin",
     featured: false,
   },
