@@ -162,7 +162,7 @@ function guideHtml(guide) {
     { "@type": "Article", "@id": url + "#article", headline: guide.title, description: guide.excerpt,
       datePublished: guide.date, dateModified: guide.updated || guide.date,
       author: { "@type": "Person", name: au.name, url: `${SITE}/authors/${au.slug}/`, ...((au.x || au.linkedin || au.website) ? { sameAs: [au.x, au.linkedin, au.website].filter(Boolean) } : {}) },
-      publisher: { "@type": "Organization", name: "CoinGyaan", logo: { "@type": "ImageObject", url: SITE + "/assets/images/brand/coingyaan-mark.png" } },
+      publisher: { "@type": "Organization", "@id": SITE + "/#organization", name: "CoinGyaan", url: SITE + "/", logo: { "@type": "ImageObject", url: SITE + "/assets/images/brand/coingyaan-mark.png" } },
       image: ogImage, mainEntityOfPage: { "@id": url + "#webpage" }, articleSection: "Guides",
       keywords: guide.keywords || guide.tags.map(tagName).join(", "), inLanguage: "en-US" },
     { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [

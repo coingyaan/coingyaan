@@ -11,8 +11,8 @@ export const SITE = {
   logo: 'https://coingyaan.com/assets/images/brand/coingyaan-mark.png',
   ogImage: 'https://coingyaan.com/assets/images/brand/universal-share-v1.png',
   ogImageAlt: 'CoinGyaan Crypto Intelligence',
-  founder: 'Monesh Kumar', foundingDate: '2017',
-  sameAs: ['https://twitter.com/coin_gyaan', 'https://t.me/coingyaan'],
+  founder: 'Monesh Kumar', foundingDate: '2017-09',
+  sameAs: ['https://twitter.com/coin_gyaan', 'https://t.me/coingyaan', 'https://www.linkedin.com/company/coingyaan'],
 };
 export const DEFAULTS = { ogType: 'website', robots: 'index, follow, max-image-preview:large, max-snippet:-1' };
 
@@ -108,7 +108,7 @@ function orgNode() {
 }
 function siteNode() {
   return { '@type': 'WebSite', '@id': SITE.origin + '/#website', url: SITE.origin + '/', name: SITE.name,
-    description: 'Crypto Intelligence for Smarter Decisions', publisher: { '@id': SITE.origin + '/#organization' },
+    description: 'Bitcoin Intelligence for Smarter Decisions', publisher: { '@id': SITE.origin + '/#organization' },
     inLanguage: SITE.inLanguage, potentialAction: { '@type': 'SearchAction',
       target: { '@type': 'EntryPoint', urlTemplate: SITE.origin + '/search?q={search_term_string}' },
       'query-input': 'required name=search_term_string' } };

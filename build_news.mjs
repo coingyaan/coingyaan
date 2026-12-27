@@ -321,7 +321,7 @@ function articleHtml(article) {
   const ld = { "@context": "https://schema.org", "@graph": [
     { "@type": "NewsArticle", "@id": url + "#article", headline: article.title, description: article.excerpt,
       datePublished: article.date, dateModified: article.updated || article.date,
-      author: { "@type": "Person", name: au.name, url: `${SITE}/authors/${au.slug}/`, ...((au.x||au.linkedin||au.website) ? { sameAs: [au.x, au.linkedin, au.website].filter(Boolean) } : {}) }, publisher: { "@type": "Organization", name: "CoinGyaan", logo: { "@type": "ImageObject", url: SITE + "/assets/images/brand/coingyaan-mark.png" } },
+      author: { "@type": "Person", name: au.name, url: `${SITE}/authors/${au.slug}/`, ...((au.x||au.linkedin||au.website) ? { sameAs: [au.x, au.linkedin, au.website].filter(Boolean) } : {}) }, publisher: { "@type": "Organization", "@id": SITE + "/#organization", name: "CoinGyaan", url: SITE + "/", logo: { "@type": "ImageObject", url: SITE + "/assets/images/brand/coingyaan-mark.png" } },
       image: ogImage, mainEntityOfPage: { "@id": url + "#webpage" }, articleSection: cat.name, keywords: article.tags.map((t) => (tagBySlug[t] || {}).name || t).join(", "), inLanguage: "en-US" },
     { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
@@ -416,7 +416,7 @@ function authorPage(au, arts) {
   const ld = { "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: {
     "@type": "Person", name: au.name, url, jobTitle: au.role, description: au.bio,
     ...((au.x || au.linkedin || au.website) ? { sameAs: [au.x, au.linkedin, au.website].filter(Boolean) } : {}),
-    worksFor: { "@type": "Organization", name: "CoinGyaan", url: SITE + "/" },
+    worksFor: { "@type": "Organization", "@id": SITE + "/#organization", name: "CoinGyaan", url: SITE + "/" },
   } };
   return head({ title: `${au.name} | CoinGyaan`, desc: au.bio, url, ogImage: SITE + "/assets/images/brand/universal-share-v1.png", extraLd: ld, robots: matureRobots(arts.length) }) + `
 <main class="wrap nl">
