@@ -7,7 +7,6 @@ export const PARAMS = {
   window: "90d",
   windowLabel: "90 days",
   seasonHigh: 75, // index >= this: Altcoin Season
-  expandMid: 50, // index >= this: alts expanding
   compressLow: 25, // index <= this: Bitcoin Season
   domTrendBand: 0.2, // dominance move under this (points) reads Steady
 };

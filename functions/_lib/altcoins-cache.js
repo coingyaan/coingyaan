@@ -54,7 +54,20 @@ export async function refreshAltcoins(env) {
   return { ok: true, altcoins: out };
 }
 
+// The stored reading is only rewritten every half hour, so the index is taken
+// from the history at read time. Every page then shows the same number as the
+// Altcoin Season chart. Dominance and its trend stay as stored.
 export async function readAltcoins(env, ctx) {
+  const out = await readStored(env, ctx);
+  if (!out.data) return out;
+  const alt = await season(env);
+  if (!alt) return out;
+  const { dominance: dom, domTrend, domTrendTone } = out.data;
+  const fresh = computeAltcoins({ dominance: dom, season: alt, prevDominance: null }).data;
+  return { ...out, data: { ...fresh, dominance: dom, domTrend, domTrendTone } };
+}
+
+async function readStored(env, ctx) {
   let cached = null;
   try { const s = await env.OUTLOOK_KV.get(REFRESH.kvKey); if (s) cached = JSON.parse(s); } catch { /* ignore */ }
   const ageSec = cached ? (Date.now() - Date.parse(cached.asOf)) / 1000 : Infinity;
