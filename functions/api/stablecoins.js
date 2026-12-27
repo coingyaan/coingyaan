@@ -9,6 +9,8 @@ export async function onRequestGet(context) {
   } catch (e) {
     payload = { asOf: new Date().toISOString(), status: "error", source: "coingyaan-stablecoins-v1", data: null, error: String(e) };
   }
+  // The chart series is large, so only the hub page asks for it (?history=1).
+  if (!new URL(context.request.url).searchParams.has("history")) delete payload.history;
   return new Response(JSON.stringify(payload), {
     headers: {
       "content-type": "application/json; charset=utf-8",

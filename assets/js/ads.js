@@ -149,7 +149,8 @@
     [/^\/fear-greed-index\/$/, ["main .fg-hero", "after"], ['main section[aria-label="Fear and Greed calendar"]', "after"], ["main .fgx-faq", "before"]],
     [/^\/bitcoin-outlook\/$/, ["main .ol-panel", "after"], ["main .ol-chart", "after"], ["main .bo-faq", "before"]],
     [/^\/tools\/calculators\/$/, ["#calc", "after"], ["#fees-guide", "before"], ["main .bo-faq", "before"]],
-    [/^\/markets\/[a-z]+\/$/, ["main .ol-panel", "after"], ["main .ol-prose", "before"]]
+    [/^\/markets\/stablecoins\/$/, ['[data-cg="sc-hero"]', "after"], ['[data-cg="sc-total"]', "after"], ['[data-cg="sc-duel"]', "after"]],
+    [/^\/markets\/(?!stablecoins\/)[a-z]+\/$/, ["main .ol-panel", "after"], ["main .ol-prose", "before"]]
   ];
   function dataPage() {
     DATA_PAGES.forEach(function (d) {
