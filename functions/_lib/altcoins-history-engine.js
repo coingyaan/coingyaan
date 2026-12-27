@@ -48,7 +48,7 @@ function basket(coins, ids, from, to) {
   for (let d = from; d <= to; d++) {
     if (ids.filter((id) => !at(coins[id], "m", d)).length <= ids.length * 0.2) days.push(d);
   }
-  return ids.filter((id) => days.every((d) => at(coins[id], "m", d)));
+  return ids.filter((id) => days.length > 0 && days.every((d) => at(coins[id], "m", d)));
 }
 
 export function computeSeries(coins, idxIds, capIds, from, to) {

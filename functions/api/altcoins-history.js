@@ -8,7 +8,8 @@ export async function onRequestGet({ env }) {
   return new Response(body || JSON.stringify({ status: "collecting", series: [], movers: null }), {
     headers: {
       "content-type": "application/json; charset=utf-8",
-      "cache-control": "public, max-age=300",
+      // do not let browsers hold on to the empty "collecting" answer
+      "cache-control": body ? "public, max-age=300" : "no-store",
       "access-control-allow-origin": "*",
     },
   });

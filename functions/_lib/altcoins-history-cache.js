@@ -6,7 +6,7 @@
 import { EXCLUDE, REFRESH } from "./altcoins-config.js";
 import { HIST, BTC, dayIso, computeSeries, computeMovers, isPegged } from "./altcoins-history-engine.js";
 
-export const RAW_KEY = "altcoins:hist:raw:v1";
+export const RAW_KEY = "altcoins:hist:raw:v2";
 export const VIEW_KEY = "altcoins:hist:v1";
 const API = "https://api.coinlore.net/api/";
 const UA = { "User-Agent": "CoinGyaan/1.0 (+https://coingyaan.com)" };
@@ -59,7 +59,8 @@ const eligible = (c) => {
 
 // One coin in the engine's shape. Market cap is an estimate: price times today's supply.
 function coin(info, prices, d0) {
-  const supply = +info.circulating_supply;
+  // the listings call names it csupply
+  const supply = +info.csupply;
   const p = prices.map((v) => (v > 0 ? +(+v).toPrecision(7) : null));
   return {
     s: String(info.symbol).toUpperCase(), n: info.name, slug: SLUG[info.nameid] || info.nameid,
