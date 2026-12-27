@@ -332,7 +332,7 @@
       title: "Crypto Fear and Greed Index: " + fng[last] + " (" + ZONES[zi(fng[last])].name + ")",
       timeframe: (range === "All" ? (limited ? "All readings held" : "All history") : range + " view") + ", " + date(from) + " to " + date(last),
       stamp: (last >= today() ? "Latest reading " : "Delayed, latest reading ") + date(last) + " (UTC)",
-      source: cover + " Sentiment: Alternative.me." + (priced ? " Price: Binance daily close." : "") + (limited ? " Full history was unavailable." : ""),
+      source: cover + (priced ? " Price: Binance daily close." : "") + (limited ? " Full history was unavailable." : ""),
       legend: legend, file: "fear-and-greed-history-" + range.toLowerCase(),
       share: "Crypto Fear and Greed Index: " + fng[last] + " (" + ZONES[zi(fng[last])].name + ") on " + date(last) + ", via CoinGyaan",
       chart: window.CGSnap.grab(q("chart"), chart, function (i, n) {
@@ -357,7 +357,7 @@
       title: "Fear & Greed Gauge Snapshot",
       timeframe: "Crypto Fear and Greed Index",
       stamp: (fresh ? "Reading for " : "Delayed, latest reading is for ") + date(last) + " (UTC)",
-      source: "Source: Alternative.me." + (limited ? " Full history was unavailable. Data held: " + date(first) + " to " + date(last) + "." : ""),
+      source: limited ? "Full history was unavailable. Data held: " + date(first) + " to " + date(last) + "." : "",
       legend: [], file: "fear-and-greed-gauge",
       share: "Crypto Fear and Greed Index today: " + v + " out of 100 (" + name + "), " + date(last) + ", via CoinGyaan",
       panel: { h: 1010, mark: [800, 385, 42], draw: function (ctx, x, y, w, k) {
