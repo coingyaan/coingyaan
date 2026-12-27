@@ -66,18 +66,30 @@
   }
 
   /* ---------- overview ---------- */
+  // Speedometer. Segments sit at the real classification boundaries, so the needle and the label always agree.
   function gauge(v) {
-    function pt(s, r) { var a = Math.PI * (1 - s / 100); return (150 + r * Math.cos(a)).toFixed(1) + " " + (145 - r * Math.sin(a)).toFixed(1); }
-    var from = 0, out = "";
-    ZONES.forEach(function (z) {
-      var to = z.max === 100 ? 100 : z.max + 0.5;
-      out += '<path d="M' + pt(from, 118) + " A118 118 0 0 1 " + pt(to, 118) + '" fill="none" stroke="' + z.color + '" stroke-width="14" opacity="' + (zi(v) === ZONES.indexOf(z) ? 1 : 0.32) + '"/>';
-      from = to;
+    var EDGES = [0, 25.5, 46.5, 54.5, 75.5, 100], FILL = ["#9b2f26", "#c2741f", "#c9a227", "#2fa552", "#1f6b3a"];
+    var CX = 200, CY = 196, R = 152, IN = 84;
+    function pt(s, r) { var a = Math.PI * (1 - s / 100); return (CX + r * Math.cos(a)).toFixed(1) + " " + (CY - r * Math.sin(a)).toFixed(1); }
+    var out = "";
+    ZONES.forEach(function (z, i) {
+      var a = EDGES[i], b = EDGES[i + 1];
+      out += '<path class="fgx-seg" d="M' + pt(a, R) + " A" + R + " " + R + " 0 0 1 " + pt(b, R) + " L" + pt(b, IN) + " A" + IN + " " + IN + " 0 0 0 " + pt(a, IN) + 'Z" fill="' + FILL[i] + '"/>';
     });
-    var m = pt(v, 118).split(" ");
-    out += '<circle cx="' + m[0] + '" cy="' + m[1] + '" r="10" fill="#fff" stroke="' + ZONES[zi(v)].color + '" stroke-width="4"/>';
-    out += '<text x="32" y="162" text-anchor="middle">0</text><text x="268" y="162" text-anchor="middle">100</text>';
-    return '<svg viewBox="0 0 300 168" role="img" aria-label="Score ' + v + ' out of 100">' + out + "</svg>";
+    ZONES.forEach(function (z, i) {
+      var mid = (EDGES[i] + EDGES[i + 1]) / 2, at = pt(mid, i === 2 ? 118 : 120).split(" "), words = z.name.split(" ");
+      // the Neutral segment is narrow, so its name runs along the radius
+      out += '<text class="fgx-seg-name" x="' + at[0] + '" y="' + at[1] + '"' + (i === 2 ? ' transform="rotate(' + (mid * 1.8 - 180) + " " + at.join(" ") + ')"' : "") + ">" +
+        words.map(function (w, k) { return '<tspan x="' + at[0] + '" dy="' + (k ? "1.15em" : (words.length > 1 ? "-.22em" : ".35em")) + '">' + w + "</tspan>"; }).join("") + "</text>";
+    });
+    [0, 25, 50, 75, 100].forEach(function (s) {
+      var a = pt(s, R + 3).split(" "), b = pt(s, R + 11).split(" "), c = pt(s, R + 24).split(" ");
+      out += '<line class="fgx-tick" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/><text class="fgx-num" x="' + c[0] + '" y="' + c[1] + '" dy=".35em">' + s + "</text>";
+    });
+    out += '<g class="fgx-needle" transform="rotate(' + (v * 1.8) + " " + CX + " " + CY + ')"><line x1="' + CX + '" y1="' + CY + '" x2="' + (CX - 80) + '" y2="' + CY + '"/>' +
+      '<path d="M' + (CX - 94) + " " + CY + " l16 -7 v14 Z" + '"/></g>';
+    out += '<circle class="fgx-pivot" cx="' + CX + '" cy="' + CY + '" r="11"/><circle cx="' + CX + '" cy="' + CY + '" r="4.5" fill="#fff"/>';
+    return '<svg viewBox="0 6 400 204" role="img" aria-label="Score ' + v + " out of 100, " + ZONES[zi(v)].name + '">' + out + "</svg>";
   }
 
   function past(key, days) {
@@ -298,8 +310,83 @@
     overview(); chart(); calendar(); table();
   }
 
+  /* ---------- chart snapshot: reads what the chart is showing ---------- */
+  function coverage(src, from, to) {
+    var n = 0, a = null, b = null;
+    for (var d = from; d <= to; d++) if (src[d] !== undefined) { n++; if (a === null) a = d; b = d; }
+    return { n: n, from: a, to: b, missing: to - from + 1 - n };
+  }
+  function days(n) { return n.toLocaleString("en-US") + (n === 1 ? " day" : " days"); }
+  function snapshot() {
+    if (first === null) return null;
+    var svg = q("chart").querySelector("svg"); if (!svg) return null;
+    var span = RANGES.filter(function (r) { return r[0] === range; })[0][1];
+    var from = span ? Math.max(first, last - span + 1) : first;
+    var s = coverage(fng, from, last), p = coverage(price, from, last), priced = p.n > 0;
+    var legend = [{ label: "Fear & Greed score (left)", color: "#e2e8f0" }];
+    if (priced) legend.push({ label: "Bitcoin price (right)", color: "#f59e0b" });
+    ZONES.forEach(function (z) { legend.push({ label: z.name + " zone", color: z.color }); });
+    var cover = "Sentiment coverage: " + days(s.n) + ", " + date(s.from) + " to " + date(s.to) + (s.missing ? ", " + days(s.missing) + " missing" : "") + ". " +
+      (priced ? "Bitcoin price coverage: " + days(p.n) + ", " + date(p.from) + " to " + date(p.to) + "." : "Bitcoin price was not available.");
+    return {
+      title: "Crypto Fear and Greed Index: " + fng[last] + " (" + ZONES[zi(fng[last])].name + ")",
+      timeframe: (range === "All" ? (limited ? "All readings held" : "All history") : range + " view") + ", " + date(from) + " to " + date(last),
+      stamp: (last >= today() ? "Latest reading " : "Delayed, latest reading ") + date(last) + " (UTC)",
+      source: cover + " Sentiment: Alternative.me." + (priced ? " Price: Binance daily close." : "") + (limited ? " Full history was unavailable." : ""),
+      legend: legend, file: "fear-and-greed-history-" + range.toLowerCase(),
+      share: "Crypto Fear and Greed Index: " + fng[last] + " (" + ZONES[zi(fng[last])].name + ") on " + date(last) + ", via CoinGyaan",
+      chart: window.CGSnap.grab(q("chart"), chart, function (i, n) {
+        return window.CGSnap.axisDate(Math.round(from + (last - from) * i / (n - 1)) * DAY, from * DAY, last * DAY);
+      })
+    };
+  }
+  /* ---------- gauge snapshot: today's reading only ---------- */
+  var METER = ["#9b2f26", "#c2741f", "#c9a227", "#2fa552", "#1f6b3a"], INK = ["#f87171", "#fb923c", "#facc15", "#4ade80", "#34d399"];
+  function gaugeSnapshot() {
+    if (first === null) return null;
+    var v = fng[last], i = zi(v), name = ZONES[i].name, s = streak();
+    function past(label, back) {
+      var d = last - back;
+      return has(d) ? [label, String(fng[d]), ZONES[zi(fng[d])].name, date(d), INK[zi(fng[d])]] : [label, "n/a", "Not available", date(d), "#94a3b8"];
+    }
+    var cards = [past("Yesterday", 1), past("Last week", 7), past("Last month", 30),
+      ["Days in Extreme Fear", s.n ? s.n + (s.open ? "+" : "") : "0", s.n === 1 ? "consecutive day" : "consecutive days",
+        s.n ? (s.open ? "At least since " : "Since ") + date(last - s.n + 1) : "Not in Extreme Fear now", s.n ? INK[0] : "#e2e8f0"]];
+    var fresh = last >= today();
+    return {
+      title: "Fear & Greed Gauge Snapshot",
+      timeframe: "Crypto Fear and Greed Index",
+      stamp: (fresh ? "Reading for " : "Delayed, latest reading is for ") + date(last) + " (UTC)",
+      source: "Source: Alternative.me." + (limited ? " Full history was unavailable. Data held: " + date(first) + " to " + date(last) + "." : ""),
+      legend: [], file: "fear-and-greed-gauge",
+      share: "Crypto Fear and Greed Index today: " + v + " out of 100 (" + name + "), " + date(last) + ", via CoinGyaan",
+      panel: { h: 1010, mark: [800, 385, 42], draw: function (ctx, x, y, w, k) {
+        var cx = x + w / 2, cy = y + 520;
+        window.CGSnap.gauge(ctx, cx, cy, 430, v, ZONES.map(function (z) { return z.name; }), METER);
+        ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = INK[i]; ctx.font = "800 130px " + k.MONO; ctx.fillText(String(v), cx, cy + 160);
+        ctx.fillStyle = k.C.muted; ctx.font = "600 24px " + k.MONO; ctx.fillText("out of 100", cx, cy + 204);
+        ctx.fillStyle = INK[i]; ctx.font = "700 46px " + k.MONO; ctx.fillText(name.toUpperCase(), cx, cy + 270);
+        var gap = 20, cw = (w - 80 - gap * 3) / 4, top = cy + 310;
+        cards.forEach(function (c, n) {
+          var bx = x + 40 + n * (cw + gap), mid = bx + cw / 2;
+          k.box(ctx, bx, top, cw, 160, 12, k.C.bg, k.C.border);
+          ctx.fillStyle = k.C.muted; ctx.font = "600 19px " + k.SANS; ctx.fillText(c[0], mid, top + 34);
+          ctx.fillStyle = c[4]; ctx.font = "700 46px " + k.MONO; ctx.fillText(c[1], mid, top + 88);
+          ctx.fillStyle = k.C.text; ctx.font = "600 19px " + k.SANS; ctx.fillText(c[2], mid, top + 120);
+          ctx.fillStyle = k.C.muted; ctx.font = "500 17px " + k.SANS; ctx.fillText(c[3], mid, top + 146);
+        });
+        ctx.textAlign = "left";
+      } }
+    };
+  }
+
   function init() {
     if (!q("gauge")) return;
+    if (window.CGSnap) {
+      window.CGSnap.attach(q("ranges"), snapshot, true, { label: "Historical chart snapshot" });
+      window.CGSnap.attach(q("gauge").parentNode, gaugeSnapshot, false, { label: "Gauge snapshot", corner: true });
+    }
     var s = loadSentiment().catch(function () {}), p = loadPrice(START, 0).catch(function () {});
     s.then(function () { if (first !== null) overview(); });
     Promise.all([s, p]).then(render);

@@ -5,9 +5,15 @@
 .fgx .fg-hero{grid-template-columns:320px minmax(0,1fr);gap:30px;padding:22px;margin:22px 0 14px;border-top:2px solid var(--gold)}
 .fgx-now{text-align:center}
 .fgx-k{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);display:block}
-.fgx-gauge{max-width:280px;margin:8px auto 0} .fgx-gauge svg{display:block;width:100%}
-.fgx-gauge text{font-family:var(--mono);font-size:9px;fill:var(--dim)}
-.fgx-score{font-family:var(--mono);font-size:58px;font-weight:800;line-height:1;margin-top:-34px}
+.fgx-gauge{max-width:380px;margin:14px auto 0} .fgx-gauge svg{display:block;width:100%;overflow:visible}
+.fgx-gauge text{font-family:var(--mono);text-anchor:middle}
+.fgx-gauge .fgx-seg{stroke:var(--card,#111c2e);stroke-width:2.5}
+.fgx-gauge .fgx-seg-name{font-size:11.5px;font-weight:700;fill:#fff}
+.fgx-gauge .fgx-num{font-size:12px;font-weight:600;fill:var(--muted)}
+.fgx-gauge .fgx-tick{stroke:var(--dim);stroke-width:1.2}
+.fgx-gauge .fgx-needle line{stroke:#fff;stroke-width:4;stroke-linecap:round} .fgx-gauge .fgx-needle path{fill:#fff}
+.fgx-gauge .fgx-pivot{fill:var(--gold,#f59e0b);filter:drop-shadow(0 0 7px var(--gold,#f59e0b))}
+.fgx-score{font-family:var(--mono);font-size:58px;font-weight:800;line-height:1;margin-top:14px}
 .fgx-score small{font-size:17px;font-weight:600;color:var(--muted)}
 .fgx-class{font-size:19px;font-weight:700;margin-top:8px}
 .fgx-say{font-size:15px;line-height:1.7;color:var(--text);margin:0 0 16px}

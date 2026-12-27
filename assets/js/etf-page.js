@@ -461,6 +461,58 @@
       '<text x="' + (W - padX) + '" y="' + (H - 6) + '" text-anchor="end" fill="' + MUTE + '" font-size="10">' + last + '</text>';
   }
 
+  /* ---- chart snapshot: reads what each chart is showing ---- */
+  function fetched() { var t = Date.parse(P.asOf); return isFinite(t) ? " · fetched " + new Date(t).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC" : ""; }
+  // Legend colours are read from the bars as drawn, so they always match the chart.
+  function barColor(cls, other) { var r = document.querySelector('[data-cg="chart-main"] rect.' + cls); return r ? window.getComputedStyle(r).fill : other; }
+  function snapMain() {
+    if (!P || !chartDaily.length) return null;
+    var ok = E.rangeAvailable(chartDaily, range), rows = ok ? E.rangeRows(chartDaily, range) : chartDaily;
+    var title = view === "cum" ? "Bitcoin ETF Cumulative Net Flows" : view === "aum" ? "Bitcoin ETF Total Net Assets" : "Bitcoin ETF Daily Net Flows";
+    var label = ok ? (range === "All" ? "All history" : range + " view") : "All records held";
+    return {
+      title: title,
+      timeframe: label + ", " + longDate(rows[0].date) + " to " + longDate(rows[rows.length - 1].date),
+      stamp: "Report date " + longDate(rows[rows.length - 1].date) + fetched(),
+      source: "US spot Bitcoin ETFs by reporting day. " + rows.length + " trading days shown. Nothing is filled in.",
+      legend: view === "daily" ? [{ label: "Net inflow", color: barColor("up", GREEN) }, { label: "Net outflow", color: barColor("dn", RED) }] : [{ label: view === "cum" ? "Cumulative net flow" : "Total net assets", color: "#60a5fa" }],
+      file: "bitcoin-etf-" + (view === "daily" ? "net-flows" : view === "cum" ? "cumulative-flows" : "net-assets") + "-" + (ok ? range.toLowerCase() : "all"),
+      share: title + " (" + label + ") on CoinGyaan",
+      chart: window.CGSnap.grab(q("chart-main"), drawMain, mainAxis(rows))
+    };
+  }
+  // Chart labels are short dates of rows, in order. Each is rewritten from the row it names.
+  function mainAxis(rows) {
+    var from = Date.parse(rows[0].date), to = Date.parse(rows[rows.length - 1].date), next = 0;
+    return function (i, n, text) {
+      for (var k = next; k < rows.length; k++) if (shortDate(rows[k].date) === text) { next = k + 1; return window.CGSnap.axisDate(Date.parse(rows[k].date), from, to); }
+      return text;
+    };
+  }
+  function snapCompare() {
+    var btn = q("range-cmp") && q("range-cmp").querySelector("button.on");
+    if (!P || !btn || !P.price || !P.price.length) return null;
+    var key = btn.getAttribute("data-range"), n = key === "all" ? "all" : parseInt(key, 10);
+    var rows = sliceN(P.daily || [], n);
+    // Exported only when a genuine price series covers the period on screen.
+    var priced = sliceN(P.price, n).filter(function (x) { return has(x.close); });
+    if (!rows.length || priced.length < 2) return null;
+    var label = btn.textContent.trim() + " view";
+    return {
+      title: "Bitcoin ETF Flows vs Bitcoin Price",
+      timeframe: label + ", " + longDate(rows[0].date) + " to " + longDate(rows[rows.length - 1].date),
+      stamp: "Report date " + longDate(rows[rows.length - 1].date) + fetched(),
+      source: "US spot Bitcoin ETFs by reporting day. " + rows.length + " trading days of flows and " + priced.length + " price readings. Price sits above, daily flows below. Shown together for context. Correlation is not causation.",
+      legend: [{ label: "Bitcoin price", color: AMBER }, { label: "Net inflow", color: GREEN }, { label: "Net outflow", color: RED }],
+      file: "bitcoin-etf-flows-vs-price-" + key, share: "Bitcoin ETF flows vs Bitcoin price on CoinGyaan",
+      chart: window.CGSnap.grab(q("chart-cmp"), null, function (i) { return longDate(rows[i ? rows.length - 1 : 0].date); })
+    };
+  }
+  if (window.CGSnap) {
+    window.CGSnap.attach(q("ranges"), snapMain, true);
+    window.CGSnap.attach(q("range-cmp"), snapCompare, true);
+  }
+
   function na() { return '<div class="etf-na">Chart data unavailable for this range.</div>'; }
 
   function age(s) {

@@ -153,6 +153,51 @@
     }).join("");
   }
 
+  /* ---- snapshot of the probability panel: published values only ---- */
+  function snapshot() {
+    var p = lastPayload; if (!p || !p.data) return null;
+    var d = p.data, at = Date.parse(p.asOf), up = d.bias.upside, down = d.bias.downside;
+    var sc = p.scores || {}, keys = ["trend", "momentum", "funding", "oi", "etf", "fng"];
+    var n = keys.filter(function (k) { return sc[k] != null; }).length;
+    var stance = d.stance.charAt(0).toUpperCase() + d.stance.slice(1);
+    var metrics = [["Price", "$" + Number(d.price).toLocaleString("en-US")], ["Direction", d.direction], ["Confidence", d.confidenceLabel + " (" + d.confidence + ")"],
+      ["Risk", d.risk], ["Market condition", d.condition], ["Momentum", d.momentum], ["Expected 24 hour range", d.expectedRange.display + "  (\u00b1" + d.expectedRange.pct + "%)"]];
+    return {
+      title: "Bitcoin Market Outlook Snapshot",
+      timeframe: "Next 24 hours",
+      stamp: isFinite(at) ? "Reading as of " + new Date(at).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC" + (p.status === "stale" ? " (delayed)" : "") : "",
+      source: "CoinGyaan six signal model, " + n + " of 6 signals available. A probability is not a guarantee and this is not financial advice.",
+      legend: [], file: "bitcoin-market-outlook-snapshot",
+      share: "Bitcoin Market Outlook: " + d.upsideProbability + "% upside probability over the next 24 hours, via CoinGyaan",
+      panel: { h: 640, mark: [800, 590], draw: function (ctx, x, y, w, k) {
+        var C = k.C, lx = x + 56, lw = 620, rx = x + 780, end = x + w - 56;
+        ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+        ctx.font = "600 22px " + k.SANS; ctx.fillStyle = C.muted; ctx.fillText("Upside probability over the next 24 hours", lx, y + 72);
+        ctx.font = "800 150px " + k.MONO; ctx.fillStyle = C.text; ctx.fillText(d.upsideProbability + "%", lx, y + 232);
+        ctx.font = "700 36px " + k.SANS;
+        var lines = k.wrap(ctx, stance, lw); lines.forEach(function (l, i) { ctx.fillText(l, lx, y + 312 + i * 48); });
+        var by = y + 312 + lines.length * 48 + 16, split = lw * down / 100;
+        ctx.save(); k.box(ctx, lx, by, lw, 60, 12); ctx.clip();
+        ctx.fillStyle = "#ef4444"; ctx.fillRect(lx, by, split, 60); ctx.fillStyle = "#22c55e"; ctx.fillRect(lx + split, by, lw - split, 60); ctx.restore();
+        ctx.font = "600 22px " + k.SANS;
+        ctx.fillStyle = "#f87171"; ctx.fillText("Downside " + down + "%", lx, by + 100);
+        ctx.fillStyle = "#4ade80"; ctx.textAlign = "right"; ctx.fillText("Upside " + up + "%", lx + lw, by + 100);
+        ctx.strokeStyle = C.border; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(x + 728, y + 48); ctx.lineTo(x + 728, y + 540); ctx.stroke();
+        metrics.forEach(function (m, i) {
+          var my = y + 84 + i * 72, size = 26;
+          ctx.textAlign = "left"; ctx.font = "500 22px " + k.SANS; ctx.fillStyle = C.muted; ctx.fillText(m[0], rx, my);
+          var room = end - rx - ctx.measureText(m[0]).width - 28;
+          do { ctx.font = "700 " + size + "px " + k.MONO; size--; } while (ctx.measureText(m[1]).width > room && size > 16);
+          ctx.textAlign = "right"; ctx.fillStyle = C.text; ctx.fillText(m[1], end, my);
+          if (i < metrics.length - 1) { ctx.beginPath(); ctx.moveTo(rx, my + 30); ctx.lineTo(end, my + 30); ctx.stroke(); }
+        });
+        ctx.textAlign = "left";
+      } }
+    };
+  }
+  if (window.CGSnap) window.CGSnap.attach(q("p-stamp"), snapshot, true);
+
   function stampError() {
     var stamp = q("p-stamp");
     if (stamp) stamp.innerHTML = '<i class="dot"></i>Live data unavailable';

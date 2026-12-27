@@ -227,6 +227,31 @@
     if (box) { S.range[box.getAttribute("data-chart")] = b.getAttribute("data-range"); draw(box.getAttribute("data-chart")); }
   });
   var tm; window.addEventListener("resize", function () { clearTimeout(tm); tm = setTimeout(charts, 150); });
+  /* ---- chart snapshot: reads what the chart is showing ---- */
+  function snapshot(kind) {
+    var x = series(kind, S.range[kind]), p = x.pts;
+    if (p.length < 2) return null;
+    var last = p[p.length - 1], range = S.range[kind], weighted = kind === "oiw";
+    var legend = [{ label: "Positive funding", color: "#22c55e" }, { label: "Negative funding", color: "#ef4444" }];
+    if (S.price && p.some(function (o) { return has(o.p); })) legend.push({ label: "Bitcoin price (right axis)", color: "#f5c542" });
+    var title = weighted ? "BTC Open Interest Weighted Funding Rate" : "Bitcoin Funding Rate History";
+    var w = S.m && S.m.weighted;
+    return {
+      title: title,
+      timeframe: (range === "All" ? "All history" : range + " view") + ", " + (S.annual ? "annualised" : "per 8 hours") + ", " + (x.hourly ? "hourly" : "daily") + " readings",
+      stamp: "Latest reading " + new Date(last.t).toLocaleString("en-GB", Object.assign({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }, x.hourly ? { hour: "2-digit", minute: "2-digit" } : {})) + " UTC",
+      source: (weighted ? "BTC perpetual funding weighted by open interest" + (w && w.names ? " across " + w.names.join(", ") : "") + "."
+        : "Simple average of the exchanges reporting. Latest point covers " + last.n + " exchanges.") + " History here starts " + new Date(x.all[0].t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) + ".",
+      legend: legend, file: (weighted ? "btc-oi-weighted-funding-" : "btc-funding-rate-") + range.toLowerCase(),
+      share: title + " (" + range + ") on CoinGyaan",
+      chart: window.CGSnap.grab(q("chart-" + kind), function () { draw(kind); }, function (i, n) {
+        var x0 = p[0].t; return window.CGSnap.axisDate(x0 + i / (n - 1) * (last.t - x0), x0, last.t);
+      })
+    };
+  }
+  if (window.CGSnap) ["main", "oiw"].forEach(function (kind) {
+    window.CGSnap.attach(document.querySelector('.frx-ctl[data-chart="' + kind + '"]'), function () { return snapshot(kind); });
+  });
   load();
   setInterval(load, 300000);
   setInterval(countdown, 60000);

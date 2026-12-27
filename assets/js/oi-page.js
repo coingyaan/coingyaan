@@ -279,6 +279,32 @@
     draw();
   });
   var tm; window.addEventListener("resize", function () { clearTimeout(tm); tm = setTimeout(draw, 150); });
+  /* ---- chart snapshot: reads what the chart is showing ---- */
+  function day(ms) { return new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); }
+  function snapshot() {
+    if (!S.range) return null;
+    var d = chartData(), times = [], lines = [];
+    d.lines.forEach(function (l) {
+      var got = l.pts.filter(function (p) { return has(p[1]); });
+      if (got.length) { lines.push({ label: l.name, color: l.color }); got.forEach(function (p) { times.push(p[0]); }); }
+    });
+    if (times.length < 2) return null;
+    var title = d.priceOnly ? "Bitcoin Price (open interest history not yet published)" : "Bitcoin Open Interest" + (S.view === "total" ? "" : " by Exchange");
+    return {
+      title: title,
+      timeframe: (S.range === "All" ? "All history" : S.range + " view") + ", " + day(Math.min.apply(null, times)) + " to " + day(Math.max.apply(null, times)) + (d.priceOnly ? "" : ", " + (d.daily ? "daily" : "hourly") + " readings, in " + S.unit),
+      stamp: "Latest reading " + new Date(Math.max.apply(null, times)).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC",
+      source: d.priceOnly ? "Bitcoin price candles. No open interest is estimated." :
+        "Tracked means BTC futures on " + names().join(", ") + ". It is not market wide open interest.",
+      legend: lines, file: "btc-open-interest-" + S.range.toLowerCase(),
+      share: (d.priceOnly ? "Bitcoin price" : "Bitcoin open interest") + " (" + S.range + ") on CoinGyaan",
+      chart: window.CGSnap.grab(q("chart"), draw, function (i, n) {
+        var a = Math.min.apply(null, times), b = Math.max.apply(null, times);
+        return window.CGSnap.axisDate(a + i / (n - 1) * (b - a), a, b);
+      })
+    };
+  }
+  if (window.CGSnap) window.CGSnap.attach(document.querySelector(".oix-ctl"), snapshot);
   load();
   setInterval(load, 300000);
 })();
