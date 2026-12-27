@@ -1,5 +1,5 @@
-// CoinGyaan · Altcoins cache + refresh. Dominance from CoinPaprika/Coinlore,
-// top-coin 30d performance from CoinPaprika for the Altcoin Season Index.
+// CoinGyaan · Altcoins cache + refresh. Dominance from CoinLore,
+// the Altcoin Season Index from the stored 90 day history.
 // Stores previous dominance to derive a trend over time. Reuses OUTLOOK_KV.
 
 import { computeAltcoins } from "./altcoins-engine.js";
@@ -20,33 +20,21 @@ async function getJson(url, timeout = 4500) {
 }
 
 async function dominance() {
-  const cp = await getJson("https://api.coinpaprika.com/v1/global");
-  if (cp?.bitcoin_dominance_percentage != null) return parseFloat(cp.bitcoin_dominance_percentage);
   const cl = await getJson("https://api.coinlore.net/api/global/");
   const d = Array.isArray(cl) ? cl[0]?.btc_d : null;
   return d != null ? parseFloat(d) : null;
 }
 
-// Top coins with 7d performance from Coinlore (light, edge-friendly).
-// Returns { btcChange, alts:[{symbol,name,change}] }
-async function performance() {
-  const d = await getJson("https://api.coinlore.net/api/tickers/?start=0&limit=100", 6000);
-  const rows = d?.data;
-  if (!Array.isArray(rows) || !rows.length) return { btcChange: null, alts: [] };
-  let btcChange = null;
-  const alts = [];
-  for (const r of rows) {
-    const sym = (r.symbol || "").toUpperCase();
-    const chg = r.percent_change_7d;
-    if (sym === "BTC") { if (chg != null) btcChange = parseFloat(chg); continue; }
-    if (EXCLUDE.has(sym)) continue;
-    if (chg == null || chg === "") continue;
-    const v = parseFloat(chg);
-    if (!Number.isFinite(v)) continue;
-    alts.push({ symbol: sym, name: r.name || sym, change: v });
-    if (alts.length >= PARAMS.topN) break;
-  }
-  return { btcChange, alts };
+// The 90 day index is built by altcoins-history-cache.js from daily prices.
+// Until that history exists there is no reading, and nothing is substituted.
+async function season(env) {
+  try {
+    const v = JSON.parse(await env.OUTLOOK_KV.get("altcoins:hist:v1"));
+    const r = v.series[v.series.length - 1];
+    // a reading more than three days old is not today's reading
+    if (Date.now() / 86400000 - r[0] > 3) return null;
+    return { index: r[1], outperform: r[2], total: r[3], gainers: v.movers ? v.movers.gainers : null };
+  } catch { return null; }
 }
 
 async function prevDominance(env) {
@@ -59,9 +47,9 @@ async function prevDominance(env) {
 
 export async function refreshAltcoins(env) {
   if (!(await staleEnough(env, REFRESH.kvKey, REFRESH.refetchSeconds))) return { ok: true, skipped: true };
-  const [dom, perf, prev] = await Promise.all([dominance(), performance(), prevDominance(env)]);
-  if (dom == null && (!perf.alts || !perf.alts.length)) return { ok: false, reason: "no altcoin data" };
-  const out = computeAltcoins({ dominance: dom, btcChange: perf.btcChange, alts: perf.alts, prevDominance: prev });
+  const [dom, alt, prev] = await Promise.all([dominance(), season(env), prevDominance(env)]);
+  if (dom == null && !alt) return { ok: false, reason: "no altcoin data" };
+  const out = computeAltcoins({ dominance: dom, season: alt, prevDominance: prev });
   await putIfChanged(env, REFRESH.kvKey, out);
   return { ok: true, altcoins: out };
 }

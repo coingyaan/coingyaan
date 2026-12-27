@@ -1,33 +1,21 @@
-// CoinGyaan · Altcoins engine v1
-// Reads BTC dominance and computes the Altcoin Season Index (share of top coins
-// beating Bitcoin over the window). Data providers can change; the read is ours.
+// CoinGyaan · Altcoins engine v2
+// Turns BTC dominance and the 90 day Altcoin Season Index (computed by
+// altcoins-history-engine.js) into labels. Data providers can change; the read is ours.
 
 import { PARAMS } from "./altcoins-config.js";
 
 const P = PARAMS;
 
-export function computeAltcoins({ dominance, btcChange, alts, prevDominance }) {
-  const haveSeason = Number.isFinite(btcChange) && Array.isArray(alts) && alts.length >= 10;
-
-  let index = null, outperform = null, total = null, movers = [], gainers = null;
-  if (haveSeason) {
-    const list = alts.slice(0, P.topN);
-    total = list.length;
-    outperform = list.filter((a) => Number.isFinite(a.change) && a.change > btcChange).length;
-    gainers = list.filter((a) => Number.isFinite(a.change) && a.change > 0).length;
-    index = Math.round((outperform / total) * 100);
-    movers = list
-      .filter((a) => Number.isFinite(a.change))
-      .sort((a, b) => b.change - a.change)
-      .slice(0, P.moversCount)
-      .map((a) => ({ symbol: a.symbol, name: a.name, change: +a.change.toFixed(1) }));
-  }
+export function computeAltcoins({ dominance, season, prevDominance }) {
+  const index = season ? season.index : null;
+  const outperform = season ? season.outperform : null, total = season ? season.total : null;
+  const gainers = season ? season.gainers : null;
 
   // market breadth label from the season index
   let breadth = "Unavailable", breadthTone = "neutral";
   if (index != null) {
     if (index >= P.expandMid) { breadth = "Improving"; breadthTone = "up"; }
-    else if (index >= P.compressLow) { breadth = "Mixed"; breadthTone = "neutral"; }
+    else if (index > P.compressLow) { breadth = "Mixed"; breadthTone = "neutral"; }
     else { breadth = "Weakening"; breadthTone = "down"; }
   }
 
@@ -36,7 +24,7 @@ export function computeAltcoins({ dominance, btcChange, alts, prevDominance }) {
   if (index == null) { label = "Unavailable"; outlook = "n/a"; tone = "neutral"; }
   else if (index >= P.seasonHigh) { label = "Altcoin Season"; outlook = "Alt Season"; tone = "up"; }
   else if (index >= P.expandMid) { label = "Alts Expanding"; outlook = "Expanding"; tone = "up"; }
-  else if (index >= P.compressLow) { label = "Bitcoin Leaning"; outlook = "Compressing"; tone = "down"; }
+  else if (index > P.compressLow) { label = "Bitcoin Leaning"; outlook = "Compressing"; tone = "down"; }
   else { label = "Bitcoin Season"; outlook = "BTC Season"; tone = "down"; }
 
   // dominance trend from the previous stored reading (self-accumulating)
@@ -69,6 +57,5 @@ export function computeAltcoins({ dominance, btcChange, alts, prevDominance }) {
       outperform, total, gainers, breadth, breadthTone, window: P.windowLabel,
       note, interpretation,
     },
-    movers,
   };
 }

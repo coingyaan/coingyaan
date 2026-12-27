@@ -6,6 +6,7 @@ import { refreshMarkets } from "../_lib/markets-cache.js";
 import { refreshFunding } from "../_lib/funding-cache.js";
 import { refreshOpenInterest } from "../_lib/oi-cache.js";
 import { refreshAltcoins } from "../_lib/altcoins-cache.js";
+import { refreshAltHistory } from "../_lib/altcoins-history-cache.js";
 import { refreshStablecoins } from "../_lib/stablecoins-cache.js";
 import { refreshEthMetrics } from "../_lib/eth-metrics-cache.js";
 import { refreshETF } from "../_lib/etf-cache.js";
@@ -25,6 +26,7 @@ const ENGINES = {
   funding: refreshFunding,
   oi: refreshOpenInterest,
   altcoins: refreshAltcoins,
+  altHistory: (env) => refreshAltHistory(env),
   stablecoins: refreshStablecoins,
   ethMetrics: refreshEthMetrics,
   etf: (env) => refreshETF(env),
@@ -40,7 +42,7 @@ export const GROUPS = {
   btc: ["outlook", "etf"],
   alts: ["ethOutlook", "solOutlook", "markets"],
   market: ["funding", "oi", "movement", "candles", "fng", "coinalyze"],
-  context: ["altcoins", "stablecoins", "ethMetrics", "network", "macro"],
+  context: ["altcoins", "altHistory", "stablecoins", "ethMetrics", "network", "macro"],
 };
 
 export async function onRequest(context) {

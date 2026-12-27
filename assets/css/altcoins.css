@@ -1,0 +1,80 @@
+/* CoinGyaan · /markets/altcoins/ only. Uses the site tokens from coingyaan.css. */
+.al-card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:14px;padding:18px 20px;min-width:0}
+.al-card h2{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:0}
+.al-card h3{font-size:14px;font-weight:600;margin:20px 0 10px}
+.al-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:12px}
+.al-head h2{margin-right:auto}
+.al-k{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+.al-src{font-size:11.5px;color:var(--dim);line-height:1.6;margin:12px 0 0}
+.al-top{margin-top:22px;border-top:2px solid var(--gold)}
+.al-over{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.al-over>div{border:1px solid var(--border2);background:var(--bg);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:5px}
+.al-over b{font-family:var(--mono);font-size:28px;line-height:1.1;letter-spacing:-.03em}
+.al-over small{font-size:11.5px;color:var(--muted);line-height:1.5}
+.al-t-alt{color:#22c55e}.al-t-neutral{color:#f59e0b}.al-t-btc{color:#60a5fa}
+.al-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:14px;margin-top:14px;align-items:stretch}
+.al-big{font-family:var(--mono);font-size:58px;font-weight:800;letter-spacing:-.05em;line-height:1;margin:6px 0 8px}
+.al-big small{font-size:16px;color:var(--dim);letter-spacing:0}
+.al-class{font-size:19px;font-weight:700;margin-bottom:12px}
+.al-scale{position:relative;height:8px;border-radius:5px;background:linear-gradient(90deg,#3b82f6 0 25%,#475569 25% 75%,#22c55e 75% 100%)}
+.al-scale i{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px var(--bg)}
+.al-ends{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:6px}
+.al-note{color:var(--muted);font-size:13.5px;line-height:1.65;margin:14px 0}
+.al-kv{margin:0}
+.al-kv>div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--border2)}
+.al-kv dt{font-size:12.5px;color:var(--muted)}
+.al-kv dd{margin:0;font-family:var(--mono);font-size:13px;font-weight:700;text-align:right}
+.al-seg{display:flex;gap:2px;background:var(--bg);border:1px solid var(--border2);border-radius:8px;padding:3px}
+.al-seg button{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--muted);background:none;border:0;border-radius:5px;padding:6px 9px;cursor:pointer}
+.al-seg button.on{background:var(--border);color:var(--text)}
+.al-cam{display:inline-flex}
+.al-head>.al-k{margin-right:auto}
+.al-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11.5px;color:var(--muted);min-height:18px}
+.al-legend button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:2px 0;color:inherit;font:inherit;cursor:pointer}
+.al-legend button.off{opacity:.45;text-decoration:line-through}
+.al-legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.al-chart{position:relative;height:360px;margin-top:6px}
+.al-chart svg{display:block;width:100%;height:100%;touch-action:pan-y}
+.al-chart text{font-family:var(--mono);font-size:10px;fill:var(--dim)}
+.al-tip{position:absolute;top:6px;pointer-events:none;background:#0b1120;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-family:var(--mono);font-size:11px;line-height:1.7;white-space:nowrap;color:var(--text);z-index:2}
+.al-tip b{display:block;color:var(--gold)}
+.al-empty{color:var(--dim);font-size:13px;text-align:center;padding:60px 10px;margin:0}
+.al-sec{margin-top:14px}
+.al-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.al-cats>div{border:1px solid var(--border2);border-top-width:2px;background:var(--bg);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:5px}
+.al-cats>div.btc{border-top-color:#3b82f6}.al-cats>div.neutral{border-top-color:#64748b}.al-cats>div.alt{border-top-color:#22c55e}
+.al-cats b{font-family:var(--mono);font-size:26px}
+.al-cats small{font-size:11.5px;color:var(--muted);line-height:1.55}
+.al-strip{display:flex;height:34px;border-radius:6px;overflow:hidden;background:var(--bg);border:1px solid var(--border2)}
+.al-strip span{min-width:0}
+.al-strip .btc{background:#3b82f6}.al-strip .neutral{background:#475569}.al-strip .alt{background:#22c55e}.al-strip .gap{background:repeating-linear-gradient(45deg,transparent 0 3px,#1e2d45 3px 6px)}
+.al-scroll{max-height:280px;overflow:auto;border:1px solid var(--border2);border-radius:10px}
+.al-scroll table{width:100%;border-collapse:collapse;font-size:12.5px}
+.al-scroll th{position:sticky;top:0;background:var(--card);text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:9px 12px}
+.al-scroll td{padding:9px 12px;border-top:1px solid var(--border2)}
+.al-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.al-up{border-top:2px solid #22c55e}.al-dn{border-top:2px solid #ef4444}
+.al-list{list-style:none;margin:12px 0 0;padding:0;counter-reset:r}
+.al-list li{display:grid;grid-template-columns:22px minmax(0,1fr) 72px;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--border2);counter-increment:r}
+.al-list li::before{content:counter(r);font-family:var(--mono);font-size:11px;color:var(--dim)}
+.al-name a{color:inherit;text-decoration:none}.al-name a:hover{color:var(--gold);text-decoration:underline}
+.al-credit{font-size:11.5px;margin:12px 0 0;text-align:right}.al-credit a{color:var(--dim)}
+.al-name{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.al-name small{color:var(--dim);margin-left:6px;font-family:var(--mono)}
+.al-rel{font-family:var(--mono);font-size:13px;font-weight:700;text-align:right}
+.al-bar{grid-column:2 / 4;height:4px;border-radius:3px;background:var(--bg);overflow:hidden}
+.al-bar i{display:block;height:100%}
+.al-up .al-rel{color:#22c55e}.al-up .al-bar i{background:#22c55e}
+.al-dn .al-rel{color:#f87171}.al-dn .al-bar i{background:#ef4444}
+@media (max-width:900px){
+  .al-hero,.al-duo{grid-template-columns:minmax(0,1fr)}
+  .al-over{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .al-over>div:first-child{grid-column:1 / -1}
+}
+@media (max-width:600px){
+  .al-card{padding:16px 14px}
+  .al-cats{grid-template-columns:minmax(0,1fr)}
+  .al-chart{height:300px}
+}
+@media(max-width:1120px){main.wrap.ol{padding-left:20px;padding-right:20px}}
+@media(max-width:600px){main.wrap.ol{padding-left:16px;padding-right:16px}}
