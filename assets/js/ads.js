@@ -139,6 +139,7 @@
     }
     place(document.querySelector('[data-cg-ad="home-top"]'), "fill", SLOTS.homeTop, "home");
     place(document.querySelector('[data-cg-ad="home-outlook"]'), "fill", SLOTS.homeOutlook, "home");
+    place(document.querySelector('[data-cg-ad="home-sentiment"]'), "fill", SLOTS.homeTop, "home");
   }
 
   /* ---------- Data pages: one unit below the main block, one or two further down ---------- */
