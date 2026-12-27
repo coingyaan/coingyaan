@@ -110,6 +110,86 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many Bitcoins are there?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The supply is capped at 21 million. Close to 20 million have been mined, which leaves about 1 million still to come. The last fraction is expected to be mined around the year 2140."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to mine one Bitcoin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The network adds a block about every 10 minutes and each block currently creates 3.125 new coins. That is roughly 450 new coins a day shared across all miners. How long one miner needs depends on their share of the total computing power."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I buy less than one Bitcoin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. One Bitcoin divides into 100 million units called satoshis, so you can buy a small fraction. Exchanges usually set their own minimum order size."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Bitcoin a good investment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That depends on your goals and how much loss you can accept. The price has fallen more than 70% from a peak more than once. CoinGyaan provides information only and does not give investment advice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Bitcoin halving and when is the next one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The halving cuts the mining reward in half every 210,000 blocks, which is about every four years. The last one was in April 2024 and the next is expected in 2028."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does rising Bitcoin dominance mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bitcoin is gaining value faster than the rest of the market or losing it more slowly. It does not by itself mean the Bitcoin price is going up."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does falling Bitcoin dominance mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Other assets are growing faster than Bitcoin or falling less. Some of that can come from new stablecoin supply rather than from interest in altcoins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Bitcoin dominance a reliable indicator of altcoin season?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a useful clue but not enough on its own. Stablecoins and new tokens can push the figure down while most altcoins still lag Bitcoin. Check it against an altcoin season index."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I see historical Bitcoin prices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The price chart on this page shows candles back to August 2017. The monthly returns table shows how each full month closed."
+      }
+    }
+  ]
+}
+</script>
 <meta name="google-adsense-account" content="ca-pub-9704432095241296" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9704432095241296" crossorigin="anonymous"></script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/coingyaan-favicon-32x32.png" />
@@ -120,6 +200,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/coingyaan.css" />
+<link rel="stylesheet" href="/assets/css/bitcoin.css?v=2" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXY9ZZ543X"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DXY9ZZ543X');</script>
 <!-- IMAGE-TODO: dedicated Brand v1 hero illustration pending. Using Brand Hero v1 as fallback per Image & Brand Policy. -->
@@ -129,73 +210,115 @@
 <main class="wrap ol" data-asset="btc">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/markets/">Markets</a><span>/</span><span>Bitcoin</span></nav>
   <span class="page-eyebrow">Markets</span>
-  <h1>Bitcoin Market <em class="gold-em">Dashboard</em></h1>
-  <p class="page-lead">A wider view of the Bitcoin market: price, funding rate, open interest, sentiment and momentum side by side.</p>
+  <h1>Bitcoin Price and <em class="gold-em">Dominance</em></h1>
+  <p class="page-lead">Follow the Bitcoin price, its share of the crypto market and how each month has performed since 2017.</p>
 
-  <section class="ol-panel" aria-label="Bitcoin outlook">
-    <div class="ol-phd">
-      <span class="ol-phd-t"><i class="dot"></i>CoinGyaan Outlook · BTC</span>
-      <span class="bmo-live" data-cg="h-stamp"><i class="dot"></i>Loading live data</span>
-    </div>
-    <div class="ol-verdict">
-      <div class="ol-vmain">
-        <div class="ol-big"><span data-cg="h-upside">--</span><b>%</b></div>
-        <div class="bmo-cap">Upside probability over the next 24 hours</div>
-        <div class="ol-dir" data-cg="h-stance">Reading the market</div>
-        <p class="bmo-note" data-cg="h-summary">Fetching Bitcoin signals.</p>
-        <div class="bmo-bias" style="margin-top:16px">
-          <div class="bias-bar"><span class="bias-down" data-cg="h-bias-down" style="width:50%">50%</span><span class="bias-up" data-cg="h-bias-up" style="width:50%">50%</span></div>
-          <div class="bias-legend"><span class="down" data-cg="h-legend-down">Downside 50% &#8595;</span><span class="up" data-cg="h-legend-up">&#8593; Upside 50%</span></div>
-        </div>
+  <div class="bm-price" data-cg="bm-price">
+    <section class="bm-card" aria-labelledby="bm-chart-h">
+      <div class="bm-head">
+        <h2 id="bm-chart-h">Bitcoin price chart</h2>
+        <div class="bm-seg" data-seg="tf" role="group" aria-label="Chart range"><button type="button" data-v="1D">1D</button><button type="button" data-v="1W">1W</button><button type="button" data-v="1M">1M</button><button type="button" data-v="3M">3M</button><button type="button" data-v="6M">6M</button><button type="button" data-v="1Y" class="on">1Y</button><button type="button" data-v="ALL">ALL</button></div>
+        <span class="bm-cam" data-cg="cam-price"></span>
       </div>
-      <div class="ol-vmeta">
-        <div class="ol-metric"><span class="m">Direction</span><span class="v"><i class="st st-amber" data-cg="h-direction">--</i></span></div>
-        <div class="ol-metric"><span class="m">Confidence</span><span class="v"><i class="st st-amber" data-cg="h-conf">--</i></span></div>
-        <div class="ol-metric"><span class="m">Market condition</span><span class="v"><i class="st st-blue" data-cg="h-condition">--</i></span></div>
-        <div class="ol-metric"><span class="m">Expected 24 hour range</span><span class="v" data-cg="h-range">--</span></div>
+      <div class="bm-legend" data-cg="px-legend"></div>
+      <div class="bm-chart"><div data-cg="px-chart" style="position:absolute;inset:0"></div><div class="bm-empty" data-cg="px-empty">Loading price history</div></div>
+      <p class="bm-stamp" data-cg="px-stamp"></p>
+    </section>
+    <section class="bm-card" aria-labelledby="bm-stat-h">
+      <div class="bm-head"><h2 id="bm-stat-h">Bitcoin statistics</h2></div>
+      <div class="bm-now" data-cg="st-price">--</div>
+      <div class="bm-ch" data-cg="st-change">--</div>
+      <dl class="bm-kv">
+        <div><dt>Market cap</dt><dd data-cg="st-mcap">--</dd></div>
+        <div><dt>Fully diluted valuation</dt><dd data-cg="st-fdv">--</dd></div>
+        <div><dt>24h trading volume</dt><dd data-cg="st-vol">--</dd></div>
+        <div><dt>Circulating supply</dt><dd data-cg="st-circ">--</dd></div>
+        <div><dt>Total supply</dt><dd data-cg="st-total">--</dd></div>
+        <div><dt>Maximum supply</dt><dd data-cg="st-max">--</dd></div>
+        <div><dt>All time high</dt><dd data-cg="st-ath">--</dd></div>
+        <div><dt>Distance from high</dt><dd data-cg="st-off">--</dd></div>
+        <div><dt>Low since August 2017</dt><dd data-cg="st-low">--</dd></div>
+      </dl>
+      <p class="bm-stamp">Price, candles and returns: Binance BTCUSDT. Market value, volume and supply: <a href="https://www.coinlore.com/" target="_blank" rel="noopener">CoinLore</a>.<br><span data-cg="st-stamp"></span></p>
+    </section>
+  </div>
+
+  <div class="bm-dom" data-cg="bm-dom">
+    <section class="bm-card" aria-labelledby="bm-share-h" data-cg="share-card">
+      <div class="bm-head"><h2 id="bm-share-h">Market share today</h2><span class="bm-cam" data-cg="cam-share"></span></div>
+      <div class="bm-big" data-cg="sh-btc">--</div>
+      <div class="bm-cap">Bitcoin dominance</div>
+      <div class="bm-bar" data-cg="sh-bar"></div>
+      <div class="bm-head" style="margin-bottom:8px"><span class="bm-stamp" style="margin:0 auto 0 0">Change in points</span><div class="bm-seg" data-seg="chg" role="group" aria-label="Change period"><button type="button" data-v="1" class="on">1D</button><button type="button" data-v="7">7D</button><button type="button" data-v="30">30D</button><button type="button" data-v="365">1Y</button></div></div>
+      <table class="bm-share"><thead><tr><th>Asset</th><th>Share</th><th>Change</th></tr></thead><tbody data-cg="sh-rows"></tbody></table>
+      <p class="bm-stamp" data-cg="sh-stamp"></p>
+    </section>
+    <section class="bm-card" aria-labelledby="bm-domc-h">
+      <div class="bm-head">
+        <h2 id="bm-domc-h">Bitcoin dominance chart</h2>
+        <div class="bm-seg" data-seg="dom" role="group" aria-label="Dominance range"><button type="button" data-v="90">3M</button><button type="button" data-v="180">6M</button><button type="button" data-v="365">1Y</button><button type="button" data-v="0" class="on">ALL</button></div>
+        <span class="bm-cam" data-cg="cam-dom"></span>
       </div>
+      <div class="bm-overlay" data-cg="dom-overlay">Overlay</div>
+      <div class="bm-domchart"><div data-cg="dom-chart" style="position:absolute;inset:0"></div><div class="bm-empty" data-cg="dom-empty">Loading dominance records</div></div>
+      <div class="bm-stats"><div><span>Average</span><b data-cg="dm-avg">--</b></div><div><span data-cg="dm-hi-k">High</span><b data-cg="dm-hi">--</b></div><div><span data-cg="dm-lo-k">Low</span><b data-cg="dm-lo">--</b></div><div><span>Change in period</span><b data-cg="dm-chg">--</b></div></div>
+      <p class="bm-note">Bitcoin dominance is Bitcoin's share of the total cryptocurrency market capitalization. Today's figures and the daily records use the same CoinLore totals. <span data-cg="dom-since"></span></p>
+    </section>
+  </div>
+
+  <section class="bm-card" data-cg="bm-returns" aria-labelledby="bm-ret-h">
+    <div class="bm-head"><h2 id="bm-ret-h">Bitcoin monthly returns</h2><span class="bm-cam" data-cg="cam-returns"></span></div>
+    <div class="bm-scroll"><table class="bm-heat" data-cg="heat"><tbody><tr><td class="na">Loading monthly prices</td></tr></tbody></table></div>
+    <div class="bm-key"><span><i style="background:#0f8f60"></i>Positive month</span><span><i style="background:#c2323b"></i>Negative month</span><span>Stronger color means a bigger move</span><span><i style="border:1px dashed var(--gold)"></i>Current month to date</span></div>
+    <p class="bm-note">Each figure compares the month's closing price with the previous month's close in UTC. The yearly column compares year end closes. Averages use completed months only. Binance history starts in August 2017, so earlier periods show n/a.</p>
+  </section>
+
+  <section class="ol-sec bm-conv" aria-labelledby="bm-conv-h">
+    <h2 id="bm-conv-h">BTC to USD converter</h2>
+    <div class="bm-conv-row">
+      <label><span>Bitcoin (BTC)</span><input type="text" inputmode="decimal" autocomplete="off" value="1" data-cg="conv-btc"></label>
+      <span class="bm-conv-eq" aria-hidden="true">=</span>
+      <label><span>US dollars (USD)</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="--" data-cg="conv-usd"></label>
     </div>
+    <p data-cg="conv-note">Waiting for the live price.</p>
   </section>
 
-  <section class="ol-sec">
-    <h2>Bitcoin market indicators and metrics</h2>
-    <div class="hub-grid">
-      <div class="hub-cell"><span class="hub-k">Price</span><span class="hub-v" data-cg="h-price">--</span><span class="hub-sub" data-cg="h-price-ch">--</span></div>
-      <div class="hub-cell"><span class="hub-k">24h High</span><span class="hub-v" data-cg="h-high">--</span><span class="hub-sub">last 24 hours</span></div>
-      <div class="hub-cell"><span class="hub-k">24h Low</span><span class="hub-v" data-cg="h-low">--</span><span class="hub-sub">last 24 hours</span></div>
-      <div class="hub-cell"><span class="hub-k">24h Vol (coin)</span><span class="hub-v" data-cg="h-volbase">--</span><span class="hub-sub">base volume</span></div>
-      <div class="hub-cell"><span class="hub-k">24h Vol (USDT)</span><span class="hub-v" data-cg="h-volusd">--</span><span class="hub-sub">quote volume</span></div>
-      <div class="hub-cell"><span class="hub-k">Funding (8h)</span><span class="hub-v" data-cg="h-funding">--</span><span class="hub-sub" data-cg="h-funding-lbl">--</span></div>
-      <div class="hub-cell"><span class="hub-k">Open interest</span><span class="hub-v" data-cg="h-oi">--</span><span class="hub-sub">on BTC perps</span></div>
-      <div class="hub-cell"><span class="hub-k">Sentiment</span><span class="hub-v" data-cg="h-fng">--</span><span class="hub-sub" data-cg="h-fng-lbl">market wide</span></div>
-      <div class="hub-cell"><span class="hub-k">RSI (1h)</span><span class="hub-v" data-cg="h-rsi">--</span><span class="hub-sub">momentum</span></div>
-      <div class="hub-cell"><span class="hub-k">Volatility</span><span class="hub-v" data-cg="h-vol">--</span><span class="hub-sub">daily</span></div>
-    </div>
+  <section class="ol-sec bm-learn">
+    <h2>What is Bitcoin?</h2>
+    <p>Bitcoin is a digital currency that people can send to each other over the internet without a bank in the middle. No company issues it. The rules are enforced by software that thousands of computers run independently, including the limit of 21 million coins. The statistics panel at the top shows how many of those coins exist today.</p>
+    <h2>Who created Bitcoin?</h2>
+    <p>The design appeared in a 2008 paper signed by Satoshi Nakamoto. The network started in January 2009. Nakamoto worked with early developers for about two years and then stepped away. Nobody has proven who Nakamoto is, so treat claims about the identity with care.</p>
+    <h2>How does Bitcoin work?</h2>
+    <p>Every transaction is signed with a private key that proves the sender controls the coins. Miners collect transactions into blocks and spend computing power to earn the right to add the next one. The winner receives new coins plus fees. Other nodes verify each block and reject any that breaks the rules. The mining reward is cut in half about every four years, which slows the growth of supply.</p>
+    <h2>What is Bitcoin dominance?</h2>
+    <p>Dominance is the portion of the whole crypto market that Bitcoin accounts for. A reading of 55% means that 55 cents of every dollar of crypto market value is in Bitcoin. The market share card breaks down where the rest sits, including Ethereum, Tether, BNB and Solana.</p>
+    <h2>How is Bitcoin dominance calculated?</h2>
+    <p>Multiply the Bitcoin price by the number of coins in circulation to get its market capitalization. Divide that by the combined capitalization of all tracked cryptocurrencies. Data providers track different sets of coins, so their readings often differ by a few points. Compare readings from one source over time rather than mixing sources.</p>
+    <h2>Why does Bitcoin dominance matter?</h2>
+    <p>It shows where money is concentrated. Traders watch it to judge whether Bitcoin or the rest of the market is leading. Read it together with the price chart and the monthly returns, because dominance can rise while prices fall.</p>
   </section>
 
-  <section class="ol-sec">
-    <h2>What is driving Bitcoin</h2>
-    <div class="ol-reasons" data-cg="h-reasons"><p class="ol-empty">Loading</p></div>
+  <section class="ol-sec bm-faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>How many Bitcoins are there?</summary><p>The supply is capped at 21 million. Close to 20 million have been mined, which leaves about 1 million still to come. The last fraction is expected to be mined around the year 2140.</p></details>
+    <details><summary>How long does it take to mine one Bitcoin?</summary><p>The network adds a block about every 10 minutes and each block currently creates 3.125 new coins. That is roughly 450 new coins a day shared across all miners. How long one miner needs depends on their share of the total computing power.</p></details>
+    <details><summary>Can I buy less than one Bitcoin?</summary><p>Yes. One Bitcoin divides into 100 million units called satoshis, so you can buy a small fraction. Exchanges usually set their own minimum order size.</p></details>
+    <details><summary>Is Bitcoin a good investment?</summary><p>That depends on your goals and how much loss you can accept. The price has fallen more than 70% from a peak more than once. CoinGyaan provides information only and does not give investment advice.</p></details>
+    <details><summary>What is the Bitcoin halving and when is the next one?</summary><p>The halving cuts the mining reward in half every 210,000 blocks, which is about every four years. The last one was in April 2024 and the next is expected in 2028.</p></details>
+    <details><summary>What does rising Bitcoin dominance mean?</summary><p>Bitcoin is gaining value faster than the rest of the market or losing it more slowly. It does not by itself mean the Bitcoin price is going up.</p></details>
+    <details><summary>What does falling Bitcoin dominance mean?</summary><p>Other assets are growing faster than Bitcoin or falling less. Some of that can come from new stablecoin supply rather than from interest in altcoins.</p></details>
+    <details><summary>Is Bitcoin dominance a reliable indicator of altcoin season?</summary><p>It is a useful clue but not enough on its own. Stablecoins and new tokens can push the figure down while most altcoins still lag Bitcoin. Check it against an altcoin season index.</p></details>
+    <details><summary>Where can I see historical Bitcoin prices?</summary><p>The price chart on this page shows candles back to August 2017. The monthly returns table shows how each full month closed.</p></details>
   </section>
 
-  <section class="ol-sec">
-    <h2>Go deeper</h2>
-    <div class="page-links"><a href="/bitcoin-outlook/">Full Bitcoin Outlook</a><a href="/funding-rate/">Funding Rate</a><a href="/open-interest/">Open Interest</a><a href="/fear-greed-index/">Fear &amp; Greed</a></div>
-  </section>
 
-    <section class="ol-sec" style="text-align:center;padding-top:8px">
-    <a class="btn btn-ghost btn-lg" href="/news/tag/bitcoin/">Read the latest Bitcoin news &#8594;</a>
-  </section>
 
-  <section class="ol-sec ol-prose">
-    <h2>About the Bitcoin intelligence view</h2>
-    <p>This page brings the CoinGyaan signals for Bitcoin into one place. The outlook estimates the most probable direction over the next 24 hours from live market data. The metrics below it show the current price, the perpetual funding rate on Bitcoin, open interest on Bitcoin perpetuals, the market wide sentiment reading and momentum. Funding and open interest here are specific to Bitcoin, while sentiment is a single market wide index shared across assets.</p>
-    <p>Read the outlook and the metrics together. A direction with strong agreement across funding, momentum and trend is more reliable than one where the signals conflict. Everything here is analysis to support your own research.</p>
-  </section>
 </main>
 <div id="site-footer"></div>
 <script src="/assets/js/nav.js"></script>
 <script src="/assets/js/footer.js"></script>
-<script defer src="/assets/js/asset-hub.js"></script>
+<script defer src="/assets/js/vendor/lightweight-charts.standalone.js"></script>
+<script defer src="/assets/js/chart-actions.js?v=1"></script>
+<script defer src="/assets/js/bitcoin-page.js?v=2"></script>
 </body>
 </html>

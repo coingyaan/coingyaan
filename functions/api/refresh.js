@@ -13,6 +13,7 @@ import { refreshETF } from "../_lib/etf-cache.js";
 import { refreshMovement } from "../_lib/movement-cache.js";
 import { refreshCandles } from "../_lib/candles-cache.js";
 import { refreshMacro } from "../_lib/macro-cache.js";
+import { refreshDominance } from "../_lib/dominance-cache.js";
 import { refreshNetwork } from "../_lib/network-cache.js";
 import { writeDailySnapshot } from "../_lib/snapshot.js";
 import { refreshCoinalyze } from "../_lib/coinalyze-cron.js";
@@ -34,6 +35,7 @@ const ENGINES = {
   candles: refreshCandles,
   macro: refreshMacro,
   network: refreshNetwork,
+  dominance: (env) => refreshDominance(env),
   coinalyze: (env) => refreshCoinalyze(env),
 };
 
@@ -42,7 +44,7 @@ export const GROUPS = {
   btc: ["outlook", "etf"],
   alts: ["ethOutlook", "solOutlook", "markets"],
   market: ["funding", "oi", "movement", "candles", "fng", "coinalyze"],
-  context: ["altcoins", "altHistory", "stablecoins", "ethMetrics", "network", "macro"],
+  context: ["altcoins", "altHistory", "stablecoins", "ethMetrics", "network", "macro", "dominance"],
 };
 
 export async function onRequest(context) {

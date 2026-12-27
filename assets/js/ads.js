@@ -152,7 +152,8 @@
     [/^\/tools\/calculators\/$/, ["#calc", "after"], ["#fees-guide", "before"], ["main .bo-faq", "before"]],
     [/^\/markets\/stablecoins\/$/, ['[data-cg="sc-hero"]', "after"], ['[data-cg="sc-total"]', "after"], ['[data-cg="sc-duel"]', "after"]],
     [/^\/markets\/altcoins\/$/, ['[data-cg="al-main"]', "after"], ['[data-cg="al-history"]', "after"], ['[data-cg="al-movers"]', "after"]],
-    [/^\/markets\/(?!stablecoins\/|altcoins\/)[a-z]+\/$/, ["main .ol-panel", "after"], ["main .ol-prose", "before"]]
+    [/^\/markets\/bitcoin\/$/, ['[data-cg="bm-price"]', "after"], ['[data-cg="bm-dom"]', "after"], ['[data-cg="bm-returns"]', "after"]],
+    [/^\/markets\/(?!stablecoins\/|altcoins\/|bitcoin\/)[a-z]+\/$/, ["main .ol-panel", "after"], ["main .ol-prose", "before"]]
   ];
   function dataPage() {
     DATA_PAGES.forEach(function (d) {
