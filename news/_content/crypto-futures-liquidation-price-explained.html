@@ -1,0 +1,172 @@
+<p class="art-lead">A liquidation price is the level at which an exchange can forcibly close a leveraged futures position because the margin supporting it is no longer sufficient to meet the maintenance margin requirement. For a long position, liquidation generally occurs when the mark price falls to the liquidation level. For a short position, it generally occurs when the mark price rises to it.</p>
+<p>The exact liquidation price depends on more than leverage. Position size, entry price, maintenance margin, margin mode, fee assumptions and the exchange's risk limits all matter. Understanding these inputs helps traders see how much room a position has before it reaches the exchange's liquidation process.</p>
+<h2>What Is Liquidation Price in Crypto Futures?</h2>
+<p>In crypto futures, liquidation price is the estimated price at which an exchange's risk system may begin forcibly closing a position because its margin balance can no longer support the required maintenance margin.</p>
+<p>A leveraged position uses collateral to support market exposure larger than the amount of margin committed. As the market moves against the position, unrealized losses reduce the equity available to support it. When the account or position reaches the exchange's liquidation threshold, the exchange intervenes.</p>
+<p>For a long position, the market moves down toward the liquidation price. For a short position, it moves up toward the liquidation price.</p>
+<p>Liquidation is not the same as reaching zero account balance. Exchanges generally begin their risk process before the position reaches its bankruptcy price, the theoretical level at which the position's margin is fully depleted. The exchange may close or reduce the position to limit the risk of losses exceeding the available collateral.</p>
+<figure class="art-figure">
+  <img src="/assets/images/articles/liquidation-long-vs-short.jpg" alt="Long and short liquidation compared: a long position is liquidated when the mark price falls to a threshold below entry, a short when it rises to a threshold above entry" width="1200" height="800" loading="lazy" />
+  <figcaption>Liquidation sits on the losing side of the entry price.</figcaption>
+</figure>
+<h2>How Does Liquidation Work?</h2>
+<p>Three concepts explain most liquidation mechanics.</p>
+<h3>1. Initial margin</h3>
+<p>Initial margin is the collateral required to open a leveraged position. It is closely related to the position's notional value and the leverage selected.</p>
+<p>For a simple linear USDT margined position:</p>
+<p><strong>Initial margin ≈ Position notional value ÷ Leverage</strong></p>
+<p>For example, a $10,000 position opened at 10x leverage requires approximately $1,000 in initial margin before fees and other exchange specific adjustments.</p>
+<p>Initial margin is not the maximum possible loss in every trading situation. <a href="/news/what-are-funding-rates-in-crypto/">Funding payments</a>, fees, added or removed margin and the exchange's liquidation process can affect the final result.</p>
+<h3>2. Maintenance margin</h3>
+<p>Maintenance margin is the minimum margin required to keep a position open. The exchange calculates it using the position's value and the applicable maintenance margin rate.</p>
+<p>The rate may depend on the position's risk limit tier. Larger positions can be assigned higher maintenance margin requirements. Some exchanges also apply a maintenance margin deduction or include estimated closing fees in their calculations.</p>
+<p>This is why two positions using the same leverage can have different liquidation prices.</p>
+<h3>3. Mark price</h3>
+<p>Many futures exchanges use mark price rather than the last traded price to determine whether a position has reached its liquidation threshold.</p>
+<p>Mark price is designed to provide a reference that is less vulnerable to isolated trades or short lived price distortions. The exact methodology differs by exchange.</p>
+<p>A chart showing the last traded price may therefore look as though it has not reached liquidation while the mark price has already triggered the exchange's risk process. Traders should check the price reference used by their exchange.</p>
+<h2>How to Calculate Liquidation Price</h2>
+<p>There is no single formula that applies to every crypto futures exchange or contract type. The calculation can differ between USDT margined, USDC margined and coin margined contracts. Cross margin and isolated margin can also produce different results.</p>
+<p>For an educational estimate, consider a linear USDT margined contract using isolated margin. Assume:</p>
+<ul><li>No additional margin has been added or removed.</li><li>Fees and funding are excluded.</li><li>The maintenance margin rate remains constant.</li><li>The position stays within one risk limit tier.</li><li>The contract uses a standard linear payoff.</li></ul>
+<p>Under these simplified assumptions, the estimated liquidation price can be represented as follows.</p>
+<p><strong>Long position</strong></p>
+<p>Liquidation price ≈ Entry price × (1 − 1 ÷ Leverage) ÷ (1 − Maintenance margin rate)</p>
+<p><strong>Short position</strong></p>
+<p>Liquidation price ≈ Entry price × (1 + 1 ÷ Leverage) ÷ (1 + Maintenance margin rate)</p>
+<p>These are simplified teaching formulas, not universal exchange formulas. They omit fee reserves, maintenance margin deductions and other adjustments that can materially change the actual liquidation level.</p>
+<h3>Example 1: BTC long position</h3>
+<p>Suppose a trader opens a BTCUSDT perpetual long position with these illustrative inputs:</p>
+<div class="art-tablewrap"><table class="art-table"><thead><tr><th>Input</th><th>Value</th></tr></thead><tbody><tr><td>Entry price</td><td>$60,000</td></tr><tr><td>Leverage</td><td>10x</td></tr><tr><td>Maintenance margin rate</td><td>0.5%</td></tr><tr><td>Margin mode</td><td>Isolated</td></tr><tr><td>Additional margin</td><td>None</td></tr></tbody></table></div>
+<p>Using the simplified long formula:</p>
+<p>Liquidation price ≈ $60,000 × (1 − 1 ÷ 10) ÷ (1 − 0.005)</p>
+<p>Liquidation price ≈ $60,000 × 0.90 ÷ 0.995</p>
+<p><strong>Estimated liquidation price: $54,271.36</strong></p>
+<p>The estimate means the mark price approaching approximately $54,271 could bring the position to its liquidation threshold under these assumptions.</p>
+<p>The actual exchange figure may differ because the exchange can include closing fees, maintenance margin deductions and risk tier adjustments.</p>
+<h3>Example 2: ETH short position</h3>
+<p>Now consider an illustrative ETHUSDT perpetual short position.</p>
+<div class="art-tablewrap"><table class="art-table"><thead><tr><th>Input</th><th>Value</th></tr></thead><tbody><tr><td>Entry price</td><td>$3,000</td></tr><tr><td>Leverage</td><td>10x</td></tr><tr><td>Maintenance margin rate</td><td>0.5%</td></tr><tr><td>Margin mode</td><td>Isolated</td></tr><tr><td>Additional margin</td><td>None</td></tr></tbody></table></div>
+<p>Using the simplified short formula:</p>
+<p>Liquidation price ≈ $3,000 × (1 + 1 ÷ 10) ÷ (1 + 0.005)</p>
+<p>Liquidation price ≈ $3,000 × 1.10 ÷ 1.005</p>
+<p><strong>Estimated liquidation price: $3,283.58</strong></p>
+<p>A short position loses value when the underlying price rises. Its liquidation level is therefore above the entry price, unlike a long position.</p>
+<p>Both examples are educational estimates. They are not exchange quotes or trading recommendations.</p>
+<figure class="art-figure">
+  <img src="/assets/images/articles/btc-eth-liquidation-price-examples.jpg" alt="Illustrative estimates: a 10x BTC long entered at 60,000 dollars liquidates near 54,271.36 dollars and a 10x ETH short entered at 3,000 dollars near 3,283.58 dollars" width="1200" height="800" loading="lazy" />
+  <figcaption>Illustrative estimates from the simplified formulas.</figcaption>
+</figure>
+<h2>How Leverage Changes Liquidation Price</h2>
+<p>Leverage changes how much margin supports a given position size. Holding the position size and other assumptions constant, higher leverage generally moves the liquidation price closer to the entry price.</p>
+<p>For a long position, this means a smaller adverse price decline can bring the position to liquidation. For a short position, a smaller adverse price increase can do the same.</p>
+<p>Consider a simplified BTC long position entered at $60,000 with a 0.5% maintenance margin rate:</p>
+<div class="art-tablewrap"><table class="art-table"><thead><tr><th>Leverage</th><th>Estimated liquidation price</th></tr></thead><tbody><tr><td>5x</td><td>$48,241.21</td></tr><tr><td>10x</td><td>$54,271.36</td></tr><tr><td>20x</td><td>$57,286.43</td></tr></tbody></table></div>
+<p>These estimates use the same simplified formula and exclude fees, funding and tier adjustments. They show the relationship between leverage and liquidation distance, not the exact prices an exchange will display.</p>
+<p>Leverage does not change the market's volatility. It changes how much adverse price movement the position's margin can absorb.</p>
+<h2>Isolated Margin vs Cross Margin</h2>
+<p>Margin mode changes which collateral can support a futures position.</p>
+<p><strong>Isolated margin</strong></p>
+<p>In isolated margin mode, a specific amount of margin is assigned to an individual position. Losses on that position are generally limited to the margin allocated to it, subject to the exchange's rules and any additional margin added later.</p>
+<p>Adding margin to an isolated position can move its liquidation price farther from the entry price. Reducing margin can move it closer.</p>
+<p><strong>Cross margin</strong></p>
+<p>In cross margin mode, eligible available account balance can support open positions. The exchange considers the account's broader margin and risk situation rather than treating each position as completely separate.</p>
+<p>This can give a position more room before liquidation but it also means losses from one position can consume collateral that supports other positions. The displayed liquidation price can change as other positions, balances and unrealized profits or losses change.</p>
+<p>Do not assume an isolated margin formula will calculate a cross margin liquidation price accurately.</p>
+<figure class="art-figure">
+  <img src="/assets/images/articles/isolated-vs-cross-margin.jpg" alt="Isolated margin backs one position with its own allocation while cross margin shares the eligible account balance across several positions" width="1200" height="800" loading="lazy" />
+  <figcaption>Margin mode decides which collateral is exposed.</figcaption>
+</figure>
+<h2>Liquidation Price vs Bankruptcy Price</h2>
+<p>These terms describe different points in the risk process.</p>
+<div class="art-tablewrap"><table class="art-table"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Liquidation price</td><td>The estimated threshold at which the exchange's liquidation process may begin</td></tr><tr><td>Bankruptcy price</td><td>The theoretical price at which the position's margin is fully depleted</td></tr></tbody></table></div>
+<p>Liquidation generally starts before the bankruptcy price is reached. The exchange attempts to close or manage the position before losses exceed the collateral available to support it.</p>
+<p>The exact process depends on the platform. Some exchanges may reduce a position in stages or use other risk management mechanisms instead of immediately closing the entire position.</p>
+<h2>What Happens When a Crypto Futures Position Is Liquidated?</h2>
+<p>When the exchange's liquidation conditions are met, its risk engine takes action according to the contract and account rules.</p>
+<p>Depending on the exchange and margin mode, this may involve reducing the position, cancelling orders that increase exposure or closing the position through the exchange's liquidation mechanism.</p>
+<p>The trader may incur trading fees or other liquidation related costs. In fast markets, execution conditions can also affect the final result.</p>
+<p>Liquidation is not necessarily a single event at one perfectly fixed price. Risk tiers, mark price movements, account equity and the exchange's liquidation procedure can all affect how it unfolds.</p>
+<figure class="art-figure">
+  <img src="/assets/images/articles/crypto-futures-liquidation-process.jpg" alt="Four step liquidation process: the market moves against the position, unrealized losses reduce margin, maintenance margin is breached using mark price and the risk engine reduces or closes the position" width="1200" height="800" loading="lazy" />
+  <figcaption>A simplified view. Exchange procedures differ.</figcaption>
+</figure>
+<h2>How to Reduce Liquidation Risk</h2>
+<p>There is no way to eliminate liquidation risk while holding a leveraged position. Several practices can help traders understand and manage their exposure:</p>
+<ol><li><strong>Use less leverage.</strong> Lower leverage generally gives a position more room to absorb an adverse price move when other inputs remain unchanged.</li><li><strong><a href="/news/how-to-calculate-position-size-in-crypto-futures/">Control position size.</a></strong> A larger position can require more maintenance margin and may move into a higher risk tier.</li><li><strong>Understand the margin mode.</strong> Know whether the position uses isolated or cross margin and what collateral is exposed.</li><li><strong>Monitor mark price.</strong> Check the price reference used by the exchange's liquidation engine rather than relying only on the last traded price.</li><li><strong>Review maintenance margin tiers.</strong> Larger positions may face different maintenance margin requirements.</li><li><strong>Keep a buffer.</strong> Do not treat the displayed liquidation price as a target or a safe boundary.</li><li><strong>Understand stop loss execution.</strong> A stop loss can help manage exposure but it does not guarantee execution at the trigger price. Slippage, gaps and market conditions can affect the fill.</li></ol>
+<h2>Frequently Asked Questions</h2>
+<div class="art-faq">
+<h3>Does higher leverage increase liquidation risk?</h3>
+<p>Generally, yes. With the same position size and other inputs, higher leverage reduces the initial margin supporting the position and moves the liquidation price closer to the entry price.</p>
+<h3>Does liquidation happen at the last traded price?</h3>
+<p>Not necessarily. Many futures exchanges trigger liquidation using mark price. Check the exchange's contract rules and position display to confirm which price reference applies.</p>
+<h3>Can adding margin move the liquidation price?</h3>
+<p>In isolated margin mode, adding eligible margin can increase the collateral supporting the position and move its liquidation price farther from the entry price. The exact effect depends on the exchange's calculation method.</p>
+<h3>Can a position be liquidated before it reaches the displayed price?</h3>
+<p>Yes. The displayed liquidation price is an estimate based on current inputs. Changes in maintenance margin tiers, fees, funding, mark price or account equity can change the threshold. Cross margin positions are particularly sensitive to changes elsewhere in the account.</p>
+<h3>Is liquidation the same as losing all the margin?</h3>
+<p>No. Liquidation generally begins before the bankruptcy price, when the exchange's maintenance margin conditions are breached. The exchange intervenes to manage the position before the collateral is fully depleted.</p>
+<h3>Does a stop loss guarantee that liquidation will not happen?</h3>
+<p>No. A stop loss may reduce exposure if it executes as intended but it does not guarantee a fill at the trigger price. Fast price moves, slippage, liquidity conditions and mark price differences can affect the outcome.</p>
+</div>
+<h2>The Bottom Line</h2>
+<p>Liquidation price is a key risk measure for leveraged futures positions but it is not a universal fixed number. It depends on the contract, leverage, position size, maintenance margin, margin mode and the exchange's rules.</p>
+<p>A <a href="/tools/calculators/">useful estimate</a> can help explain how close a position is to its liquidation threshold. For an actual position, the exchange's own displayed liquidation price and current margin requirements should take precedence over a simplified formula.</p>
+<div class="art-note">This article is for educational purposes only and does not constitute financial or investment advice. Crypto futures involve substantial risk and leveraged positions can be liquidated quickly.</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does higher leverage increase liquidation risk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generally, yes. With the same position size and other inputs, higher leverage reduces the initial margin supporting the position and moves the liquidation price closer to the entry price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does liquidation happen at the last traded price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. Many futures exchanges trigger liquidation using mark price. Check the exchange's contract rules and position display to confirm which price reference applies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can adding margin move the liquidation price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In isolated margin mode, adding eligible margin can increase the collateral supporting the position and move its liquidation price farther from the entry price. The exact effect depends on the exchange's calculation method."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a position be liquidated before it reaches the displayed price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The displayed liquidation price is an estimate based on current inputs. Changes in maintenance margin tiers, fees, funding, mark price or account equity can change the threshold. Cross margin positions are particularly sensitive to changes elsewhere in the account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is liquidation the same as losing all the margin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Liquidation generally begins before the bankruptcy price, when the exchange's maintenance margin conditions are breached. The exchange intervenes to manage the position before the collateral is fully depleted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a stop loss guarantee that liquidation will not happen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A stop loss may reduce exposure if it executes as intended but it does not guarantee a fill at the trigger price. Fast price moves, slippage, liquidity conditions and mark price differences can affect the outcome."
+      }
+    }
+  ]
+}
+</script>
