@@ -70,3 +70,7 @@
 .oix section.oix-main{padding:0}
 .oix{padding-left:20px;padding-right:20px}
 @media(max-width:640px){.oix{padding-left:14px;padding-right:14px}.oix section.oix-box{padding:13px}}
+.oix-about h2{margin:0 0 10px}
+.oix-about>p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.oix-about>p+h2{margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
+.oix-about .oix-faq h3{margin:16px 0 6px}
