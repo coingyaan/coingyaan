@@ -187,10 +187,10 @@ var NEWS_ARTICLES = [
     author: "mangal-mishra",
     readMins: 6,
     excerpt: "Learn how liquidation price works in crypto futures, how leverage and maintenance margin affect it, and how to estimate liquidation levels for long and short positions.",
-    cover: "/assets/images/articles/crypto-futures-liquidation-price-explained-thumbnail.jpg",
-    heroImage: "/assets/images/articles/crypto-futures-liquidation-price-explained-thumbnail.jpg",
+    cover: "/assets/images/articles/crypto-futures-liquidation-price-explained-thumbnail-wide.jpg",
+    heroImage: "/assets/images/articles/crypto-futures-liquidation-price-explained-thumbnail-wide.jpg",
     heroAlt: "Understand liquidation price: long and short price charts with their liquidation levels",
-    heroHeight: 800,
+    heroHeight: 675,
     featured: false,
   },
   {
